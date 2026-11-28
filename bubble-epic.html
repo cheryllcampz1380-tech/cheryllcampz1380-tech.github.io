@@ -86,4 +86,12 @@ for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){const 
 if(hit)snapShot(shot.x,shot.y,shot.c,shot.pw);else drawBall(shot.x,shot.y,shot.c,shot.pw);}
 let left=0,low=0;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){left++;const p=bPos(r,c);if(p.y>cv.height-95)low=1;drawBall(p.x,p.y,grid[r][c]);}
 drawBall(cv.width/2,cv.height-45,curB,pwr);drawBall(cv.width/2+38,cv.height-38,nxtB);
-if(!left)return endLvl(1);if(low)return endLvl(0);requestAnimationFrame(loop);}</script></body></html>
+if(!left)return endLvl(1);if(low)return endLvl(0);requestAnimationFrame(loop);}
+const _sl=startLvl;startLvl=function(l){_sl(l);const g=document.getElementById('game');
+if(g)g.style.height=(window.innerHeight-62)+'px';cv.width=cv.clientWidth||380;cv.height=cv.clientHeight||460;R=cv.width/(COLS_N*2+1);};
+window.addEventListener('resize',()=>{const g=document.getElementById('game');if(g&&run){g.style.height=(window.innerHeight-62)+'px';cv.width=cv.clientWidth;cv.height=cv.clientHeight;R=cv.width/(COLS_N*2+1);}});
+let arcShots=0;const _sm=setMode;setMode=function(m){_sm(m);document.querySelectorAll('.lvl:not(.lk)').forEach(el=>el.style.borderColor=m==='ARCADE'?'#ec4899':'#38bdf8');};
+const _ss=snapShot;snapShot=function(x,y,c,pw){_ss(x,y,c,pw);if(mode==='ARCADE'&&run&&++arcShots>=5){arcShots=0;
+for(let r=ROWS-1;r>0;r--)grid[r]=[...grid[r-1]];grid=Array.from({length:COLS_N},()=>Math.floor(Math.random()*Math.min(6,4+Math.floor(curLvl/150))));sfx(220,'sawtooth',0.15);}};
+  
+</script></body></html>
