@@ -262,7 +262,18 @@ body{background:#090d16;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
         <div class="stat"><div class="v" id="wPi">0.00 π</div><div class="l">EST. PI REWARD</div></div>
       </div>
       <input id="wPiAddr" class="inp" placeholder="Enter Pi Wallet Address or @PiUsername">
-      <button type="button" id="btnWithdraw" class="btn btn-gold">💸 REQUEST PI PAYOUT (MIN 10,000 PTS)</button>
+            <div class="rule-box" style="border-color:#38bdf8">
+        <b style="color:#38bdf8">💸 SEASON PRIZE PAYOUT (GCASH / PAYPAL)</b><br>
+        Rewards are distributed at the end of each Season from <b>20% of Monetag earnings</b> to <b>Top 10 Points</b> & <b>Top 5 Valid/KYC Inviters</b>.<br>
+        <span style="color:#c084fc">🥧 <i>Pi Network rewards unlock after Pi Developer Checklist #10.</i></span>
+      </div>
+      <select id="wPayMethod" class="inp">
+        <option value="GCash">📱 GCash (Philippines)</option>
+        <option value="PayPal">🌐 PayPal (International / Outsiders)</option>
+      </select>
+      <input id="wPayAcct" class="inp" placeholder="Enter GCash Number or PayPal Email">
+      <button type="button" id="btnSavePayout" class="btn btn-gold">💾 SUBMIT PAYOUT DETAILS FOR SEASON REWARDS</button>
+
       <div class="rule-box" id="refBoxTxt">🤝 Your Referral Code: <b>WARRIOR13</b> • Invite friends for +300 PTS each!</div>
     </div>      <div class="grid2" style="margin-top:8px">
         <div class="stat"><div class="v" id="binLeft">0</div><div class="l">⬅️ LEFT LEG INVITES</div></div>
