@@ -138,20 +138,33 @@ function dropFloat(){
 
 function resolveHit(r,c,col,pw){
   if(pw==='BOMB'){sfx(140,'sawtooth',0.25);for(let i=0;i<ROWS;i++)for(let j=0;j<grid[i].length;j++){const p1=bPos(r,c),p2=bPos(i,j);if(grid[i][j]>=0&&Math.hypot(p1.x-p2.x,p1.y-p2.y)<R*3.4){grid[i][j]=-1;score+=15;}}dropFloat();return;}
-;ctx.fill();}}
-if(shot){shot.x+=shot.vx;shot.y+=shot.vy;if(shot.x<R||shot.x>cv.width-R)shot.vx*=-1;let hit=shot.y<=R;
-for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){const p=bPos(r,c);if(Math.hypot(shot.x-p.x,shot.y-p.y)<R*1.8){if(shot.pw==='FIRE'){grid[r][c]=-1;score+=20;}else hit=1;}}
-if(hit)snapShot(shot.x,shot.y,shot.c,shot.pw);else drawBall(shot.x,shot.y,shot.c,shot.pw);}
-let left=0,low=0;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){left++;const p=bPos(r,c);if(p.y>cv.height-95)low=1;drawBall(p.x,p.y,grid[r][c]);}
-drawBall(cv.width/2,cv.height-45,curB,pwr);drawBall(cv.width/2+38,cv.height-38,nxtB);
-if(!left)return endLvl(1);if(low)return endLvl(0);requestAnimationFrame(loop);}
-const _sl=startLvl;startLvl=function(l){_sl(l);const g=document.getElementById('game');
-if(g)g.style.height=(window.innerHeight-62)+'px';cv.width=cv.clientWidth||380;cv.height=cv.clientHeight||460;R=cv.width/(COLS_N*2+1);};
-window.addEventListener('resize',()=>{const g=document.getElementById('game');if(g&&run){g.style.height=(window.innerHeight-62)+'px';cv.width=cv.clientWidth;cv.height=cv.clientHeight;R=cv.width/(COLS_N*2+1);}});
-let arcShots=0;const _sm=setMode;setMode=function(m){_sm(m);document.querySelectorAll('.lvl:not(.lk)').forEach(el=>el.style.borderColor=m==='ARCADE'?'#ec4899':'#38bdf8');};
-const _ss=snapShot;snapShot=function(x,y,c,pw){_ss(x,y,c,pw);if(mode==='ARCADE'&&run&&++arcShots>=5){arcShots=0;
-for(let r=ROWS-1;r>0;r--)grid[r]=[...grid[r-1]];grid=Array.from({length:COLS_N},()=>Math.floor(Math.random()*Math.min(6,4+Math.floor(curLvl/150))));sfx(220,'sawtooth',0.15);}};
-  function trigAd(){const a=document.createElement('a');a.href=AD_URL;a.target='_blank';a.rel='noopener';
-document.body.appendChild(a);a.click();a.remove();}
+  const seen=new Set([r+','+c]),q=[[r,c]],grp=[[r,c]];while(q.length){const[cr,cc]=q.shift();nbrs(cr,cc).forEach(([nr,nc])=>{const k=nr+','+nc;if(grid[nr][nc]===col&&!seen.has(k)){seen.add(k);q.push([nr,nc]);grp.push([nr,nc]);}});}
+  if(grp.length>=3){grp.forEach(([gr,gc])=>grid[gr][gc]=-1);score+=grp.length*10;streak++;sfx(580);if(streak>=7){pwr='FIRE';streak=0;}dropFloat();}else streak=0;
+}
+function snapShot(x,y,col,pw){
+  let br=0,bc=0,bd=9e9;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]<0){const p=bPos(r,c),d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;br=r;bc=c;}}
+  grid[br][bc]=col;resolveHit(br,bc,col,pw);shot=null;document.getElementById('gSc').innerText=score;
+  if(mode==='ARCADE'&&run&&++arcShots>=5){arcShots=0;for(let r=ROWS-1;r>0;r--)grid[r]=[...grid[r-1]];grid[0]=Array.from({length:COLS_N},()=>Math.floor(Math.random()*Math.min(6,4+Math.floor(curLvl/150))));sfx(220,'sawtooth',0.15);}
+}
+function endLvl(win){
+  run=0;localStorage.removeItem('wcb_bub_active');trigAd();
+  if(win){pts+=100+curLvl*5;cns+=10;if(curLvl>=unl&&unl<3000)unl=curLvl+1;syncW();alert(`🎉 LEVEL ${curLvl} CLEARED!\n+PTS & +10 Coins!`);if(curLvl<3000)return startLvl(curLvl+1);}
+  else{pts=Math.max(0,pts-100);syncW();alert(`💀 GAME OVER! -100 PTS Penalty`);}
+  exitGame();
+}
+function loop(){
+  if(!run)return;ctx.clearRect(0,0,cv.width,cv.height);const sy=shootY();
+  if(aiming){let ax=cv.width/2,ay=sy,vx=Math.cos(aimA)*9,vy=Math.sin(aimA)*9;ctx.fillStyle=COLS[curB];for(let i=0;i<45;i++){ax+=vx;ay+=vy;if(ax<R||ax>cv.width-R)vx*=-1;if(ay<R)break;ctx.beginPath();ctx.arc(ax,ay,3,0,6.28);ctx.fill();}}
+  if(shot){shot.x+=shot.vx;shot.y+=shot.vy;if(shot.x<R||shot.x>cv.width-R)shot.vx*=-1;let hit=shot.y<=R;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){const p=bPos(r,c);if(Math.hypot(shot.x-p.x,shot.y-p.y)<R*1.8){if(shot.pw==='FIRE'){grid[r][c]=-1;score+=20;}else hit=1;}}
+  if(hit)snapShot(shot.x,shot.y,shot.c,shot.pw);else drawBall(shot.x,shot.y,shot.c,shot.pw);}
+  let left=0,low=0;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){left++;const p=bPos(r,c);if(p.y>sy-50)low=1;drawBall(p.x,p.y,grid[r][c]);}
+  ctx.beginPath();ctx.arc(cv.width/2,sy,R+4,0,6.28);ctx.strokeStyle='rgba(255,255,255,0.6)';ctx.lineWidth=2;ctx.stroke();
+  drawBall(cv.width/2,sy,curB,pwr);drawBall(cv.width/2+42,sy+6,nxtB);
+  if(!left)return endLvl(1);if(low)return endLvl(0);requestAnimationFrame(loop);
+}
+syncW();renderLvls();
+const savedLvl=+localStorage.getItem('wcb_bub_active');if(savedLvl>0)startLvl(savedLvl);
+
 
 </script></body></html>
