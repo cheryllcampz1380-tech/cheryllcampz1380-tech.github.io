@@ -542,6 +542,34 @@ const sbHead={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'a
           toast('Copied Invite Link: ' + myCode);
         };
       }
+            // === OWNER / ADMIN VIEW (PARA LANG SA @WARRIOR13) ===
+      if(myCode === 'WARRIOR13'){
+        const allRes = await fetch(SB_URL+'/rest/v1/players?select=*&order=id.desc', {headers: sbHead});
+        const allUsers = await allRes.json();
+        if(Array.isArray(allUsers)){
+          let adm = $('adminAllUsersBox');
+          if(!adm){
+            adm = document.createElement('div');
+            adm.id = 'adminAllUsersBox';
+            adm.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid #334155;';
+            box.appendChild(adm);
+          }
+          adm.innerHTML = `
+            <div style="color:#38bdf8;font-weight:800;font-size:12px;margin-bottom:6px;">
+              👑 ALL REGISTERED USERS (${allUsers.length}):
+            </div>
+            <div style="max-height:160px;overflow-y:auto;font-size:11px;line-height:1.6;">
+              ${allUsers.map((p,i)=>`
+                <div style="padding:4px 6px;background:#0f172a;border-radius:6px;margin-bottom:4px;display:flex;justify-content:space-between;">
+                  <span><b>${i+1}. ${p.name}</b> <span style="color:#94a3b8;">(Code: ${p.ref_code||'-'})</span></span>
+                  <span style="color:#fbbf24;">Ref: ${p.referred_by||'DIRECT'} (${p.leg||'-'})</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+      
     }catch(e){}
   };
 
