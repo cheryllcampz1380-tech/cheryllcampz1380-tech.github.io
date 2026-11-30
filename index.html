@@ -485,22 +485,118 @@ const SB_URL='https://'+'sruxmkbwlgrpfxcpztud'+'.supabase.co';
   
 const SB_KEY='sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx';
 const sbHead={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
-async function syncTeam(){try{
-if(!user)return;let myCode=(user.refCode||user.name||'WARRIOR13').toUpperCase();
-let r=await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(myCode)+'&select=*',{headers:sbHead});
-let list=await r.json();if(!Array.isArray(list))return;
-let L=list.filter(x=>x.leg==='LEFT'),R=list.filter(x=>x.leg==='RIGHT');
-let box=$('teamRosterBox');if(!box){box=document.createElement('div');box.id='teamRosterBox';box.style.cssText='margin-top:10px;padding:10px;background:rgba(0,0,0,0.35);border-radius:10px;font-size:12px;text-align:left;';($('btnCopyRef')?.parentElement||document.body).appendChild(box);}
-box.innerHTML='<b>⬅ LEFT ('+L.length+'):</b> '+(L.map(x=>x.name+' ('+x.country+')').join(', ')||'None')+'<br><b>➡ RIGHT ('+R.length+'):</b> '+(R.map(x=>x.name+' ('+x.country+')').join(', ')||'None');
-}catch(e){}}
-  async function regToSB(u){try{
-let ref=(u.referredBy||new URLSearchParams(location.search).get('ref')||'WARRIOR13').toUpperCase();
-let chk=await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(ref)+'&select=leg',{headers:sbHead});
-let ex=await chk.json();let leg=(Array.isArray(ex)&&ex.filter(x=>x.leg==='LEFT').length<=ex.filter(x=>x.leg==='RIGHT').length)?'LEFT':'RIGHT';
-await fetch(SB_URL+'/rest/v1/players',{method:'POST',headers:sbHead,body:JSON.stringify({name:u.name||'Warrior',country:u.country||'🌍 Global',ref_code:(u.refCode||u.name||'WARRIOR').toUpperCase(),referred_by:ref,leg:leg})});
-syncTeam();}catch(e){}}
-if($('btnRegister'))$('btnRegister').addEventListener('click',()=>setTimeout(()=>{if(user)regToSB(user);},600));
-  if(user){enterApp();syncTeam();}
+// === FIXED REFERRAL, AUTO-SPILLOVER & UNIQUE USER INVITE CODE ===
+(function(){
+  const cleanCode = c => (c||'').toString().trim().replace(/^@+/,'').toUpperCase();
+  const urlRef = cleanCode(new URLSearchParams(location.search).get('ref'));
+  if(urlRef) localStorage.setItem('wcb_pending_ref', urlRef);
+
+  // 1. Ibutang ang Referral Code input box sa Register screen kung wala pa
+  const rBtn = $('btnRegister');
+  if(rBtn && !$('rRefCode')){
+    const inp = document.createElement('input');
+    inp.id = 'rRefCode';
+    inp.placeholder = 'Invite / Referral Code (Optional)';
+    inp.value = urlRef || localStorage.getItem('wcb_pending_ref') || '';
+    inp.style.cssText = 'width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;';
+    rBtn.parentNode.insertBefore(inp, rBtn);
+  }
+
+  // 2. I-display ang kaugalingong Invite Code ug Copy Invite Link button sa matag user
+  window.syncTeam = async function(){
+    try{
+      if(!user) return;
+      const myCode = cleanCode(user.refCode || user.name);
+      user.refCode = myCode;
+      saveUser();
+
+      const r = await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(myCode)+'&select=*', {headers: sbHead});
+      const list = await r.json();
+      const valid = Array.isArray(list) ? list : [];
+      const L = valid.filter(x => x.leg === 'LEFT');
+      const R = valid.filter(x => x.leg === 'RIGHT');
+
+      let box = $('teamRosterBox');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'teamRosterBox';
+        box.style.cssText = 'margin:12px 0;padding:12px;border-radius:12px;background:#1e293b;color:#f8fafc;font-size:13px;border:1px solid #334155;';
+        const target = $('tabCommunity') || $('tabWallet') || document.body;
+        target.prepend(box);
+      }
+      const myLink = location.origin + location.pathname + '?ref=' + encodeURIComponent(myCode);
+      box.innerHTML = `
+        <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #334155;">
+          <div style="color:#94a3b8;font-size:11px;">IMONG KAUGALINGONG INVITE CODE:</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <b style="font-size:16px;color:#fbbf24;">${myCode}</b>
+            <button type="button" id="btnCopyMyRef" style="background:#2563eb;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;">Copy Invite Link</button>
+          </div>
+        </div>
+        <div><b>⬅️ LEFT LEG (${L.length}):</b> ${L.map(x=>x.name).join(', ') || 'Wala pa'}</div>
+        <div style="margin-top:4px;"><b>➡️ RIGHT LEG (${R.length}):</b> ${R.map(x=>x.name).join(', ') || 'Wala pa'}</div>
+      `;
+      if($('btnCopyMyRef')){
+        $('btnCopyMyRef').onclick = () => {
+          navigator.clipboard?.writeText(myLink);
+          toast('Copied Invite Link: ' + myCode);
+        };
+      }
+    }catch(e){}
+  };
+
+  // 3. I-save sa Supabase ang tanang mo-register (Username, Gmail, o Pi) + Auto-Spillover
+  window.regToSB = async function(u){
+    try{
+      if(!u || !u.name) return;
+      const myCode = cleanCode(u.refCode || u.name);
+      u.refCode = myCode;
+      const typedRef = $('rRefCode') ? cleanCode($('rRefCode').value) : '';
+      const ref = cleanCode(u.referredBy || typedRef || urlRef || localStorage.getItem('wcb_pending_ref'));
+      if(ref && ref !== myCode) u.referredBy = ref;
+      saveUser();
+
+      // Check kung naa na sa Supabase aron dili mag-duplicate
+      const existRes = await fetch(SB_URL+'/rest/v1/players?name=eq.'+encodeURIComponent(u.name)+'&select=*', {headers: sbHead});
+      const exist = await existRes.json();
+      if(Array.isArray(exist) && exist.length > 0){ syncTeam(); return; }
+
+      // Kuhaa ang kasamtangang invites sa nag-invite aron ma-alternating LEFT ug RIGHT (bisan lapas na sa 2)
+      let leg = 'LEFT';
+      if(u.referredBy){
+        const chk = await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(u.referredBy)+'&select=leg', {headers: sbHead});
+        const ex = await chk.json();
+        if(Array.isArray(ex)){
+          const lCount = ex.filter(x => x.leg === 'LEFT').length;
+          const rCount = ex.filter(x => x.leg === 'RIGHT').length;
+          leg = (lCount <= rCount) ? 'LEFT' : 'RIGHT';
+        }
+      }
+
+      await fetch(SB_URL+'/rest/v1/players', {
+        method: 'POST',
+        headers: Object.assign({'Content-Type':'application/json','Prefer':'return=minimal'}, sbHead),
+        body: JSON.stringify({
+          name: u.name,
+          ref_code: myCode,
+          referred_by: u.referredBy || null,
+          leg: leg
+        })
+      });
+      localStorage.removeItem('wcb_pending_ref');
+      syncTeam();
+    }catch(e){}
+  };
+
+  // 4. I-connect sa Register, Gmail, ug Pi buttons
+  ['btnRegister','btnGmail','btnPi'].forEach(id => {
+    const el = $(id);
+    if(el) el.addEventListener('click', () => setTimeout(() => { if(user) regToSB(user); }, 1200));
+  });
+
+  if(user){ enterApp(); regToSB(user); }
+})();
+
   
 try{
   const _p=parseInt(localStorage.getItem('wcb_pts')||'0'),_c=parseInt(localStorage.getItem('wcb_coins')||'0');
