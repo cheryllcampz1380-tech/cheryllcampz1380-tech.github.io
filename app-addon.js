@@ -8,7 +8,8 @@ async function syncToSupabase() {
   try {
     await sbClient.from('players').upsert({
       username: user.name, full_name: user.fullName || user.name, email: user.email, password: user.pass,
-      country: user.country, device_id: wcbDevId, referral_code: user.ref || 'WARRIOR13',
+            country: user.country, device_id: wcbDevId, referral_code: user.ref || 'cheroy13',
+
       pts: user.pts || 0, coins: user.coins || 500, daily_streak: user.dailyStreak || 0,
       last_daily_date: user.lastDailyDate || '', kyc_ad_days: user.kycDays || 0,
       last_kyc_ad_date: user.lastKycDate || '', is_kyc_qualified: (user.kycDays || 0) >= 30,
@@ -56,7 +57,8 @@ async function syncSeasonAndRanks() {
     }
   }
 async function loadAdminUsers() {
-  if (!sbClient || !user || user.name.toUpperCase() !== '@WARRIOR13') return;
+    if (!sbClient || !user || (user.name.toLowerCase() !== '@cheroy13' && (user.email || '').toLowerCase() !== 'cheryllcamporedondo121380@gmail.com')) return;
+
   const { data: ps } = await sbClient.from('players').select('*').order('created_at', { ascending: false });
   if (!ps) return;
     user.leftCount = ps.filter(p => p.binary_leg === 'LEFT').length;
@@ -87,7 +89,8 @@ if (typeof enterApp === 'function') {
         _origEnter();
     refreshExtraUI();
     syncSeasonAndRanks();
-    if (user && user.name.toUpperCase() === '@WARRIOR13') {
+        if (user && (user.name.toLowerCase() === '@cheroy13' || (user.email || '').toLowerCase() === 'cheryllcamporedondo121380@gmail.com')) {
+
       $('adminPanel')?.classList.remove('hidden');
             loadAdminUsers();
     }
@@ -97,7 +100,8 @@ if ($('btnRegister')) {
     $('btnRegister').onclick = async () => {
     let n = $('rName').value.trim(), fn = $('rFullName') ? $('rFullName').value.trim() : n;
     let e = $('rEmail').value.trim().toLowerCase(), p = $('rPass').value.trim(), c = $('rCountry').value;
-    let ref = $('rRef') ? ($('rRef').value.trim().toUpperCase() || 'WARRIOR13') : 'WARRIOR13';
+        let ref = $('rRef') ? ($('rRef').value.trim().toLowerCase() || 'cheroy13') : 'cheroy13';
+
     if (!n || !fn || !e || !p) return toast('Fill all fields!');
           if (!n.startsWith('@')) n = '@' + n;
     const lk = localStorage.getItem('wcb_locked_account');
