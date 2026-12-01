@@ -707,8 +707,9 @@ if(b&&/play/i.test(b.innerText)&&b.parentElement&&/bubble/i.test(b.parentElement
   const isPi=localStorage.getItem('wcb_door')==='pi';
   wSel.innerHTML='<b>🚪 DOOR: '+(isPi?'🟣 PI NETWORK HOLDER':'🔵 NON-PI GAMER')+'</b> <button onclick="localStorage.setItem(\'wcb_door\',\''+(isPi?'std':'pi')+'\');location.reload()" style="margin-left:6px;padding:3px 8px;border-radius:6px;background:#38bdf8;color:#000;font-weight:bold;border:0">SWITCH DOOR</button><br><select id="payM" style="margin-top:6px;width:100%;padding:6px;border-radius:6px;background:#1e293b;color:#fff">'+(isPi?'<option>🟣 Pi Network Wallet (@Username)</option>':'')+'<option>💳 PayPal (Email)</option><option>📱 GCash (Mobile Number)</option></select>';
   const pInp=document.querySelector('input[placeholder*="Pi"]');if(pInp){pInp.placeholder='Enter '+(isPi?'Pi Username, ':'')+'PayPal Email, or GCash Number';pInp.parentNode.insertBefore(wSel,pInp);}
-  <script src="app-addon.js"></script>
+  
 
 </script>
+  <script src="app-addon.js"></script>
 </body>
 </html>
