@@ -147,5 +147,7 @@ if ($('btnSavePayout')) $('btnSavePayout').onclick = () => { const m = $('wPayMe
   if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => { const w = Math.floor(Math.random() * 150) + 50; user.pts += w; user.coins += 100; saveUser(); toast('🐉 Dragon Spin Won +' + w + ' PTS & 🪙 100 Coins!'); };
   if ($('btnPlayArena')) $('btnPlayArena').onclick = () => { const w = Math.floor(Math.random() * 200) + 100; user.pts += w; user.coins += 150; saveUser(); toast('⚔️ Battle Arena Victory! +' + w + ' PTS!'); };
   if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => { const w = Math.floor(Math.random() * 120) + 60; user.pts += w; user.coins += 80; saveUser(); toast('🫧 Bubble Pop Cleared! +' + w + ' PTS!'); };
-  if (typeof enterApp === 'function') enterApp();
-  })();
+    if (!user) { try { user = JSON.parse(localStorage.getItem('wcb_user') || localStorage.getItem('user') || 'null'); } catch (e) {} }
+  if (user && typeof enterApp === 'function') enterApp();
+})();
+
