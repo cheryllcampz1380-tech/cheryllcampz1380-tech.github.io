@@ -138,3 +138,14 @@ if ($('btnWatchAd')) $('btnWatchAd').onclick = () => { const now = Date.now(); i
 if ($('btnRegDaily')) $('btnRegDaily').onclick = () => { const td = new Date().toDateString(); if (user.lastDailyDate === td) return toast('Already claimed today!'); user.lastDailyDate = td; user.dailyStreak = (user.dailyStreak || 0) + 1; user.pts += 100; user.coins += 100; saveUser(); toast('☀️ Daily Login +100 PTS!'); };
 if ($('btnDailyClaim')) $('btnDailyClaim').onclick = () => { const td = new Date().toDateString(); if (user.lastKycDate === td) return toast('KYC Ad done today!'); if ((user.kycDays || 0) >= 30) return toast('30/30 KYC Completed!'); window.open(DIRECT_LINK, '_blank'); user.lastKycDate = td; user.kycDays = (user.kycDays || 0) + 1; user.pts += 200; saveUser(); toast('🛡️ KYC Day ' + user.kycDays + '/30 Verified!'); };
 if ($('btnSavePayout')) $('btnSavePayout').onclick = () => { const m = $('wPayMethod').value, a = $('wPayAcct').value.trim(); if (!a) return toast('Enter GCash or PayPal!'); user.payMethod = m; user.payAcct = a; saveUser(); toast('✅ ' + m + ' saved for Season Rewards!'); };
+(function fixAllUIAndGames() {
+  const tc = $('tabCommunity');
+  if (tc && !$('adminPanel')) {
+    tc.insertAdjacentHTML('afterbegin', `<div id="adminPanel" class="card hidden" style="border:1px solid #f59e0b;background:linear-gradient(135deg,#1e1b4b,#0f172a)"><div style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:6px">👑 ADMIN VIEW (@cheroy13)</div><div id="adminUserList" style="display:flex;flex-direction:column;gap:6px">Loading players...</div></div>`);
+  }
+    if ($('btnOfferWall')) $('btnOfferWall').onclick = () => { window.open(DIRECT_LINK, '_blank'); user.pts += 300; user.coins += 300; saveUser(); toast('🎁 Offer Completed! +300 PTS & 🪙 300 Coins!'); };
+  if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => { const w = Math.floor(Math.random() * 150) + 50; user.pts += w; user.coins += 100; saveUser(); toast('🐉 Dragon Spin Won +' + w + ' PTS & 🪙 100 Coins!'); };
+  if ($('btnPlayArena')) $('btnPlayArena').onclick = () => { const w = Math.floor(Math.random() * 200) + 100; user.pts += w; user.coins += 150; saveUser(); toast('⚔️ Battle Arena Victory! +' + w + ' PTS!'); };
+  if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => { const w = Math.floor(Math.random() * 120) + 60; user.pts += w; user.coins += 80; saveUser(); toast('🫧 Bubble Pop Cleared! +' + w + ' PTS!'); };
+  if (typeof enterApp === 'function') enterApp();
+  })();
