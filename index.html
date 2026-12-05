@@ -598,7 +598,7 @@ const sbHead={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'a
         };
       }
             // === OWNER / ADMIN VIEW (PARA LANG SA @WARRIOR13) ===
-      if(myCode === 'WARRIOR13'){
+      if(myCode === 'cheroy13'){
         const allRes = await fetch(SB_URL+'/rest/v1/players?select=*&order=id.desc', {headers: sbHead});
         const allUsers = await allRes.json();
         if(Array.isArray(allUsers)){
