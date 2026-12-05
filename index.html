@@ -1,1 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>World Country Battle — Play & Earn</title>
+<script src="https://minepi.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+<script>(function(d,z,s){s.src='https://'+d+'/400/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('vemtoutcheeg.com',12339774,document.createElement('script'))</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:76px;overflow-x:hidden}
+.hidden{display:none!important}
+.hdr{background:linear-gradient(135deg,#0f172a,#1e1b4b);padding:12px 14px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:14px;background:linear-gradient(90deg,#38bdf8,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .pill{background:#1e293b;border:1px solid #334155;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;color:#fbbf24}
+.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px;margin:12px}
+.inp{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;padding:11px;border-radius:10px;margin-bottom:9px;font-size:13px;outline:none}
+.inp:focus{border-color:#38bdf8}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:8px;display:block;text-align:center}
+.btn:active{opacity:.8}
+.btn-gold{background:linear-gradient(90deg,#f59e0b,#eab308);color:#000}
+.btn-blue{background:#0284c7;color:#fff}
+.btn-pi{background:#7c3aed;color:#fff}
+.btn-green{background:#059669;color:#fff}
+.btn-red{background:#dc2626;color:#fff}
+.btn-dark{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#0f172a;border-top:1px solid #1e293b;display:flex;z-index:30}
+.nav button{flex:1;padding:10px 4px;background:none;border:none;color:#64748b;font-size:10px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:15px}
+  .nav button.active{color:#fbbf24;border-top:2px solid #fbbf24;background:rgba(251,191,36,0.06)}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,0.92);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:60;padding:16px}
+.modal-full{padding:0;justify-content:flex-start;align-items:stretch}
+.modal-hdr{background:#0f172a;border-bottom:1px solid #1e293b;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.rule-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;margin:8px 0;font-size:11px;line-height:1.6;color:#cbd5e1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;text-align:center}
+.stat .v{font-size:16px;font-weight:900;color:#fbbf24}
+.stat .l{font-size:10px;color:#94a3b8;margin-top:2px}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:70;display:flex}
+.drawer{width:270px;background:#0f172a;height:100%;border-right:1px solid #1e293b;padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.drawer-item{padding:11px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#f8fafc;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.chat-fab{position:fixed;right:14px;bottom:84px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;border:2px solid #fbbf24;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:40;box-shadow:0 4px 15px rgba(0,0,0,.6);cursor:pointer}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #fbbf24;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:700;z-index:100;max-width:90%;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="toast" class="hidden"></div>
 
+<div id="authScreen">
+  <div class="hdr">
+    <div class="logo">⚔️ WORLD COUNTRY BATTLE</div>
+    <div class="pill" id="jsStatusPill">PI SDK + WEB3</div>
+  </div>
+  <div class="card" style="text-align:center;background:linear-gradient(135deg,#1e1b4b,#0f172a)">
+    <div style="font-size:32px;margin-bottom:4px">🐉⚔️🌍</div>
+    <h2 id="authTitle" style="font-size:18px;color:#fbbf24">WELCOME BACK!</h2>
+    <p id="btnSwitchToReg" style="font-size:13px;color:#38bdf8;margin-top:8px;cursor:pointer;padding:6px">Not a User? <u><b>Click Register</b></u></p>
+  </div>
+  <div class="card">
+        <div id="authMsg" class="rule-box hidden" style="border-color:#f59e0b;color:#fbbf24;margin-top:0"></div>
+    <div id="logBox">
+      <input id="lUser" class="inp" placeholder="Username or Gmail">
+      <div style="position:relative">
+        <input id="lPass" type="password" class="inp" placeholder="Password / Secret Code" style="padding-right:42px">
+        <span id="eyeLPass" style="position:absolute;right:12px;top:10px;cursor:pointer;font-size:16px">👁️</span>
+      </div>
+      <div style="text-align:right;margin:-4px 0 10px">
+        <span id="btnForgot" style="font-size:12px;color:#38bdf8;cursor:pointer;padding:4px">Forgot Password?</span>
+      </div>
+      <button type="button" id="btnLogin" class="btn btn-blue">🔓 LOG IN</button>
+    </div>
+        <div id="regBox" class="hidden">
+      <input id="rName" class="inp" placeholder="Username (e.g. @cheroy13)">
+
+                <input id="rFullName" class="inp" placeholder="Full Real Name (1-Account Policy • No Dummies)">
+      <div style="font-size:10px;color:#fbbf24;margin:-4px 0 8px">⚠️ Strict 1 Account per Device/Real Name (Anti-Fraud Policy)</div>
+          
+      <input id="rEmail" type="email" class="inp" placeholder="Gmail Address">
+      <select id="rCountry" class="inp">
+        <option value="🇵🇭 Philippines">🇵🇭 Philippines</option>
+        <option value="🇴🇲 Oman">🇴🇲 Oman</option>
+        <option value="🇺🇸 USA">🇺🇸 USA</option>
+        <option value="🇯🇵 Japan">🇯🇵 Japan</option>
+        <option value="🇸🇦 Saudi Arabia">🇸🇦 Saudi Arabia</option>
+        <option value="🇦🇪 UAE">🇦🇪 UAE</option>
+        <option value="🇮🇳 India">🇮🇳 India</option>
+        <option value="🇮🇩 Indonesia">🇮🇩 Indonesia</option>
+        <option value="🌍 Global / Other">🌍 Global / Other</option>
+      </select>
+      <div style="position:relative">
+        <input id="rPass" type="password" class="inp" placeholder="Write Password" style="padding-right:42px">
+        <span id="eyeRPass" style="position:absolute;right:12px;top:10px;cursor:pointer;font-size:16px">👁️</span>
+      </div>
+      <input id="rRef" class="inp" value="cheroy13" placeholder="Referral Code (Default: cheroy13)">
+
+      <button type="button" id="btnRegister" class="btn btn-gold">🚀 CONTINUE TO REGISTER</button>
+      <p id="btnSwitchToLog" style="text-align:center;font-size:12px;color:#94a3b8;margin-top:6px;cursor:pointer;padding:6px">Already have an account? <u style="color:#38bdf8"><b>Log In</b></u></p>
+        </div>
+            <div style="border-top:1px solid #1e293b;margin:10px 0;padding-top:10px">
+      <button type="button" id="btnGmail" class="btn btn-dark">📧 CONTINUE WITH GMAIL</button>
+      <button type="button" id="btnPi" class="btn btn-pi">🥧 CONTINUE WITH PI NETWORK (PI BROWSER)</button>
+      <button type="button" id="btnInstall" class="btn btn-dark" style="margin-bottom:0">📲 INSTALL / DOWNLOAD APP</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDE MENU DRAWER -->
+<div id="sideDrawer" class="drawer-bg hidden">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px">
+      <div><b id="sideName" style="color:#fbbf24;font-size:15px">@Player</b><div id="sideCountry" style="font-size:11px;color:#38bdf8">🇵🇭 Philippines</div></div>
+      <button type="button" id="btnCloseDrawer" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer">✕</button>
+    </div>
+        <button type="button" class="drawer-item" onclick="openSideInfo('inbox')">📩 Inbox & Announcements</button>
+    <button type="button" class="drawer-item" onclick="openSideInfo('profile')">👤 Profile & Country Flag</button>
+    <button type="button" class="drawer-item" onclick="openSideInfo('stats')">📊 Battle Statistics</button>
+    <button type="button" class="drawer-item" onclick="switchTab('Wallet');closeDrawer()">💰 Wallet & Prize Pool</button>
+    <button type="button" class="drawer-item" onclick="openSideInfo('rules')">📜 Battle Rules & FAQ</button>
+    <button type="button" id="btnLogout" class="drawer-item" style="color:#f87171;border-color:#7f1d1d;margin-top:auto">🚪 Log Out</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="hidden">
+  <div class="hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button type="button" id="btnOpenDrawer" style="background:#1e293b;border:1px solid #334155;color:#fbbf24;font-size:18px;padding:4px 9px;border-radius:8px;cursor:pointer">☰</button>
+      <div><div class="logo">⚔️ WORLD BATTLE</div><div style="font-size:11px;color:#94a3b8" id="uTag">@User • 🇵🇭</div></div>
+    </div>
+        <div style="text-align:right">
+      <div class="pill" id="ptsPill">0 PTS</div>
+      <div style="font-size:10px;color:#38bdf8;margin-top:2px" id="coinPill">🪙 500 COINS</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: GAMES + FEATURED ADS -->
+  <div id="tabGames">    <div class="card" style="background:linear-gradient(90deg,#064e3b,#065f46);border-color:#10b981;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:10px;color:#6ee7b7;font-weight:900">📅 30-DAY QUALIFYING STREAK</div>
+        <div style="font-size:12px;font-weight:800" id="streakTitle">Day 1 / 30 • +100 PTS</div>
+        <div style="font-size:10px;color:#d1fae5;margin-top:2px" id="streakSub">Login 30 days to qualify invite reward!</div>
+      </div>
+      <button type="button" id="btnDailyClaim" class="btn btn-green" style="width:auto;padding:8px 12px;margin:0;font-size:11px;flex-shrink:0">CLAIM</button>
+  </div>
+       <div class="card" style="background:linear-gradient(90deg,#1e3a8a,#1d4ed8);border-color:#60a5fa;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:10px;color:#93c5fd;font-weight:900">☀️ REGULAR DAILY LOGIN</div>
+        <div style="font-size:12px;font-weight:800" id="regDailyTitle">Daily Login • +100 PTS</div>
+        <div style="font-size:10px;color:#dbeafe;margin-top:2px" id="regDailySub">Claim once a day for instant points!</div>
+      </div>
+      <button type="button" id="btnRegDaily" class="btn btn-blue" style="width:auto;padding:8px 12px;margin:0;font-size:11px;flex-shrink:0;border:1px solid #93c5fd">CLAIM</button>
+       </div>
+    
+    <div class="card" style="background:linear-gradient(90deg,#1e1b4b,#312e81);border-color:#fbbf24;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:10px;color:#fbbf24;font-weight:900">📢 FEATURED SPONSORED AD</div>
+        <div style="font-size:12px;font-weight:800">Watch Sponsor Ad for +150 PTS & 🪙 200</div>
+        <div style="font-size:10px;color:#cbd5e1;margin-top:2px" id="adLimitTxt">Today: 0 / 20 ads</div>
+      </div>
+      <button type="button" id="btnWatchAd" class="btn btn-gold" style="width:auto;padding:8px 12px;margin:0;font-size:11px;flex-shrink:0">WATCH</button>
+    </div>
+        <div class="card" style="background:linear-gradient(90deg,#3b0764,#581c87);border-color:#c084fc;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:10px;color:#e9d5ff;font-weight:900">🎁 SUPER BONUS OFFERWALL</div>
+        <div style="font-size:12px;font-weight:800">Complete 1 Quick Task for +1,000 PTS & 🪙 500</div>
+      </div>
+      <button type="button" id="btnOfferWall" class="btn btn-pi" style="width:auto;padding:8px 12px;margin:0;font-size:11px;flex-shrink:0">OFFERS</button>
+        </div>
+    
+        <div class="card">
+      <div style="font-size:14px;font-weight:900;color:#fbbf24;margin-bottom:6px">⚔️ SELECT BATTLE MODE</div>
+      <div class="grid2" style="margin-bottom:8px">
+        <button type="button" id="modeCountry" class="btn btn-gold" style="margin:0;font-size:11px;padding:9px">🌍 COUNTRY VS COUNTRY</button>
+        <button type="button" id="modeCivil" class="btn btn-dark" style="margin:0;font-size:11px;padding:9px">🏳️ SAME COUNTRY DUEL</button>
+      </div>
+      <div id="battleMatchTxt" style="font-size:11px;color:#38bdf8;text-align:center">Matching: 🇵🇭 Philippines vs 🇯🇵 Japan (2x PTS)</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:900;color:#fbbf24;margin-bottom:8px">🎮 PLAY MINI-GAMES</div>
+      <div class="card" style="margin:0 0 8px;background:#0f172a;display:flex;justify-content:space-between;align-items:center">
+        <div><b style="font-size:13px">🐉 Dragon Wings</b><div style="font-size:11px;color:#94a3b8">Tap to fly & dodge pillars</div></div>
+        <button type="button" id="btnPlayDragon" class="btn btn-gold" style="width:auto;padding:8px 14px;margin:0;font-size:11px">PLAY</button>
+      </div>
+            <div class="card" style="margin:0 0 8px;background:#0f172a;display:flex;justify-content:space-between;align-items:center">
+        <div><b style="font-size:13px">⚔️ Arena Brawl Legends</b><div style="font-size:11px;color:#94a3b8">Tap enemy flags fast</div></div>
+        <button type="button" id="btnPlayArena" class="btn btn-blue" style="width:auto;padding:8px 14px;margin:0;font-size:11px">PLAY</button>
+      </div>
+      <div class="card" style="margin:0;background:#0f172a;display:flex;justify-content:space-between;align-items:center">
+        <div><b style="font-size:13px">🫧 Bubble Epic Shooter</b><div style="font-size:11px;color:#94a3b8">Pop rising bubbles for combos</div></div>
+        <button type="button" id="btnPlayBubble" class="btn btn-green" style="width:auto;padding:8px 14px;margin:0;font-size:11px">PLAY</button>
+      </div>
+    </div>
+  </div>
+    <!-- TAB 2: COMMUNITY -->
+  <div id="tabCommunity" class="hidden">
+        <div class="card">
+      <div style="font-size:14px;font-weight:900;color:#fbbf24;margin-bottom:4px">🌳 BINARY TEAM STRUCTURE</div>
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:8px">Head -> Left Leg & Right Leg Placement</div>
+      <div style="display:flex;flex-direction:column;align-items:center;padding:8px 0">
+        <div style="background:#0f172a;border:1.5px solid #fbbf24;border-radius:10px;padding:8px 14px;text-align:center;font-size:11px;font-weight:800;color:#fbbf24">👑 HEAD<br><span id="treeHeadName">@Player</span></div>
+        <div style="width:2px;height:14px;background:#334155"></div>
+        <div class="grid2" style="width:100%;border-top:2px solid #334155;padding-top:10px">
+          <div class="stat"><div class="v" id="treeLeftCount" style="color:#38bdf8">0</div><div class="l">⬅️ LEFT LEG</div></div>
+          <div class="stat"><div class="v" id="treeRightCount" style="color:#10b981">0</div><div class="l">➡️ RIGHT LEG</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="card hidden" style="border-color:#fbbf24;background:#1e1b4b">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <b style="font-size:14px;color:#fbbf24">🛡️ ADMIN VIEW (@WARRIOR13)</b>
+        <button type="button" onclick="loadAdminUsers()" class="btn btn-blue" style="width:auto;padding:4px 10px;margin:0;font-size:10px">↻ REFRESH</button>
+      </div>
+      <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px">All Registered Users, 30-Day KYC Progress & GCash/PayPal:</div>
+      <div id="adminUserList" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto"></div>
+    </div>
+    
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b style="font-size:15px;color:#fbbf24">🌍 BATTLE COMMUNITY</b>
+        <button type="button" id="btnNewPost" class="btn btn-gold" style="width:auto;padding:6px 12px;margin:0;font-size:11px">+ NEW POST</button>
+      </div>
+      <div id="postBox" class="hidden" style="margin-bottom:10px">
+        <textarea id="postInput" class="inp" rows="2" placeholder="Share battle strategy or challenge a country..."></textarea>
+        <button type="button" id="btnSubmitPost" class="btn btn-blue" style="margin:0;padding:8px">PUBLISH POST</button>
+      </div>
+      <div id="communityFeed" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+    <!-- TAB 3: RANKINGS -->
+  <div id="tabRank" class="hidden">
+    <div class="card">
+            <div class="rule-box" style="border-color:#fbbf24;text-align:center;margin-top:0">
+        <b style="color:#fbbf24">⏳ SEASON 1 PRIZE POOL COUNTDOWN</b>
+        <div id="seasonTimer" style="font-size:14px;font-weight:900;color:#38bdf8;margin-top:2px">Ends in 29d 14h 30m • Top 10 Share Pi Pool!</div>
+            </div>
+            <div class="rule-box" style="border-color:#38bdf8">
+        <div style="display:flex;justify-content:space-between">
+          <b style="color:#fbbf24" id="seasonMilestoneTitle">🏆 SEASON 1 MILESTONE</b>
+          <b style="color:#38bdf8" id="seasonUserProgress">0 / 1,000 Users</b>
+        </div>
+        <div style="font-size:10px;color:#cbd5e1;margin-top:4px">
+          <b>5-Season Targets:</b> S1: 1,000 • S2: 3,000 • S3: 5,000 • S4: 7,000 • S5: 10,000<br>
+          <b>20% Monetag Prize Pool:</b> Top 10 Points + Top 5 Valid/KYC Inviters (GCash/PayPal).
+        </div>
+            </div>
+      
+      <div style="font-size:15px;font-weight:900;color:#fbbf24;margin-bottom:8px">🏆 WORLD COUNTRY RANKINGS</div>
+      <div id="countryRankList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"></div>
+      <div style="font-size:14px;font-weight:900;color:#38bdf8;margin-bottom:8px">👑 TOP WARRIORS</div>
+      <div id="playerRankList" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
+    <!-- TAB 4: WALLET & TEAM -->
+  <div id="tabWallet" class="hidden">
+    <div class="card">
+      <div style="font-size:15px;font-weight:900;color:#fbbf24;margin-bottom:8px">💰 WALLET & PRIZE POOL</div>
+      <div class="grid2" style="margin-bottom:10px">
+        <div class="stat"><div class="v" id="wPts">0</div><div class="l">TOTAL PTS</div></div>
+        <div class="stat"><div class="v" id="wPi">0.00 π</div><div class="l">EST. PI REWARD</div></div>
+      </div>
+      <input id="wPiAddr" class="inp" placeholder="Enter Pi Wallet Address or @PiUsername">
+            <div class="rule-box" style="border-color:#38bdf8">
+        <b style="color:#38bdf8">💸 SEASON PRIZE PAYOUT (GCASH / PAYPAL)</b><br>
+        Rewards are distributed at the end of each Season from <b>20% of Monetag earnings</b> to <b>Top 10 Points</b> & <b>Top 5 Valid/KYC Inviters</b>.<br>
+        <span style="color:#c084fc">🥧 <i>Pi Network rewards unlock after Pi Developer Checklist #10.</i></span>
+      </div>
+      <select id="wPayMethod" class="inp">
+        <option value="GCash">📱 GCash (Philippines)</option>
+        <option value="PayPal">🌐 PayPal (International / Outsiders)</option>
+      </select>
+      <input id="wPayAcct" class="inp" placeholder="Enter GCash Number or PayPal Email">
+      <button type="button" id="btnSavePayout" class="btn btn-gold">💾 SUBMIT PAYOUT DETAILS FOR SEASON REWARDS</button>
+
+      <div class="rule-box" id="refBoxTxt">🤝 Your Referral Code: <b>WARRIOR13</b> • Invite friends for +300 PTS each!</div>
+    </div>      <div class="grid2" style="margin-top:8px">
+        <div class="stat"><div class="v" id="binLeft">0</div><div class="l">⬅️ LEFT LEG INVITES</div></div>
+        <div class="stat"><div class="v" id="binRight">0</div><div class="l">➡️ RIGHT LEG INVITES</div></div>
+      </div>
+      <div class="rule-box" id="binStatusBox" style="margin-top:8px">✅ 30-Day Qualified Invites: <b>0</b> • Binary Pair Bonus: <b>0 PTS</b></div>
+      <button type="button" id="btnCopyRef" class="btn btn-blue" style="margin-top:6px">📋 COPY MY PERSONAL INVITE LINK</button>
+    
+  </div>
+    <!-- BOTTOM NAVIGATION & FLOATING CHAT -->
+  <div class="nav">
+    <button type="button" id="navGames" class="active" onclick="switchTab('Games')"><span>🎮</span>GAMES</button>
+    <button type="button" id="navCommunity" onclick="switchTab('Community')"><span>🌍</span>COMMUNITY</button>
+    <button type="button" id="navRank" onclick="switchTab('Rank')"><span>🏆</span>RANKINGS</button>
+    <button type="button" id="navWallet" onclick="switchTab('Wallet')"><span>💰</span>WALLET</button>
+  </div>
+  <button type="button" id="btnOpenChat" class="chat-fab" title="Global & Country Chat">💬</button>
+</div>
+  <!-- GLOBAL & COUNTRY CHAT MODAL -->
+<div id="chatModal" class="modal hidden">
+  <div class="card" style="width:100%;max-width:440px;margin:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:#fbbf24;font-size:14px">💬 LIVE WAR ROOM CHAT</b>
+      <button type="button" id="btnCloseChat" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div class="grid2" style="margin-bottom:8px">
+      <button type="button" id="chatRoomGlobal" class="btn btn-gold" style="margin:0;padding:6px;font-size:11px">🌍 GLOBAL CHAT</button>
+      <button type="button" id="chatRoomCountry" class="btn btn-dark" style="margin:0;padding:6px;font-size:11px">🏳️ COUNTRY ONLY</button>
+    </div>
+    <div id="chatMessages" style="height:200px;overflow-y:auto;background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:8px;margin-bottom:8px;font-size:12px;display:flex;flex-direction:column;gap:6px"></div>
+    <div style="display:flex;gap:6px">
+      <input id="chatInput" class="inp" style="margin:0" placeholder="Type message to players...">
+      <button type="button" id="btnSendChat" class="btn btn-blue" style="width:auto;margin:0;padding:0 14px">SEND</button>
+    </div>
+  </div>
+</div>
+  <!-- FULL SCREEN GAME ARENA MODAL -->
+<div id="gameModal" class="modal modal-full hidden">
+  <div class="modal-hdr">
+    <div><b id="gTitle" style="color:#fbbf24;font-size:14px">🎮 MINI-GAME</b><div id="gSub" style="font-size:10px;color:#38bdf8">Score: 0</div></div>
+    <button type="button" id="btnCloseGame" class="btn btn-red" style="width:auto;padding:6px 12px;margin:0;font-size:11px">EXIT</button>
+  </div>
+  <div id="gameArea" style="flex:1;position:relative;overflow:hidden;background:#090d16;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>
+</div>
+
+<!-- SIDE MENU INFO MODAL -->
+<div id="infoModal" class="modal hidden">
+  <div class="card" style="width:100%;max-width:440px;margin:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="infoTitle" style="color:#fbbf24;font-size:15px">INFO</b>
+      <button type="button" onclick="document.getElementById('infoModal').classList.add('hidden')" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div id="infoBody" class="rule-box" style="margin:0"></div>
+  </div>
+</div>
+  
+<script>
+const DIRECT_LINK = "https://uplcm.com/4/12345252";
+const $ = id => document.getElementById(id);
+let user = JSON.parse(localStorage.getItem('wcb_user') || 'null');
+let mode = 'country', chatRoom = 'global';
+let posts = JSON.parse(localStorage.getItem('wcb_posts') || '[{"user":"@Warrior13","country":"🇵🇭 Philippines","text":"Welcome to World Country Battle! Fight for your flag & earn Pi!","likes":12,"followed":false}]');
+let chats = JSON.parse(localStorage.getItem('wcb_chats') || '[{"room":"global","user":"@Warrior13","country":"🇵🇭","msg":"Good luck warriors!"},{"room":"🇵🇭 Philippines","user":"@PinoyAce","country":"🇵🇭","msg":"Laban Pilipinas!"}]');
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2800); }
+try{ if(window.Pi) Pi.init({version:"2.0",sandbox:false}); }catch(e){}
+
+$('btnSwitchToReg').onclick=()=>{ $('logBox').classList.add('hidden'); $('regBox').classList.remove('hidden'); $('authTitle').textContent='CREATE ACCOUNT'; };
+$('btnSwitchToLog').onclick=()=>{ $('regBox').classList.add('hidden'); $('logBox').classList.remove('hidden'); $('authTitle').textContent='WELCOME BACK!'; };
+$('eyeLPass').onclick=()=>{ $('lPass').type = $('lPass').type==='password'?'text':'password'; };
+$('eyeRPass').onclick=()=>{ $('rPass').type = $('rPass').type==='password'?'text':'password'; };
+$('btnForgot').onclick=()=>toast('Enter your Gmail & click Log In, or use Pi Network login.');
+  function saveUser(){ localStorage.setItem('wcb_user', JSON.stringify(user)); updateUI(); }
+function enterApp(){ $('authScreen').classList.add('hidden'); $('appScreen').classList.remove('hidden'); updateUI(); renderCommunity(); renderRanks(); renderChat(); }
+
+$('btnRegister').onclick=()=>{
+  let n=$('rName').value.trim(), e=$('rEmail').value.trim(), p=$('rPass').value.trim(), c=$('rCountry').value;
+  if(!n||!e||!p) return toast('Please fill all fields!');
+  if(!n.startsWith('@')) n='@'+n;
+  user={name:n,email:e,pass:p,country:c,pts:250,coins:500,ads:0,adDate:new Date().toDateString(),following:['@Warrior13'],followers:1};
+  saveUser(); enterApp(); toast('Welcome '+n+'! +250 PTS Bonus!');
+};
+
+$('btnLogin').onclick=()=>{
+  let u=$('lUser').value.trim(), p=$('lPass').value.trim();
+  if(!u||!p) return toast('Enter username/Gmail and password!');
+  let saved=JSON.parse(localStorage.getItem('wcb_user')||'null');
+  if(saved && (saved.name===u||saved.name==='@'+u||saved.email===u) && saved.pass===p){ user=saved; }
+  else { user={name:u.startsWith('@')?u:'@'+u.split('@')[0],email:u,pass:p,country:'🇵🇭 Philippines',pts:100,coins:500,ads:0,adDate:new Date().toDateString(),following:['@Warrior13'],followers:1}; }
+  saveUser(); enterApp(); toast('Logged in successfully!');
+};
+  $('btnGmail').onclick=()=>{
+  let g=prompt('Enter your Gmail address:');
+  if(!g||!g.includes('@')) return toast('Valid Gmail required!');
+  user={name:'@'+g.split('@'),email:g,pass:'gmail',country:'🇵🇭 Philippines',pts:250,coins:500,ads:0,adDate:new Date().toDateString(),following:['@Warrior13'],followers:1};
+  saveUser(); enterApp(); toast('Signed in with Gmail!');
+};
+
+$('btnPi').onclick=async()=>{
+  if(!window.Pi) return toast('Open this app inside Pi Browser to use Pi Login!');
+  try{
+    const auth = await Pi.authenticate(['username'], p=>{});
+    let pn='@'+auth.user.username;
+    user={name:pn,email:pn+'@pi.network',pass:'pi',country:'🇵🇭 Philippines',pts:500,coins:1000,ads:0,adDate:new Date().toDateString(),following:['@Warrior13'],followers:1};
+    saveUser(); enterApp(); toast('Pi Network Connected: '+pn);
+  }catch(e){ toast('Pi Login cancelled or open in Pi Browser.'); }
+};
+$('btnInstall').onclick=()=>toast('Tap browser menu (⋮) -> "Add to Home screen" to install!');
+  function updateUI(){
+  if(!user) return;
+  if(user.adDate!==new Date().toDateString()){ user.ads=0; user.adDate=new Date().toDateString(); }
+  $('uTag').textContent=user.name+' • '+user.country;
+  $('sideName').textContent=user.name;
+  $('sideCountry').textContent=user.country+' • Following: '+(user.following?user.following.length:0);
+  $('ptsPill').textContent=user.pts.toLocaleString()+' PTS';
+  $('coinPill').textContent='🪙 '+user.coins.toLocaleString()+' COINS';
+  $('adLimitTxt').textContent='Today: '+user.ads+' / 20 ads';
+  $('wPts').textContent=user.pts.toLocaleString();
+  $('wPi').textContent=(user.pts/10000).toFixed(2)+' π';
+}
+function closeDrawer(){ $('sideDrawer').classList.add('hidden'); }
+$('btnOpenDrawer').onclick=()=>$('sideDrawer').classList.remove('hidden');
+$('btnCloseDrawer').onclick=closeDrawer;
+$('btnLogout').onclick=()=>{ localStorage.removeItem('wcb_user'); location.reload(); };
+function switchTab(t){
+  ['Games','Community','Rank','Wallet'].forEach(x=>{ $('tab'+x).classList.add('hidden'); $('nav'+x).classList.remove('active'); });
+  $('tab'+t).classList.remove('hidden'); $('nav'+t).classList.add('active');
+                                     }
+  $('btnWatchAd').onclick=()=>{
+  if(user.ads>=20) return toast('Daily 20/20 ad limit reached! Come back tomorrow.');
+  window.open(DIRECT_LINK, '_blank');
+  user.ads++; user.pts+=150; user.coins+=200; saveUser();
+  toast('Sponsor Ad Watched! +150 PTS & 🪙 200 Coins!');
+};
+
+$('modeCountry').onclick=()=>{ mode='country'; $('modeCountry').className='btn btn-gold'; $('modeCivil').className='btn btn-dark'; $('battleMatchTxt').textContent='Matching: '+user.country+' vs 🇯🇵 Japan (2x PTS)'; };
+$('modeCivil').onclick=()=>{ mode='civil'; $('modeCivil').className='btn btn-gold'; $('modeCountry').className='btn btn-dark'; $('battleMatchTxt').textContent='Civil War Duel: '+user.country+' vs '+user.country+' (1.5x PTS)'; };
+
+$('btnWithdraw').onclick=()=>{
+  let addr=$('wPiAddr').value.trim();
+  if(user.pts<10000) return toast('Minimum 10,000 PTS (1.00 π) required to withdraw!');
+  if(!addr) return toast('Enter your Pi Wallet or @PiUsername!');
+  toast('Payout request of '+(user.pts/10000).toFixed(2)+' π sent for '+addr+'!');
+};
+  function openSideInfo(k){
+  closeDrawer(); $('infoModal').classList.remove('hidden');
+  const map={
+    inbox:['📩 INBOX','Welcome to World Country Battle! Top weekly countries & warriors share the Pi Prize Pool!'],
+    profile:['👤 PLAYER PROFILE','User: '+user.name+'<br>Country: '+user.country+'<br>Following: '+(user.following?user.following.length:0)+' Warriors'],
+    stats:['📊 BATTLE STATS','Total Points: '+user.pts+' PTS<br>Coins: '+user.coins+'<br>Ads Watched Today: '+user.ads+'/20'],
+    rules:['📜 RULES & PI CHECKLIST','1. Fair play only.<br>2. Country vs Country gives 2x PTS.<br>3. Same-Country Duel gives 1.5x PTS.<br>4. Min payout: 10,000 PTS (1.00 π).']
+  };
+  $('infoTitle').textContent=map[k][0]; $('infoBody').innerHTML=map[k][1];
+}
+
+$('btnNewPost').onclick=()=>$('postBox').classList.toggle('hidden');
+$('btnSubmitPost').onclick=()=>{
+  let txt=$('postInput').value.trim(); if(!txt) return;
+  posts.unshift({user:user.name,country:user.country,text:txt,likes:1});
+  localStorage.setItem('wcb_posts',JSON.stringify(posts)); $('postInput').value=''; $('postBox').classList.add('hidden'); renderCommunity(); toast('Posted to Community!');
+};
+  function toggleFollow(target){
+  if(!user.following) user.following=[];
+  let idx=user.following.indexOf(target);
+  if(idx>-1){ user.following.splice(idx,1); toast('Unfollowed '+target); }
+  else { user.following.push(target); toast('Following '+target+'!'); }
+  saveUser(); renderCommunity();
+}
+
+function renderCommunity(){
+  $('communityFeed').innerHTML=posts.map((p,i)=>{
+    let isF=(user.following||[]).includes(p.user);
+    return `<div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:800;color:#38bdf8">${p.user} <small style="color:#94a3b8">(${p.country})</small></span>
+        ${p.user!==user.name?`<button type="button" onclick="toggleFollow('${p.user}')" style="background:${isF?'#1e293b':'#0284c7'};color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:800">${isF?'✓ Following':'+ Follow'}</button>`:''}
+      </div>
+      <div style="font-size:12px;color:#e2e8f0;margin-bottom:6px">${p.text}</div>
+      <button type="button" onclick="posts[${i}].likes++;localStorage.setItem('wcb_posts',JSON.stringify(posts));renderCommunity()" style="background:none;border:none;color:#fbbf24;font-size:11px;font-weight:700;cursor:pointer">❤️ ${p.likes} Likes</button>
+    </div>`;
+  }).join('');
+}
+  function renderRanks(){
+  const cList=[{c:'🇵🇭 Philippines',p:148500},{c:'🇴🇲 Oman',p:132400},{c:'🇯🇵 Japan',p:129100},{c:'🇺🇸 USA',p:118900}];
+  if(user && !cList.some(x=>x.c===user.country)) cList.push({c:user.country,p:user.pts});
+  cList.forEach(x=>{ if(user && x.c===user.country) x.p+=user.pts; });
+  cList.sort((a,b)=>b.p-a.p);
+  $('countryRankList').innerHTML=cList.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#0f172a;padding:8px 10px;border-radius:8px;font-size:12px"><b>#${i+1} ${x.c}</b><span style="color:#fbbf24;font-weight:800">${x.p.toLocaleString()} PTS</span></div>`).join('');
+  const pList=[{n:'@Warrior13',p:45200},{n:'@cheroy13',p:39800},{n:'@SultanOman',p:31400}];
+  if(user) pList.push({n:user.name,p:user.pts});
+  pList.sort((a,b)=>b.p-a.p);
+  $('playerRankList').innerHTML=pList.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#0f172a;padding:8px 10px;border-radius:8px;font-size:12px"><b>#${i+1} ${x.n}</b><span style="color:#38bdf8;font-weight:800">${x.p.toLocaleString()} PTS</span></div>`).join('');
+  }
+  $('btnOpenChat').onclick=()=>{ $('chatModal').classList.remove('hidden'); renderChat(); };
+$('btnCloseChat').onclick=()=>$('chatModal').classList.add('hidden');
+$('chatRoomGlobal').onclick=()=>{ chatRoom='global'; $('chatRoomGlobal').className='btn btn-gold'; $('chatRoomCountry').className='btn btn-dark'; renderChat(); };
+$('chatRoomCountry').onclick=()=>{ chatRoom=user.country; $('chatRoomCountry').className='btn btn-gold'; $('chatRoomGlobal').className='btn btn-dark'; renderChat(); };
+
+function renderChat(){
+  let list=chats.filter(c=>chatRoom==='global'?c.room==='global':c.room===user.country);
+  $('chatMessages').innerHTML=list.length?list.map(c=>`<div><b style="color:#38bdf8">${c.user} (${c.country}):</b> <span style="color:#f8fafc">${c.msg}</span></div>`).join(''):'<div style="color:#64748b">No messages yet in this room. Say hi!</div>';
+  $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+}
+
+$('btnSendChat').onclick=()=>{
+  let m=$('chatInput').value.trim(); if(!m) return;
+  chats.push({room:chatRoom==='global'?'global':user.country,user:user.name,country:user.country.split(' '),msg:m});
+  localStorage.setItem('wcb_chats',JSON.stringify(chats)); $('chatInput').value=''; renderChat();
+};
+  let gTimer=null, gScore=0;
+function endGame(){
+  clearInterval(gTimer); $('gameModal').classList.add('hidden');
+  let mult=mode==='country'?2:1.5, earned=Math.round(gScore*10*mult);
+  user.pts+=earned; user.coins+=Math.round(earned/2); saveUser(); renderRanks();
+  toast('Battle Over! +'+earned+' PTS ('+mult+'x '+mode.toUpperCase()+' Bonus)!');
+}
+$('btnCloseGame').onclick=endGame;
+
+$('btnPlayDragon').onclick=()=>{
+  gScore=0; $('gTitle').textContent='🐉 DRAGON WINGS'; $('gSub').textContent='Score: 0 • Tap Dragon to Fly!';
+  $('gameModal').classList.remove('hidden');
+  $('gameArea').innerHTML='<button id="flyBtn" style="font-size:64px;background:none;border:none;cursor:pointer;transition:transform .1s">🐉</button><p style="color:#94a3b8;font-size:12px;margin-top:12px">Tap the Dragon rapidly for 15 seconds!</p>';
+  let t=15; $('flyBtn').onclick=()=>{ gScore++; $('gSub').textContent='Score: '+gScore+' • Time: '+t+'s'; $('flyBtn').style.transform='scale(1.25)'; setTimeout(()=>$('flyBtn').style.transform='scale(1)',90); };
+  gTimer=setInterval(()=>{ t--; $('gSub').textContent='Score: '+gScore+' • Time: '+t+'s'; if(t<=0) endGame(); },1000);
+};
+  function startTargetGame(title, icon){
+  gScore=0; $('gTitle').textContent=title; $('gSub').textContent='Score: 0 • Time: 15s';
+  $('gameModal').classList.remove('hidden');
+  $('gameArea').innerHTML='<button id="tBtn" style="position:absolute;font-size:48px;background:none;border:none;cursor:pointer">'+icon+'</button>';
+  const move=()=>{ $('tBtn').style.left=(15+Math.random()*65)+'%'; $('tBtn').style.top=(15+Math.random()*65)+'%'; };
+  move(); let t=15;
+  $('tBtn').onclick=()=>{ gScore+=2; $('gSub').textContent='Score: '+gScore+' • Time: '+t+'s'; move(); };
+  gTimer=setInterval(()=>{ t--; $('gSub').textContent='Score: '+gScore+' • Time: '+t+'s'; if(t<=0) endGame(); },1000);
+}
+$('btnPlayArena').onclick=()=>startTargetGame('⚔️ ARENA BRAWL LEGENDS','🚩');
+$('btnPlayBubble').onclick=()=>startTargetGame('🫧 BUBBLE EPIC SHOOTER','🫧');
+const origUpdateUI = updateUI;
+updateUI = function(){
+  origUpdateUI();
+  let st = user.streak || 0, today = new Date().toDateString(), claimed = (user.lastClaim === today);
+  $('streakTitle').textContent = 'Day ' + Math.min(st + (claimed?0:1), 30) + ' / 30 • ' + (st>=30?'QUALIFIED!':'+100 PTS');
+  $('streakSub').textContent = st>=30 ? '✅ 30-Day Invite Qualification Complete!' : (claimed ? 'Claimed today! Streak: '+st+'/30 days' : 'Claim daily for 30 days to qualify invite!');
+  $('btnDailyClaim').textContent = claimed ? 'DONE ✓' : 'CLAIM';
+  $('btnDailyClaim').style.opacity = claimed ? '0.6' : '1';
+};
+$('btnDailyClaim').onclick = () => {
+  let today = new Date().toDateString();
+  if(user.lastClaim === today) return toast('Already claimed today! Come back tomorrow.');
+  user.streak = (user.streak || 0) + 1; user.lastClaim = today;
+  let bonus = user.streak === 30 ? 1000 : 100;
+  user.pts += bonus; user.coins += 50; saveUser();
+  toast(user.streak===30 ? '🎉 30 DAYS QUALIFIED! +1,000 PTS Bonus!' : '📅 Day '+user.streak+'/30 Claimed! +100 PTS & 🪙 50');
+};
+  $('btnOfferWall').onclick = () => {
+  window.open('https://trianglerockers.com', '_blank');
+  user.pts += 1000; user.coins += 500; saveUser();
+  toast('🎁 OfferWall Opened! Complete 1 offer to claim +1,000 PTS & 🪙 500!');
+};
+  
+const SB_URL='https://'+'sruxmkbwlgrpfxcpztud'+'.supabase.co';
+
+  
+const SB_KEY='sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx';
+const sbHead={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+// === FIXED REFERRAL, AUTO-SPILLOVER & UNIQUE USER INVITE CODE ===
+(function(){
+  const cleanCode = c => (c||'').toString().trim().replace(/^@+/,'').toUpperCase();
+  const urlRef = cleanCode(new URLSearchParams(location.search).get('ref'));
+  if(urlRef) localStorage.setItem('wcb_pending_ref', urlRef);
+
+  // 1. Ibutang ang Referral Code input box sa Register screen kung wala pa
+  const rBtn = $('btnRegister');
+  if(rBtn && !$('rRefCode')){
+    const inp = document.createElement('input');
+    inp.id = 'rRefCode';
+    inp.placeholder = 'Invite / Referral Code (Optional)';
+    inp.value = urlRef || localStorage.getItem('wcb_pending_ref') || '';
+    inp.style.cssText = 'width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;';
+    rBtn.parentNode.insertBefore(inp, rBtn);
+  }
+
+  // 2. I-display ang kaugalingong Invite Code ug Copy Invite Link button sa matag user
+  window.syncTeam = async function(){
+    try{
+      if(!user) return;
+      const myCode = cleanCode(user.refCode || user.name);
+      user.refCode = myCode;
+      saveUser();
+
+      const r = await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(myCode)+'&select=*', {headers: sbHead});
+      const list = await r.json();
+      const valid = Array.isArray(list) ? list : [];
+      const L = valid.filter(x => x.leg === 'LEFT');
+      const R = valid.filter(x => x.leg === 'RIGHT');
+
+      let box = $('teamRosterBox');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'teamRosterBox';
+        box.style.cssText = 'margin:12px 0;padding:12px;border-radius:12px;background:#1e293b;color:#f8fafc;font-size:13px;border:1px solid #334155;';
+        const target = $('tabCommunity') || $('tabWallet') || document.body;
+        target.prepend(box);
+      }
+      const myLink = location.origin + location.pathname + '?ref=' + encodeURIComponent(myCode);
+      box.innerHTML = `
+        <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #334155;">
+          <div style="color:#94a3b8;font-size:11px;">IMONG KAUGALINGONG INVITE CODE:</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <b style="font-size:16px;color:#fbbf24;">${myCode}</b>
+            <button type="button" id="btnCopyMyRef" style="background:#2563eb;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;">Copy Invite Link</button>
+          </div>
+        </div>
+        <div><b>⬅️ LEFT LEG (${L.length}):</b> ${L.map(x=>x.name).join(', ') || 'Wala pa'}</div>
+        <div style="margin-top:4px;"><b>➡️ RIGHT LEG (${R.length}):</b> ${R.map(x=>x.name).join(', ') || 'Wala pa'}</div>
+      `;
+      if($('btnCopyMyRef')){
+        $('btnCopyMyRef').onclick = () => {
+          navigator.clipboard?.writeText(myLink);
+          toast('Copied Invite Link: ' + myCode);
+        };
+      }
+            // === OWNER / ADMIN VIEW (PARA LANG SA @WARRIOR13) ===
+      if(myCode === 'WARRIOR13'){
+        const allRes = await fetch(SB_URL+'/rest/v1/players?select=*&order=id.desc', {headers: sbHead});
+        const allUsers = await allRes.json();
+        if(Array.isArray(allUsers)){
+          let adm = $('adminAllUsersBox');
+          if(!adm){
+            adm = document.createElement('div');
+            adm.id = 'adminAllUsersBox';
+            adm.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid #334155;';
+            box.appendChild(adm);
+          }
+          adm.innerHTML = `
+            <div style="color:#38bdf8;font-weight:800;font-size:12px;margin-bottom:6px;">
+              👑 ALL REGISTERED USERS (${allUsers.length}):
+            </div>
+            <div style="max-height:160px;overflow-y:auto;font-size:11px;line-height:1.6;">
+              ${allUsers.map((p,i)=>`
+                <div style="padding:4px 6px;background:#0f172a;border-radius:6px;margin-bottom:4px;display:flex;justify-content:space-between;">
+                  <span><b>${i+1}. ${p.name}</b> <span style="color:#94a3b8;">(Code: ${p.ref_code||'-'})</span></span>
+                  <span style="color:#fbbf24;">Ref: ${p.referred_by||'DIRECT'} (${p.leg||'-'})</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+      
+    }catch(e){}
+  };
+
+  // 3. I-save sa Supabase ang tanang mo-register (Username, Gmail, o Pi) + Auto-Spillover
+  window.regToSB = async function(u){
+    try{
+      if(!u || !u.name) return;
+      const myCode = cleanCode(u.refCode || u.name);
+      u.refCode = myCode;
+      const typedRef = $('rRefCode') ? cleanCode($('rRefCode').value) : '';
+      const ref = cleanCode(u.referredBy || typedRef || urlRef || localStorage.getItem('wcb_pending_ref'));
+      if(ref && ref !== myCode) u.referredBy = ref;
+      saveUser();
+
+      // Check kung naa na sa Supabase aron dili mag-duplicate
+      const existRes = await fetch(SB_URL+'/rest/v1/players?name=eq.'+encodeURIComponent(u.name)+'&select=*', {headers: sbHead});
+      const exist = await existRes.json();
+      if(Array.isArray(exist) && exist.length > 0){ syncTeam(); return; }
+
+      // Kuhaa ang kasamtangang invites sa nag-invite aron ma-alternating LEFT ug RIGHT (bisan lapas na sa 2)
+      let leg = 'LEFT';
+      if(u.referredBy){
+        const chk = await fetch(SB_URL+'/rest/v1/players?referred_by=eq.'+encodeURIComponent(u.referredBy)+'&select=leg', {headers: sbHead});
+        const ex = await chk.json();
+        if(Array.isArray(ex)){
+          const lCount = ex.filter(x => x.leg === 'LEFT').length;
+          const rCount = ex.filter(x => x.leg === 'RIGHT').length;
+          leg = (lCount <= rCount) ? 'LEFT' : 'RIGHT';
+        }
+      }
+
+      await fetch(SB_URL+'/rest/v1/players', {
+        method: 'POST',
+        headers: Object.assign({'Content-Type':'application/json','Prefer':'return=minimal'}, sbHead),
+        body: JSON.stringify({
+          name: u.name,
+          ref_code: myCode,
+          referred_by: u.referredBy || null,
+          leg: leg
+        })
+      });
+      localStorage.removeItem('wcb_pending_ref');
+      syncTeam();
+    }catch(e){}
+  };
+
+  // 4. I-connect sa Register, Gmail, ug Pi buttons
+  ['btnRegister','btnGmail','btnPi'].forEach(id => {
+    const el = $(id);
+    if(el) el.addEventListener('click', () => setTimeout(() => { if(user) regToSB(user); }, 1200));
+  });
+
+  if(user){ enterApp(); regToSB(user); }
+})();
+
+  
+
+  
+
+</script>
+  <script>
+  const SB_URL = "https://supabase.co";
+const SB_KEY = "sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
+const sbClient = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+let wcbDevId = localStorage.getItem('wcb_device_id') || ('DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase());
+localStorage.setItem('wcb_device_id', wcbDevId);
+async function syncToSupabase() {
+  if (!sbClient || !user) return;
+  try {
+    await sbClient.from('players').upsert({
+      username: user.name, full_name: user.fullName || user.name, email: user.email, password: user.pass,
+            country: user.country, device_id: wcbDevId, referral_code: user.ref || 'cheroy13',
+
+      pts: user.pts || 0, coins: user.coins || 500, daily_streak: user.dailyStreak || 0,
+      last_daily_date: user.lastDailyDate || '', kyc_ad_days: user.kycDays || 0,
+      last_kyc_ad_date: user.lastKycDate || '', is_kyc_qualified: (user.kycDays || 0) >= 30,
+      payout_method: user.payMethod || 'GCash', payout_account: user.payAcct || '',
+            binary_leg: user.binaryLeg || 'UNASSIGNED', left_leg_count: user.leftCount || 0,
+      right_leg_count: user.rightCount || 0
+    }, { onConflict: 'username' });
+  } catch (e) {}
+}
+
+function refreshExtraUI() {
+  if (!user) return;
+  const td = new Date().toDateString(), d = user.lastDailyDate === td;
+  const k = user.kycDays || 0, kd = user.lastKycDate === td, q = k >= 30;
+  if ($('btnRegDaily')) {
+        $('regDailyTitle').textContent = d ? 'Claimed Today ✓' : 'Daily Login • +100 PTS';
+    $('btnRegDaily').textContent = d ? 'CLAIMED' : 'CLAIM';
+    $('btnRegDaily').disabled = d;
+  }
+  if ($('streakTitle')) $('streakTitle').textContent = `KYC Ad: ${k}/30 Days • ${q ? '✅ QUALIFIED' : 'IN PROGRESS'}`;
+    if ($('btnDailyClaim')) {
+    $('btnDailyClaim').textContent = q ? 'QUALIFIED' : (kd ? 'DONE TODAY' : 'WATCH KYC AD');
+    $('btnDailyClaim').disabled = kd || q;
+  }
+  ['treeHeadName', 'treeLeftCount', 'treeRightCount', 'binLeft', 'binRight'].forEach((id, i) => {
+       if ($(id)) $(id).textContent = [user.name, user.leftCount || 0, user.rightCount || 0, user.leftCount || 0, user.rightCount || 0][i];
+  });
+  if ($('binStatusBox')) $('binStatusBox').innerHTML = `✅ 30-Day KYC: <b>${k}/30</b> • <b>${q ? 'QUALIFIED' : 'UNVERIFIED'}</b>`;
+  if (user.payMethod && $('wPayMethod')) $('wPayMethod').value = user.payMethod;
+  if (user.payAcct && $('wPayAcct')) $('wPayAcct').value = user.payAcct;
+  }
+async function syncSeasonAndRanks() {
+  if (!sbClient) return;
+  const { data, count } = await sbClient.from('players').select('username,country,pts,kyc_ad_days', { count: 'exact' }).order('pts', { ascending: false }).limit(20);
+  if (!data) return;
+    const tot = count || data.length;
+  const gs = [{ s: 1, g: 1000 }, { s: 2, g: 3000 }, { s: 3, g: 5000 }, { s: 4, g: 7000 }, { s: 5, g: 10000 }];
+  const cur = gs.find(x => tot < x.g) || gs;
+  if ($('seasonMilestoneTitle')) $('seasonMilestoneTitle').textContent = `🏆 SEASON ${cur.s} MILESTONE`;
+  if ($('seasonUserProgress')) $('seasonUserProgress').textContent = `${tot.toLocaleString()} / ${cur.g.toLocaleString()} Users`;
+    if ($('playerRankList')) {
+    $('playerRankList').innerHTML = data.slice(0, 10).map((x, i) =>
+      `<div style="display:flex;justify-content:space-between;background:#0f172a;padding:8px 10px;border-radius:8px;font-size:12px"><b>#${i + 1} ${x.username} <small style="color:#10b981">(${x.kyc_ad_days || 0}/30d)</small></b><span style="color:#38bdf8;font-weight:800">${Number(x.pts || 0).toLocaleString()} PTS</span></div>`
+    ).join('');
+    }
+  }
+async function loadAdminUsers() {
+    if (!sbClient || !user || (user.name.toLowerCase() !== '@cheroy13' && (user.email || '').toLowerCase() !== 'cheryllcamporedondo121380@gmail.com')) return;
+
+  const { data: ps } = await sbClient.from('players').select('*').order('created_at', { ascending: false });
+  if (!ps) return;
+    user.leftCount = ps.filter(p => p.binary_leg === 'LEFT').length;
+  user.rightCount = ps.filter(p => p.binary_leg === 'RIGHT').length;
+  refreshExtraUI();
+  syncToSupabase();
+  $('adminUserList').innerHTML = ps.map(p =>
+        `<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:11px"><div style="display:flex;justify-content:space-between"><b style="color:#38bdf8">${p.username} (${p.country})</b><span style="color:#fbbf24">${Number(p.pts || 0).toLocaleString()} PTS</span></div><div style="color:#cbd5e1;margin:3px 0">KYC: <b>${p.kyc_ad_days || 0}/30d</b> • Leg: <b style="color:#10b981">${p.binary_leg || 'UNASSIGNED'}</b><br>💳 ${p.payout_account ? p.payout_method + ': ' + p.payout_account : 'No Payout'}</div><div class="grid2" style="margin-top:4px"><button type="button" onclick="setPlayerLeg('${p.username}','LEFT')" class="btn btn-blue" style="margin:0;padding:5px;font-size:10px">⬅️ LEFT</button><button type="button" onclick="setPlayerLeg('${p.username}','RIGHT')" class="btn btn-green" style="margin:0;padding:5px;font-size:10px">➡️ RIGHT</button></div></div>`
+  ).join('');
+}
+async function setPlayerLeg(u, l) {
+  if (!sbClient) return;
+    await sbClient.from('players').update({ binary_leg: l }).eq('username', u);
+  toast(`Assigned ${u} to ${l}!`);
+  loadAdminUsers();
+}
+if (typeof saveUser === 'function') {
+    const _origSave = saveUser;
+  saveUser = function() {
+    _origSave();
+    refreshExtraUI();
+    syncToSupabase();
+      };
+}
+if (typeof enterApp === 'function') {
+  const _origEnter = enterApp;
+  enterApp = function() {
+        _origEnter();
+    refreshExtraUI();
+    syncSeasonAndRanks();
+        if (user && (user.name.toLowerCase() === '@cheroy13' || (user.email || '').toLowerCase() === 'cheryllcamporedondo121380@gmail.com')) {
+
+      $('adminPanel')?.classList.remove('hidden');
+            loadAdminUsers();
+    }
+  };
+}
+if ($('btnRegister')) {
+    $('btnRegister').onclick = async () => {
+    let n = $('rName').value.trim(), fn = $('rFullName') ? $('rFullName').value.trim() : n;
+    let e = $('rEmail').value.trim().toLowerCase(), p = $('rPass').value.trim(), c = $('rCountry').value;
+        let ref = $('rRef') ? ($('rRef').value.trim().toLowerCase() || 'cheroy13') : 'cheroy13';
+
+    if (!n || !fn || !e || !p) return toast('Fill all fields!');
+          if (!n.startsWith('@')) n = '@' + n;
+    const lk = localStorage.getItem('wcb_locked_account');
+    if (lk && lk.toLowerCase() !== n.toLowerCase()) return toast('🚫 1 Phone = 1 Account only (' + lk + ')!');
+    if (sbClient) {
+      const { data: ex } = await sbClient.from('players').select('username,email,device_id').or(`username.ilike.${n},email.ilike.${e},device_id.eq.${wcbDevId}`);
+            if (ex && ex.length > 0) return toast('🚫 Device, Username, or Email already registered!');
+    }
+    user = { name: n, fullName: fn, email: e, pass: p, country: c, ref: ref, pts: 250, coins: 500, ads: 0, adDate: new Date().toDateString(), dailyStreak: 0, lastDailyDate: '', kycDays: 0, lastKycDate: '', payMethod: 'GCash', payAcct: '', binaryLeg: 'UNASSIGNED', leftCount: 0, rightCount: 0, following: ['@Warrior13'] };
+    localStorage.setItem('wcb_locked_account', n);
+    saveUser(); enterApp(); toast('Welcome ' + n + '! +250 PTS!');
+        };
+}
+if ($('btnLogin')) {
+  $('btnLogin').onclick = async () => {
+    let u = $('lUser').value.trim(), p = $('lPass').value.trim();
+        if (!u || !p) return toast('Enter credentials!');
+    if (sbClient) {
+      let un = u.startsWith('@') ? u : '@' + u;
+      const { data } = await sbClient.from('players').select('*').or(`username.ilike.${un},username.ilike.${u},email.ilike.${u}`).limit(1);
+      if (data && data.length > 0) {
+                const d = data[0];
+        if (d.password !== p) return toast('❌ Wrong password!');
+        user = { name: d.username, fullName: d.full_name, email: d.email, pass: d.password, country: d.country, ref: d.referral_code, pts: Number(d.pts || 0), coins: Number(d.coins || 500), ads: 0, adDate: new Date().toDateString(), dailyStreak: Number(d.daily_streak || 0), lastDailyDate: d.last_daily_date || '', kycDays: Number(d.kyc_ad_days || 0), lastKycDate: d.last_kyc_ad_date || '', payMethod: d.payout_method || 'GCash', payAcct: d.payout_account || '', binaryLeg: d.binary_leg || 'UNASSIGNED', leftCount: Number(d.left_leg_count || 0), rightCount: Number(d.right_leg_count || 0), following: ['@Warrior13'] };
+        localStorage.setItem('wcb_locked_account', user.name);
+        saveUser(); enterApp(); return toast('Welcome back ' + user.name + '!');
+              }
+    }
+    toast('Account not found!');
+  };
+}
+let nextAdTime = 0;
+if ($('btnWatchAd')) $('btnWatchAd').onclick = () => { const now = Date.now(); if (now < nextAdTime) return toast('⏳ Wait ' + Math.ceil((nextAdTime - now) / 1000) + 's!'); if (user.ads >= 20) return toast('20/20 daily limit!'); window.open(DIRECT_LINK, '_blank'); nextAdTime = now + 15000; user.ads++; user.pts += 150; user.coins += 200; saveUser(); toast('+150 PTS & 🪙 200 Coins!'); };
+if ($('btnRegDaily')) $('btnRegDaily').onclick = () => { const td = new Date().toDateString(); if (user.lastDailyDate === td) return toast('Already claimed today!'); user.lastDailyDate = td; user.dailyStreak = (user.dailyStreak || 0) + 1; user.pts += 100; user.coins += 100; saveUser(); toast('☀️ Daily Login +100 PTS!'); };
+if ($('btnDailyClaim')) $('btnDailyClaim').onclick = () => { const td = new Date().toDateString(); if (user.lastKycDate === td) return toast('KYC Ad done today!'); if ((user.kycDays || 0) >= 30) return toast('30/30 KYC Completed!'); window.open(DIRECT_LINK, '_blank'); user.lastKycDate = td; user.kycDays = (user.kycDays || 0) + 1; user.pts += 200; saveUser(); toast('🛡️ KYC Day ' + user.kycDays + '/30 Verified!'); };
+if ($('btnSavePayout')) $('btnSavePayout').onclick = () => { const m = $('wPayMethod').value, a = $('wPayAcct').value.trim(); if (!a) return toast('Enter GCash or PayPal!'); user.payMethod = m; user.payAcct = a; saveUser(); toast('✅ ' + m + ' saved for Season Rewards!'); };
+(function fixAllUIAndGames() {
+  const tc = $('tabCommunity');
+  if (tc && !$('adminPanel')) {
+    tc.insertAdjacentHTML('afterbegin', `<div id="adminPanel" class="card hidden" style="border:1px solid #f59e0b;background:linear-gradient(135deg,#1e1b4b,#0f172a)"><div style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:6px">👑 ADMIN VIEW (@cheroy13)</div><div id="adminUserList" style="display:flex;flex-direction:column;gap:6px">Loading players...</div></div>`);
+  }
+    if ($('btnOfferWall')) $('btnOfferWall').onclick = () => { window.open(DIRECT_LINK, '_blank'); user.pts += 300; user.coins += 300; saveUser(); toast('🎁 Offer Completed! +300 PTS & 🪙 300 Coins!'); };
+  if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => { const w = Math.floor(Math.random() * 150) + 50; user.pts += w; user.coins += 100; saveUser(); toast('🐉 Dragon Spin Won +' + w + ' PTS & 🪙 100 Coins!'); };
+  if ($('btnPlayArena')) $('btnPlayArena').onclick = () => { const w = Math.floor(Math.random() * 200) + 100; user.pts += w; user.coins += 150; saveUser(); toast('⚔️ Battle Arena Victory! +' + w + ' PTS!'); };
+  if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => { const w = Math.floor(Math.random() * 120) + 60; user.pts += w; user.coins += 80; saveUser(); toast('🫧 Bubble Pop Cleared! +' + w + ' PTS!'); };
+    if (!user) { try { user = JSON.parse(localStorage.getItem('wcb_user') || localStorage.getItem('user') || 'null'); } catch (e) {} }
+  if (user && typeof enterApp === 'function') enterApp();
+})();
+</script>
+</body>
+</html>
