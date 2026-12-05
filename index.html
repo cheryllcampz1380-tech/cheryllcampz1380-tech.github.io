@@ -458,24 +458,28 @@ function renderCommunity(){
     </div>`;
   }).join('');
 }
-  function renderRanks(){
-  const cList=[{c:'🇵🇭 Philippines',p:148500},{c:'🇴🇲 Oman',p:132400},{c:'🇯🇵 Japan',p:129100},{c:'🇺🇸 USA',p:118900}];
-  if(user && !cList.some(x=>x.c===user.country)) cList.push({c:user.country,p:user.pts});
-  cList.forEach(x=>{ if(user && x.c===user.country) x.p+=user.pts; });
-  cList.sort((a,b)=>b.p-a.p);
-  $('countryRankList').innerHTML=cList.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#0f172a;padding:8px 10px;border-radius:8px;font-size:12px"><b>#${i+1} ${x.c}</b><span style="color:#fbbf24;font-weight:800">${x.p.toLocaleString()} PTS</span></div>`).join('');
-  const pList=[{n:'@Warrior13',p:45200},{n:'@cheroy13',p:39800},{n:'@SultanOman',p:31400}];
-  if(user) pList.push({n:user.name,p:user.pts});
-  pList.sort((a,b)=>b.p-a.p);
-  $('playerRankList').innerHTML=pList.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#0f172a;padding:8px 10px;border-radius:8px;font-size:12px"><b>#${i+1} ${x.n}</b><span style="color:#38bdf8;font-weight:800">${x.p.toLocaleString()} PTS</span></div>`).join('');
+  async function renderRanks(){
+  $('rankTimer').textContent='Season 1 • Live Rankings';
+  if($('countryRanks')) $('countryRanks').innerHTML='<div style="font-size:12px;color:var(--muted);padding:8px;">Global Live Leaderboard (Supabase)</div>';
+  try{
+    const res=await fetch(`${SB_URL}/rest/v1/users?select=name,country,pts&order=pts.desc&limit=20`,{
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+    });
+    const list=await res.json();
+    if(!Array.isArray(list)||!list.length){
+      $('playerRanks').innerHTML='<div style="padding:12px;color:var(--muted);">No players yet.</div>';
+      return;
+    }
+    $('playerRanks').innerHTML=list.map((x,i)=>`
+      <div class="list-item">
+        <span><b>#${i+1}</b> @${x.name} <small style="color:var(--muted)">(${x.country||'Global'})</small></span>
+        <b>${(x.pts||0).toLocaleString()} PTS</b>
+      </div>`).join('');
+  }catch(e){
+    $('playerRanks').innerHTML='<div style="padding:12px;color:var(--muted);">Loading live ranks...</div>';
   }
-  $('btnOpenChat').onclick=()=>{ $('chatModal').classList.remove('hidden'); renderChat(); };
-$('btnCloseChat').onclick=()=>$('chatModal').classList.add('hidden');
-$('chatRoomGlobal').onclick=()=>{ chatRoom='global'; $('chatRoomGlobal').className='btn btn-gold'; $('chatRoomCountry').className='btn btn-dark'; renderChat(); };
-$('chatRoomCountry').onclick=()=>{ chatRoom=user.country; $('chatRoomCountry').className='btn btn-gold'; $('chatRoomGlobal').className='btn btn-dark'; renderChat(); };
+}
 
-function renderChat(){
-  let list=chats.filter(c=>chatRoom==='global'?c.room==='global':c.room===user.country);
   $('chatMessages').innerHTML=list.length?list.map(c=>`<div><b style="color:#38bdf8">${c.user} (${c.country}):</b> <span style="color:#f8fafc">${c.msg}</span></div>`).join(''):'<div style="color:#64748b">No messages yet in this room. Say hi!</div>';
   $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
 }
