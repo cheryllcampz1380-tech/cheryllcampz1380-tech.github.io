@@ -597,8 +597,8 @@ const sbHead={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'a
           toast('Copied Invite Link: ' + myCode);
         };
       }
-            // === OWNER / ADMIN VIEW (PARA LANG SA @WARRIOR13) ===
-      if(myCode === 'cheroy13'){
+            // === OWNER / ADMIN VIEW (PARA LANG SA @cheroy13) ===
+      if(myCode === '@cheroy13'){
         const allRes = await fetch(SB_URL+'/rest/v1/players?select=*&order=id.desc', {headers: sbHead});
         const allUsers = await allRes.json();
         if(Array.isArray(allUsers)){
@@ -829,10 +829,12 @@ if ($('btnSavePayout')) $('btnSavePayout').onclick = () => { if (!user) return t
 (function initFounderAndGames() {
   const qp = new URLSearchParams(location.search);
   if (qp.get('founder') === 'cheroy13') localStorage.setItem('wcb_founder_device', '1');
-  if (!user && localStorage.getItem('wcb_founder_device') === '1') {
-    user = { name: 'cheroy13', fullName: 'Founder Cheroy13', email: 'founder@pi.app', country: 'Philippines', ref: 'cheroy13', pts: 0, coins: 1000, ads: 0, dailyStreak: 1, kycDays: 30, payMethod: 'GCash', payAcct: '', binaryLeg: 'HEAD', leftCount: 0, rightCount: 0, following: [] };
+    if (!user && localStorage.getItem('wcb_founder_device') === '1') {
+    user = { name: '@cheroy13', fullName: 'Founder Cheroy13', email: 'cheryllcamporedondo121380@gmail.com', country: 'Philippines', ref: 'cheroy13', pts: 0, coins: 1000, ads: 0, dailyStreak: 1, kycDays: 30, payMethod: 'GCash', payAcct: '', binaryLeg: 'HEAD', leftCount: 0, rightCount: 0, following: [] };
+    localStorage.setItem('wcb_locked_account', '@cheroy13');
     saveUser();
   }
+
   const tc = $('tabCommunity');
   if (tc && !$('adminPanel')) tc.insertAdjacentHTML('afterbegin', `<div id="adminPanel" class="card hidden" style="border:1px solid #f59e0b;background:linear-gradient(135deg,#1e1b4b,#0f172a)"><div style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:6px">👑 FOUNDER ADMIN (@cheroy13)</div><div id="adminUserList" style="display:flex;flex-direction:column;gap:6px">Loading players...</div></div>`);
   if ($('btnOfferWall')) $('btnOfferWall').onclick = () => { if (!user) return toast('Please login first!'); window.open('https://trianglerockers.com', '_blank'); toast('🎁 Complete an offer in CPAgrip to earn!'); };
