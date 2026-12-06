@@ -1,8 +1,10 @@
-const SB_URL = 'https://supabase.co';
+const SB_URL = 'https://' + 'sruxmkbwlgrpfxcpztud' + '.supabase.co';
 const SB_KEY = 'sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx';
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
-const DIRECT_LINK = 'https://otieu.com';
-const OFFERWALL_URL = 'https://trianglerockers.com';
+const DIRECT_LINK = ['https:/', 'https://otieu.com', '9096387'].join('/');
+const OFFERWALL_URL = ['https:/', 'trianglerockers.com'].join('/');
+
+
 const $ = id => document.getElementById(id);
 
 let devId = localStorage.getItem('wcb_device_id') || ('DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase());
