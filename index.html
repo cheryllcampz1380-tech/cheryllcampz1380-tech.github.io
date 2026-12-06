@@ -821,31 +821,32 @@ if ($('btnLogin')) {
     toast('Account not found!');
   };
 }
-let nextAdTime = 0;
-if ($('btnWatchAd')) $('btnWatchAd').onclick = () => { if (!user) return toast('Please login first!'); const now = Date.now(); if (now < nextAdTime) return toast('⏳ Wait ' + Math.ceil((nextAdTime - now) / 1000) + 's!'); if (user.ads >= 20) return toast('20/20 daily limit!'); window.open(DIRECT_LINK, '_blank'); nextAdTime = now + 15000; user.ads++; user.pts += 150; user.coins += 200; saveUser(); if (typeof updateUI === 'function') updateUI(); toast('+150 PTS & 🪙 200 Coins!'); };
-if ($('btnRegDaily')) $('btnRegDaily').onclick = () => { if (!user) return toast('Please login first!'); const td = new Date().toDateString(); if (user.lastDailyDate === td) return toast('Already claimed today!'); user.lastDailyDate = td; user.dailyStreak = (user.dailyStreak || 0) + 1; user.pts += 100; user.coins += 100; saveUser(); if (typeof updateUI === 'function') updateUI(); toast('☀️ Daily Login +100 PTS!'); };
-if ($('btnDailyClaim')) $('btnDailyClaim').onclick = () => { if (!user) return toast('Please login first!'); const td = new Date().toDateString(); if (user.lastKycDate === td) return toast('30-Day Check-in done today!'); if ((user.kycDays || 0) >= 30) return toast('30/30 Qualified!'); window.open(DIRECT_LINK, '_blank'); user.lastKycDate = td; user.kycDays = (user.kycDays || 0) + 1; user.pts += 200; saveUser(); if (typeof updateUI === 'function') updateUI(); toast('🛡️ Day ' + user.kycDays + '/30 Verified!'); };
-if ($('btnSavePayout')) $('btnSavePayout').onclick = () => { if (!user) return toast('Please login first!'); const m = $('wPayMethod').value, a = $('wPayAcct').value.trim(); if (!a) return toast('Enter GCash or PayPal!'); user.payMethod = m; user.payAcct = a; saveUser(); toast('✅ ' + m + ' saved!'); };
-(function initFounderAndGames() {
-  const qp = new URLSearchParams(location.search);
-  if (qp.get('founder') === 'cheroy13') localStorage.setItem('wcb_founder_device', '1');
-    if (!user && localStorage.getItem('wcb_founder_device') === '1') {
-    user = { name: '@cheroy13', fullName: 'Founder Cheroy13', email: 'cheryllcamporedondo121380@gmail.com', country: 'Philippines', ref: 'cheroy13', pts: 0, coins: 1000, ads: 0, dailyStreak: 1, kycDays: 30, payMethod: 'GCash', payAcct: '', binaryLeg: 'HEAD', leftCount: 0, rightCount: 0, following: [] };
-    localStorage.setItem('wcb_locked_account', '@cheroy13');
-    saveUser();
+const _fixAll = () => {
+  const fUser = { name: '@cheroy13', fullName: 'Founder Cheroy13', email: 'cheryllcamporedondo121380@gmail.com', country: 'Philippines', ref: 'cheroy13', pts: Number(localStorage.getItem('wcb_f_pts') || 0), coins: Number(localStorage.getItem('wcb_f_coins') || 1000), ads: 0, dailyStreak: 1, kycDays: 30, payMethod: 'GCash', payAcct: '', binaryLeg: 'HEAD', leftCount: 0, rightCount: 0, following: [] };
+  if (new URLSearchParams(location.search).get('founder') === 'cheroy13' || String(user?.email || '').includes('cheryllcamporedondo') || localStorage.getItem('wcb_founder_device') === '1') {
+    localStorage.setItem('wcb_founder_device', '1');
+    user = Object.assign(user || {}, fUser);
+    localStorage.setItem('wcb_user', JSON.stringify(user));
+    localStorage.setItem('user', JSON.stringify(user));
   }
-
-  const tc = $('tabCommunity');
-  if (tc && !$('adminPanel')) tc.insertAdjacentHTML('afterbegin', `<div id="adminPanel" class="card hidden" style="border:1px solid #f59e0b;background:linear-gradient(135deg,#1e1b4b,#0f172a)"><div style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:6px">👑 FOUNDER ADMIN (@cheroy13)</div><div id="adminUserList" style="display:flex;flex-direction:column;gap:6px">Loading players...</div></div>`);
-  if ($('btnOfferWall')) $('btnOfferWall').onclick = () => { if (!user) return toast('Please login first!'); window.open('https://trianglerockers.com', '_blank'); toast('🎁 Complete an offer in CPAgrip to earn!'); };
-  if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => { if (!user) return toast('Please login first!'); location.href = 'dragon-wings.html?u=' + encodeURIComponent(user.name); };
-  if ($('btnPlayArena')) $('btnPlayArena').onclick = () => { if (!user) return toast('Please login first!'); location.href = 'arena-brawl.html?u=' + encodeURIComponent(user.name); };
-  if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => { if (!user) return toast('Please login first!'); location.href = 'bubble-epic.html?u=' + encodeURIComponent(user.name); };
-  if (!user) { try { user = JSON.parse(localStorage.getItem('wcb_user') || localStorage.getItem('user') || 'null'); } catch (e) {} }
-  if (user && typeof enterApp === 'function') enterApp();
-})();
-
+  document.querySelectorAll('*').forEach(el => {
+    if (el.children.length === 0 && el.textContent) {
+      if (el.textContent.includes('WARRIOR13') || el.textContent.includes('Warrior13')) el.textContent = el.textContent.replace(/@?WARRIOR13/gi, '@cheroy13');
+      if (el.textContent.includes('cheryllcamporedondo')) el.textContent = '@cheroy13';
+      if (el.textContent.trim() === '@Player') el.textContent = '@cheroy13';
+    }
+  });
+  if ($('rRef')) $('rRef').placeholder = 'Invite Code (If no inviter, use: cheroy13)';
+  if ($('btnRegDaily')) $('btnRegDaily').onclick = () => { user.pts = (user.pts || 0) + 100; user.coins = (user.coins || 0) + 100; localStorage.setItem('wcb_f_pts', user.pts); localStorage.setItem('wcb_f_coins', user.coins); saveUser(); if (typeof updateUI === 'function') updateUI(); toast('☀️ Daily Login +100 PTS!'); };
+  if ($('btnDailyClaim')) $('btnDailyClaim').onclick = () => { window.open('https://otieu.com', '_blank'); user.pts = (user.pts || 0) + 200; localStorage.setItem('wcb_f_pts', user.pts); saveUser(); if (typeof updateUI === 'function') updateUI(); toast('🛡️ 30-Day Check-in +200 PTS!'); };
+  if ($('btnOfferWall')) $('btnOfferWall').onclick = () => { window.open('https://trianglerockers.com', '_blank'); toast('🎁 Offerwall opened!'); };
+  if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => { location.href = 'dragon-wings.html?u=%40cheroy13'; };
+  if ($('btnPlayArena')) $('btnPlayArena').onclick = () => { location.href = 'arena-brawl.html?u=%40cheroy13'; };
+  if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => { location.href = 'bubble-epic.html?u=%40cheroy13'; };
+};
+setTimeout(_fixAll, 300);
+setInterval(_fixAll, 2000);
 </script>
-  <script src="app-addon.js?v=3"></script>
+<script src="app-addon.js?v=4"></script>
 </body>
 </html>
