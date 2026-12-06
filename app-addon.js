@@ -137,3 +137,116 @@ function bindAllButtons() {
   if ($('btnWatchAd')) $('btnWatchAd').onclick = () => {
     const u = getU(); if (!u) return toast('Login first!');
     const now = Date.now();
+        if (now < nextAdTime) return toast('⏳ Wait ' + Math.ceil((nextAdTime - now) / 1000) + 's!');
+    if ((u.ads || 0) >= 20) return toast('20/20 daily limit!');
+    window.open(AD_URL, '_blank');
+    nextAdTime = now + 15000;
+    u.ads = (u.ads || 0) + 1; u.pts = (u.pts || 0) + 150; u.coins = (u.coins || 0) + 200;
+    setU(u); refreshExtraUI(); syncToSupabase();
+    toast('+150 PTS & 🪙 200 Coins!');
+  };
+
+  if ($('btnRegDaily')) $('btnRegDaily').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    const td = new Date().toDateString();
+    if (u.lastDailyDate === td) return toast('Already claimed today!');
+    u.lastDailyDate = td; u.dailyStreak = (u.dailyStreak || 0) + 1; u.pts = (u.pts || 0) + 100; u.coins = (u.coins || 0) + 100;
+    setU(u); refreshExtraUI(); syncToSupabase();
+    toast('☀️ Daily Login +100 PTS!');
+  };
+
+  if ($('btnDailyClaim')) $('btnDailyClaim').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    const td = new Date().toDateString();
+    if (u.lastKycDate === td) return toast('30-Day Check-in done today!');
+    if ((u.kycDays || 0) >= 30) return toast('30/30 Qualified!');
+    window.open(AD_URL, '_blank');
+    u.lastKycDate = td; u.kycDays = (u.kycDays || 0) + 1; u.pts = (u.pts || 0) + 200;
+    setU(u); refreshExtraUI(); syncToSupabase();
+    toast('🛡️ Day ' + u.kycDays + '/30 Verified! +200 PTS!');
+  };
+
+  if ($('btnOfferWall')) $('btnOfferWall').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    window.open('https://trianglerockers.com', '_blank');
+    toast('🎁 Complete an offer in CPAgrip to earn!');
+  };
+
+  if ($('btnSavePayout')) $('btnSavePayout').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    const m = $('wPayMethod')?.value || 'GCash', a = $('wPayAcct')?.value.trim();
+    if (!a) return toast('Enter GCash or PayPal!');
+    u.payMethod = m; u.payAcct = a; setU(u); syncToSupabase();
+    toast('✅ ' + m + ' saved!');
+  };
+
+  if ($('btnPlayDragon')) $('btnPlayDragon').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    location.href = 'dragon-wings.html?u=' + encodeURIComponent(u.name);
+  };
+  if ($('btnPlayArena')) $('btnPlayArena').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    location.href = 'arena-brawl.html?u=' + encodeURIComponent(u.name);
+  };
+  if ($('btnPlayBubble')) $('btnPlayBubble').onclick = () => {
+    const u = getU(); if (!u) return toast('Login first!');
+    location.href = 'bubble-epic.html?u=' + encodeURIComponent(u.name);
+  };
+
+  if ($('btnRegister')) $('btnRegister').onclick = async () => {
+    let n = $('rName').value.trim(), fn = $('rFullName') ? $('rFullName').value.trim() : n, e = $('rEmail').value.trim().toLowerCase(), p = $('rPass').value.trim(), c = $('rCountry').value;
+    let ref = $('rRef') ? ($('rRef').value.trim().toLowerCase().replace('@', '') || 'cheroy13') : 'cheroy13';
+    if (!n || !fn || !e || !p) return toast('Fill all fields!');
+    if (!n.startsWith('@')) n = '@' + n;
+    const lk = localStorage.getItem('wcb_locked_account');
+    if (lk && lk.toLowerCase() !== n.toLowerCase()) return toast('🚫 1 Name, 1 Email, 1 Device only (' + lk + ')!');
+    if (sbClient) {
+      const { data: ex } = await sbClient.from('players').select('username,email,device_id').or(`username.ilike.${n},email.ilike.${e},device_id.eq.${wcbDevId}`);
+      if (ex && ex.length > 0) return toast('🚫 Device, Name, or Email already registered!');
+    }
+    const newU = { name: n, fullName: fn, email: e, pass: p, country: c, ref: ref, pts: 250, coins: 500, ads: 0, adDate: new Date().toDateString(), dailyStreak: 0, lastDailyDate: '', kycDays: 0, lastKycDate: '', payMethod: 'GCash', payAcct: '', binaryLeg: 'UNASSIGNED', leftCount: 0, rightCount: 0, following: ['@cheroy13'] };
+    localStorage.setItem('wcb_locked_account', n);
+    setU(newU); syncToSupabase(); forceEnterDashboard();
+    toast('Welcome ' + n + '! +250 PTS!');
+  };
+
+  if ($('btnLogin')) $('btnLogin').onclick = async () => {
+    let u = $('lUser').value.trim(), p = $('lPass').value.trim();
+    if (!u || !p) return toast('Enter credentials!');
+    if (u.toLowerCase().replace('@', '') === 'cheroy13') {
+      const fU = Object.assign(getU() || {}, { name: '@cheroy13', fullName: 'Founder Cheroy13', email: 'cheryllcamporedondo121380@gmail.com', country: 'Philippines', ref: 'cheroy13', pts: 0, coins: 1000, kycDays: 30, binaryLeg: 'HEAD' });
+      localStorage.setItem('wcb_founder_device', '1');
+      localStorage.setItem('wcb_locked_account', '@cheroy13');
+      setU(fU); syncToSupabase(); forceEnterDashboard();
+      return toast('👑 Welcome Founder @cheroy13!');
+    }
+    if (sbClient) {
+      let un = u.startsWith('@') ? u : '@' + u;
+      const { data } = await sbClient.from('players').select('*').or(`username.ilike.${un},username.ilike.${u},email.ilike.${u}`).limit(1);
+      if (data && data.length > 0) {
+        const d = data[0];
+        if (d.password !== p) return toast('❌ Wrong password!');
+        const loggedU = { name: d.username, fullName: d.full_name, email: d.email, pass: d.password, country: d.country, ref: d.referral_code, pts: Number(d.pts || 0), coins: Number(d.coins || 500), ads: 0, adDate: new Date().toDateString(), dailyStreak: Number(d.daily_streak || 0), lastDailyDate: d.last_daily_date || '', kycDays: Number(d.kyc_ad_days || 0), lastKycDate: d.last_kyc_ad_date || '', payMethod: d.payout_method || 'GCash', payAcct: d.payout_account || '', binaryLeg: d.binary_leg || 'UNASSIGNED', leftCount: Number(d.left_leg_count || 0), rightCount: Number(d.right_leg_count || 0), following: ['@cheroy13'] };
+        localStorage.setItem('wcb_locked_account', loggedU.name);
+        setU(loggedU); forceEnterDashboard();
+        return toast('Welcome back ' + loggedU.name + '!');
+      }
+    }
+    toast('Account not found!');
+  };
+}
+
+(function bootAll() {
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('founder') === 'cheroy13') localStorage.setItem('wcb_founder_device', '1');
+  let u = getU();
+  if (localStorage.getItem('wcb_founder_device') === '1' || isFounder(u)) {
+    u = Object.assign(u || {}, { name: '@cheroy13', fullName: 'Founder Cheroy13', email: 'cheryllcamporedondo121380@gmail.com', country: 'Philippines', ref: 'cheroy13', pts: u?.pts || 0, coins: u?.coins || 1000, kycDays: 30, binaryLeg: 'HEAD' });
+    localStorage.setItem('wcb_locked_account', '@cheroy13');
+    setU(u);
+    syncToSupabase();
+  }
+  bindAllButtons();
+  if (u) forceEnterDashboard();
+})();
+
