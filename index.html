@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>World Country Battle — Play & Earn</title>
-<script src="https://jsdelivr.net"></script>
+<script>document.write('<scr'+'ipt src="'+atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9Ac3VwYWJhc2Uvc3VwYWJhc2UtanNAMg==')+'"></scr'+'ipt>');</script>
+
 <script src="https://minepi.com"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
@@ -35,47 +36,43 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;bo
 </head>
 <body>
 <div class="header">
-<div><div class="logo">⚔️ WORLD COUNTRY BATTLE</div><span class="badge">PI SDK + WEB3</span></div>
-<button onclick="toggleDrawer()" style="background:none;border:1px solid #fbbf24;color:#fbbf24;padding:6px 11px;border-radius:8px;font-size:16px">☰</button>
+  <div><div class="logo">⚔️ WORLD COUNTRY BATTLE</div><span class="badge">PI SDK + WEB3</span></div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:5px 8px;margin:0;font-size:12px"><option value="en">🇺🇸 EN</option><option value="tl">🇵🇭 PH/BIS</option><option value="ar">🇸🇦 AR</option><option value="es">🇪🇸 ES</option><option value="hi">🇮🇳 HI</option><option value="id">🇮🇩 ID</option></select>
+    <button id="menuBtn" class="menu-btn hidden" onclick="toggleDrawer()" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:6px 10px;border-radius:8px;font-size:16px">☰</button>
+  </div>
 </div>
-<div id="drawer" class="drawer">
-<h3 class="gold" style="margin-bottom:15px">⚔️ BATTLE MENU</h3>
-<div class="row" onclick="nav('games')">🎮 Games & Daily Tasks</div>
-<div class="row" onclick="nav('community')">🌳 Binary Tree & Community</div>
-<div class="row" onclick="nav('rankings')">🏆 Season Milestones & Top 10</div>
-<div class="row" onclick="nav('wallet')">💰 Wallet & Payout Settings</div>
-<div class="row" onclick="checkPiStatus()">🥧 Pi Network SDK Status</div>
-<button class="btn" style="background:#dc2626;color:#fff;margin-top:20px" onclick="logout()">🚪 Log Out</button>
+  <div id="drawer" class="drawer">
+  <h3 class="gold" style="margin-bottom:15px">⚔️ WCB MENU</h3>
+  <div class="row" onclick="nav('games');toggleDrawer()">🎮 4 Mini-Games</div>
+  <div class="row" onclick="nav('community');toggleDrawer()">🌐 Binary & Referral</div>
+  <div class="row" onclick="nav('rankings');toggleDrawer()">🏆 Top 10 Leaderboards</div>
+  <div class="row" onclick="nav('wallet');toggleDrawer()">💰 Payouts & Rules</div>
+  <div class="row" onclick="checkPiStatus();toggleDrawer()">✅ Pi SDK Status</div>
+      <button class="btn" style="background:#dc2626" onclick="logoutUser()">🚪 Logout</button>
 </div>
 <div id="authSection" class="card">
-<h2 class="gold" style="text-align:center">🐉⚔️🌍 WELCOME!</h2>
-<p class="muted" style="text-align:center;margin-bottom:10px">Real Identity • 1 Device • Play & Earn</p>
-<div id="loginBox">
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPass" type="password" placeholder="Password">
-<button class="btn" onclick="loginUser()">🔓 LOG IN</button>
-<button class="btn btn-blue" onclick="loginPi()">🥧 CONTINUE WITH PI NETWORK</button>
-<p onclick="forgotPassword()" style="text-align:center;color:#38bdf8;font-size:12px;margin-top:10px;cursor:pointer">🔑 Forgot Password? Reset Here</p>
-<p onclick="toggleAuth(true)" style="text-align:center;color:#fbbf24;font-size:13px;margin-top:10px;cursor:pointer">Not a User? <b>Click Register</b></p>
-</div>
-<div id="regBox" class="hidden">
-
-<input id="regUser" type="text" placeholder="Username (e.g. player123)">
-<input id="regEmail" type="email" placeholder="Valid Email Address">
-<input id="regPass" type="password" placeholder="Create Password">
-<input id="regPass2" type="password" placeholder="Rewrite / Confirm Password">
-<select id="regCountry">
-<option value="🇵🇭 Philippines">🇵🇭 Philippines</option>
-<option value="🇴🇲 Oman">🇴🇲 Oman</option>
-<option value="🇺🇸 USA">🇺🇸 USA</option>
-<option value="🇯🇵 Japan">🇯🇵 Japan</option>
-<option value="🇦🇪 UAE">🇦🇪 UAE</option>
-<option value="🇸🇦 Saudi Arabia">🇸🇦 Saudi Arabia</option>
-<option value="🌍 International / Other">🌍 International / Other</option>
-</select>
-<label style="font-size:12px;color:#fbbf24;font-weight:700;display:block;margin-top:6px">🤝 Invite Code (If no inviter, use: cheroy13)</label>
-<input id="regInvite" type="text" value="cheroy13" placeholder="Enter Invite Code">
-<button class="btn btn-green" onclick="registerUser()">🚀 CREATE ACCOUNT (+250 PTS)</button>
+  <h2 id="tWelcome" class="gold" style="text-align:center">🐉⚔️🌍 WELCOME!</h2>
+  <p id="tSub" class="muted" style="text-align:center;margin-bottom:12px">Real Identity • 1 Device • Play & Earn</p>
+  <div id="loginBox">
+    <input id="loginEmail" type="text" placeholder="Username (@player) or Email">
+        <div style="position:relative"><input id="loginPass" type="password" placeholder="Password"><span onclick="toggleEye('loginPass')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
+    <button id="tLoginBtn" class="btn" onclick="loginUser()">🔐 LOG IN</button>
+    <button class="btn" style="background:#fff;color:#111" onclick="loginGoogle()">🌐 Continue with Google / Gmail</button>
+    <button class="btn btn-blue" onclick="loginPi()">π Continue with Pi Network</button>
+    <p onclick="forgotPassword()" style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px;cursor:pointer">Forgot Password?</p>
+    <p id="tNoAcc" onclick="toggleAuth(true)" style="text-align:center;color:#fbbf24;font-size:13px;margin-top:10px;cursor:pointer">No account? Create Account (+250 PTS)</p>
+  </div>
+    <div id="regBox" class="hidden">
+    <input id="regName" type="text" placeholder="Real Full Name (Required for Payout)">
+    <input id="regUser" type="text" placeholder="Username (e.g. player123)">
+    <input id="regEmail" type="email" placeholder="Gmail / Email Address">
+    <div style="position:relative"><input id="regPass" type="password" placeholder="Create Password"><span onclick="toggleEye('regPass')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
+    <div style="position:relative"><input id="regPass2" type="password" placeholder="Confirm Password"><span onclick="toggleEye('regPass2')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
+    <select id="regCountry"><option value="">-- Select Your Country (All Nations) --</option></select>
+          <input id="regRef" type="text" value="cheroy13" placeholder="Sponsor / Upline Username">
+    <button id="tRegBtn" class="btn btn-green" onclick="registerUser()">🚀 REGISTER (+250 PTS)</button>
+      
 <p onclick="toggleAuth(false)" style="text-align:center;color:#94a3b8;font-size:13px;margin-top:10px;cursor:pointer">Already have an account? <b>Log In</b></p>
 </div>
 </div>
@@ -162,7 +159,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;bo
 <input id="payDetails" type="text" placeholder="Enter GCash Number / PayPal Email / Pi Address">
 <button class="btn btn-green" onclick="savePayout()">💾 SAVE PAYOUT DETAILS</button>
 </div></div></div>
-<div class="tabs">
+<div class="tabs hidden">
+  
 <div class="tab active" id="nav-games" onclick="nav('games')">🎮<br>GAMES</div>
 <div class="tab" id="nav-community" onclick="nav('community')">🌍<br>COMMUNITY</div>
 <div class="tab" id="nav-rankings" onclick="nav('rankings')">🏆<br>RANKINGS</div>
