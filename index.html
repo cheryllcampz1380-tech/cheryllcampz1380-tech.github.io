@@ -82,82 +82,82 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;bo
 <div style="text-align:right"><div class="gold"><span id="uiPts">0</span> PTS</div><div class="muted">🪙 <span id="uiCoins">0</span> COINS</div></div>
 </div>
 <div id="tab-games">
-<div class="card">
-<h4 class="gold">📅 30-DAY QUALIFYING STREAK</h4>
-<p class="muted">Day <span id="uiStreak">0</span> / 30 • Watch Ad per check-in (+200 PTS)</p>
-<button class="btn" onclick="claimStreak()">CLAIM & WATCH AD</button>
-</div>
-<div class="card">
-<h4 class="gold">☀️ REGULAR DAILY LOGIN</h4>
-<p class="muted">Daily Login • Watch Ad (+100 PTS)</p>
-<button class="btn btn-blue" onclick="claimDaily()">CLAIM & WATCH AD</button>
-</div>
-<div class="card">
-  <h4 class="gold">📢 FEATURED SPONSORED AD</h4>
-<p class="muted">+150 PTS & 🪙 200 • Today: <span id="uiAds">0</span> / 20 • Unlock Skins & Armor</p>
-<button class="btn" onclick="watchSponsoredAd()">WATCH AD TO EARN</button>
-</div>
-<div class="card">
-<h4 class="gold">🎁 SUPER BONUS OFFERWALL</h4>
-<p class="muted">Complete 1 Verified Task (+1,000 PTS & 🪙 500)</p>
-<button class="btn btn-green" onclick="openOfferwall()">OPEN CPAGRIP OFFERS</button>
-</div>
-<div class="card">
-<h4 class="gold">🎮 3D MINI-GAMES (3,000 LEVELS + SKINS)</h4>
-<p class="muted" style="margin-bottom:8px">Watch Ads to unlock Levels, 3D Skins, Armor & Power-Ups!</p>
-<div class="row"><div><b>🐉 Dragon Wings 3D</b><div class="muted">3,000 Levels • Fire & Armor Skins</div></div><button class="btn" style="width:auto;margin:0" onclick="openGame('dragon-wings.html')">PLAY</button></div>
-<div class="row"><div><b>⚔️ Arena Brawl 3D</b><div class="muted">3,000 Levels • Sword, Shield & Power-Ups</div></div><button class="btn" style="width:auto;margin:0" onclick="openGame('arena-brawl.html')">PLAY</button></div>
-<div class="row"><div><b>🫧 Bubble Epic 3D</b><div class="muted">3,000 Levels • Plasma & Crystal Orbs</div></div><button class="btn" style="width:auto;margin:0" onclick="openGame('bubble-epic.html')">PLAY</button></div>
-<div class="row" style="border:none"><div><b>🧱 Block Craft 3D</b><div class="muted">3,000 Levels • 3D World & Diamond Armor</div></div><button class="btn" style="width:auto;margin:0" onclick="openGame('block-craft.html')">PLAY</button></div>
-</div>
-<div class="card">
-<h4 class="gold">⏱️ ACTIVE PLAYTIME USD BOOST</h4>
-<p class="muted">Stay active & play: <span id="uiPlayMins">0</span> mins • +50 PTS every 5 mins!</p>
-</div>
+  <div class="card">
+    <h4 class="gold">📺 MANDATORY DAILY ADS TASK (<span id="adCnt">0</span> / 20)</h4>
+    <p class="muted">All users must complete 20/20 Ads daily (+150 PTS & 🪙 200 per ad +500 PTS Bonus).</p>
+    <button class="btn" onclick="watchFeaturedAd()">▶ WATCH AD & COMPLETE TASK</button>
+  </div>
+  <div class="card">
+    <h4 class="gold">📅 30-DAY CHECK-IN (NEW INVITE QUALIFICATION)</h4>
+        <p class="muted">Day <span id="uiStreak">0</span> / 30 • Must complete 30 days + ads to qualify upline invite points.</p>
+    <button class="btn" onclick="claimStreak()">✅ CHECK IN & WATCH AD (+200 PTS)</button>
+  </div>
+  <div class="card">
+    <h4 class="gold">☀️ REGULAR DAILY LOGIN + AD</h4>
+    <p class="muted">All Users Daily Login • Watch Ad (+100 PTS)</p>
+    <button class="btn btn-blue" onclick="claimDaily()">🎁 CLAIM DAILY LOGIN</button>
+      </div>
+  <div class="card">
+    <h4 class="gold">🎁 SUPER BONUS OFFERWALL</h4>
+    <p class="muted">Complete 1 Verified Task (+1,000 PTS)</p>
+    <button class="btn btn-green" onclick="openOfferwall()">🚀 OPEN OFFERWALL</button>
+  </div>
+  <div class="card">
+        <h4 class="gold">🎮 3D MINI-GAMES (3,000 LEVELS)</h4>
+    <p class="muted" style="margin-bottom:8px">Watch Ad to unlock Levels 2–3000 & 3D Skins</p>
+    <div class="row"><div><b>🐉 Dragon Wings 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('dragon-wings.html')">PLAY</button></div>
+    <div class="row"><div><b>⚔️ Arena Brawl 3D (Country vs Country)</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('arena-brawl.html')">PLAY</button></div>
+    <div class="row"><div><b>🫧 Bubble Epic 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('bubble-epic.html')">PLAY</button></div>
+    <div class="row" style="border:none"><div><b>🧱 Block Craft 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('block-craft.html')">PLAY</button></div>
+  </div>
+    <div class="card">
+    <h4 class="gold">⏱️ ACTIVE PLAYTIME USD BOOST</h4>
+    <p class="muted">Active Playtime: <span id="playMins">0</span> mins (+50 PTS every 5 mins)</p>
+  </div>
 </div>
 <div id="tab-community" class="hidden">
-<div class="card">
-<h4 class="gold">🌳 BINARY TREE STRUCTURE (SANGA-SANGA)</h4>
-<p class="muted">⬆️ Your Upline: <b id="uiUpline">@cheroy13</b></p>
-<div class="tree-box"><div class="gold">👑 HEAD: <span id="uiHead">@player</span></div>
-<div class="tree-grid"><div class="branch">⬅️ <b>LEFT BRANCH</b><div id="uiLeft" class="muted">0 members</div></div><div class="branch">➡️ <b>RIGHT BRANCH</b><div id="uiRight" class="muted">0 members</div></div></div>
-</div></div>
-<div class="card">
-<h4 class="gold">🌍 BATTLE COMMUNITY</h4>
-<textarea id="postInput" rows="2" placeholder="Share your battle update or invite link..."></textarea>
-<button class="btn btn-blue" onclick="addPost()">+ POST UPDATE</button>
-<div id="feedList" style="margin-top:10px"></div>
-</div></div>
+  <div class="card">
+        <h4 class="gold">🌳 BINARY TREE STRUCTURE (SPILLOVER)</h4>
+    <p class="muted">⬆️ Your Upline: <b id="uiUpline">Founder/ Owner</b></p>
+    <div class="tree-box"><div class="gold" id="treeHead">👑 YOU</div><div class="tree-grid"><div class="branch">⬅️ LEFT: <b id="leftCount">0</b></div><div class="branch">➡️ RIGHT: <b id="rightCount">0</b></div></div></div>
+  </div>
+  <div class="card">
+    <h4 class="gold">🌐 BATTLE COMMUNITY & CHAT</h4>
+    <textarea id="postInput" rows="2" placeholder="Share your score, strategy, or invite link..."></textarea>
+        <button class="btn btn-blue" onclick="addPost()">📢 POST TO FEED</button>
+    <div id="feedList" style="margin-top:10px"></div>
+  </div>
+</div>
 <div id="tab-rankings" class="hidden">
-<div class="card">
-<h4 class="gold">🏆 5-SEASON MILESTONES & USD POOL</h4>
-<p class="muted">Active Users: <b id="uiTotalUsers">0</b> • S1: 1k | S2: 3k | S3: 5k | S4: 8k | S5: 10k</p>
-<p class="muted" style="margin-top:4px">80% Founder / 20% Users USD Ad Pool — More Users = Bigger USD Pool!</p>
+  <div class="card">
+    <h4 class="gold">🏆 SEASON 1 MILESTONE & PRIZE POOL DISCLAIMER</h4>
+        <p class="muted">Active Users: <b id="activeUsers">0</b> / 1,000 Target • 80% Founder / 20% Users USD Pool</p>
+    <p class="muted" style="margin-top:4px;color:#fbbf24">⚠️ DISCLAIMER: All Season Top 10 Prizes (1st–5th & 6th–10th Consolation) depend 100% on actual Ad Revenue collected and unlock at 1,000 Active Qualified Users.</p>
+  </div>
+  <div class="card">
+    <h4 class="gold">🔥 TOP 10 OVERALL POINTS (ADS + GAMES)</h4>
+    <div id="topLeaderboard" class="muted" style="margin-top:6px">Loading...</div>
+  </div>
+    <div class="card">
+    <h4 class="gold">🤝 TOP 10 QUALIFIED INVITERS (30-DAY STREAK)</h4>
+    <div id="topInviters" class="muted" style="margin-top:6px">Loading...</div>
+  </div>
+  <div class="card">
+    <h4 class="gold">🌍 TOP 10 COUNTRIES & PER-GAME RANKINGS</h4>
+    <select id="gameRankSel" onchange="renderGameRank()"><option value="countries">🌍 Top 10 Countries</option><option value="dragon">🐉 Dragon Wings Top 10</option><option value="brawl">⚔️ Arena Brawl Top 10</option><option value="bubble">🫧 Bubble Epic Top 10</option><option value="craft">🧱 Block Craft Top 10</option></select>
+        <div id="gameRankList" class="muted" style="margin-top:6px">Loading...</div>
+  </div>
 </div>
-<div class="card">
-  <h4 class="gold">🔥 TOP 10 POINTS LEADERBOARD</h4>
-<div id="topPtsList" class="muted" style="margin-top:6px">Loading real players...</div>
-</div>
-<div class="card">
-<h4 class="gold">🤝 TOP 10 QUALIFIED INVITERS (30-DAY STREAK)</h4>
-<div id="topInvList" class="muted" style="margin-top:6px">Loading qualified inviters...</div>
-</div></div>
 <div id="tab-wallet" class="hidden">
-<div class="card">
-<h4 class="gold">💰 WALLET & SEASON USD PAYOUT</h4>
-<div class="grid2" style="margin-top:8px">
-<div class="stat"><div id="wPts" class="gold">0</div><div class="muted">TOTAL PTS</div></div>
-<div class="stat"><div id="wCoins" class="gold">0</div><div class="muted">GAME COINS</div></div>
-</div>
-<p class="muted" style="margin-top:10px">🤝 Invite Link (More Active Team = Bigger USD Share):</p>
-<input id="refLink" readonly>
-<select id="payMethod">
-<option value="GCash (PHP)">📱 GCash (Philippines - PHP)</option>
-<option value="PayPal (USD)">💳 PayPal (International - USD)</option>
-<option value="Pi Wallet">🥧 Pi Network Wallet (Pi Browser)</option>
-</select>
-<input id="payDetails" type="text" placeholder="Enter GCash Number / PayPal Email / Pi Address">
-<button class="btn btn-green" onclick="savePayout()">💾 SAVE PAYOUT DETAILS</button>
+  <div class="card">
+    <h4 class="gold">💰 WALLET, RULES & SEASON USD PAYOUT</h4>
+    <div class="grid2" style="margin-top:8px"><div class="stat"><div id="wPts" class="gold">0</div><div class="muted">Points</div></div><div class="stat"><div id="wCoins" class="gold">0</div><div class="muted">Game Coins</div></div></div>
+    <p class="muted" style="margin-top:8px;line-height:1.4">📜 <b>TERMS & RULES:</b> 1) Complete 20/20 Daily Ads + Daily Login Ad. 2) New invites must finish 30-Day Check-In + Ads to qualify upline points. 3) 1 Device per account (no VPN/bots). 4) Season 1 unlocks at 1,000 Active Qualified Users; 20% Ad Revenue Pool split among Top 10 (1st 30%, 2nd 20%, 3rd 15%, 4th 10%, 5th 5%, 6th–10th 4% each).</p>
+    <p class="muted" style="margin-top:8px">🤝 Your Invite Link:</p><input id="refLink" readonly>
+    <select id="payMethod"><option value="GCash (PHP)">📱 GCash (Philippines)</option><option value="PayPal (USD)">💳 PayPal (International USD)</option><option value="Pi Wallet">🥧 Pi Network Wallet</option></select>
+    <input id="payDetails" type="text" placeholder="Enter GCash Number / PayPal Email / Pi Address">
+    <button class="btn btn-green" onclick="savePayout()">💾 SAVE PAYOUT METHOD</button>
+    
 </div></div></div>
 <div class="tabs hidden">
   
