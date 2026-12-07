@@ -170,105 +170,125 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;bo
 </div>
 <script>(function(s){s.dataset.zone='12339774',s.src='https://vemtoutcheeg.com'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script>
-const SB_URL='https://supabase.co';
-const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNydXhta2J3bGdycGZ4Y3B6dHVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0NDQ5MDcsImV4cCI6MjA5MTAyMDkwN30.D23r5g0b28V8k759p42r_sT4gQ4hL622gL1xV0M0e1Y';
-const sb=supabase.createClient(SB_URL,SB_KEY);
-  let curUser=null,playMins=0;
-const devId=localStorage.getItem('wcb_dev')||('DEV-'+Math.random().toString(36).substr(2,10));
-localStorage.setItem('wcb_dev',devId);
-try{Pi.init({version:"2.0",sandbox:false});}catch(e){}
-function toggleDrawer(){document.getElementById('drawer').classList.toggle('open');}
-function toggleAuth(reg){document.getElementById('loginBox').classList.toggle('hidden',reg);document.getElementById('regBox').classList.toggle('hidden',!reg);}
-function nav(t){['games','community','rankings','wallet'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('hidden',x!==t);document.getElementById('nav-'+x).classList.toggle('active',x===t);});document.getElementById('drawer').classList.remove('open');if(t==='community'||t==='rankings')loadLiveData();}
-  async function registerUser(){
-const name=document.getElementById('regName').value.trim(),user=document.getElementById('regUser').value.trim().toLowerCase(),email=document.getElementById('regEmail').value.trim().toLowerCase(),pass=document.getElementById('regPass').value,pass2=document.getElementById('regPass2').value,country=document.getElementById('regCountry').value,inv=document.getElementById('regInvite').value.trim().toLowerCase()||'cheroy13';
-if(!name||!user||!email||!pass)return alert('Complete all fields!');
-if(pass!==pass2)return alert('Passwords do not match!');
-const {data:dup}=await sb.from('players').select('id').or(`email.eq.${email},device_id.eq.${devId},username.eq.${user}`);
-if(dup&&dup.length>0)return alert('1 Account & 1 Device ID only! Anti-Dummy Active.');
-const {data,error}=await sb.from('players').insert([{full_name:name,username:user,email,password:pass,country,upline:inv,device_id:devId,points:250,coins:500,streak:0,ads_today:0}]).select().single();
-  if(error)return alert('Registration error: '+error.message);
-enterApp(data);
+  const SB_URL = 'https://supabase.co';
+const SB_KEY = 'PASTE_YOUR_SB_KEY_HERE';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const MONETAG_URL = 'https://otieu.com';
+const CPAGRIP_URL = 'https://trianglerockers.com';
+let curUser = null, playMins = 0;
+const devId = localStorage.getItem('wcb_dev') || ('dev_' + Math.random().toString(36).slice(2, 10));
+localStorage.setItem('wcb_dev', devId);
+try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
+function toggleDrawer() { document.getElementById('drawer').classList.toggle('open'); }
+function toggleAuth(reg) { document.getElementById('loginBox').classList.toggle('hidden', reg); document.getElementById('regBox').classList.toggle('hidden', !reg); }
+function nav(t) { ['games', 'community', 'rankings', 'wallet'].forEach(x => { document.getElementById('tab-' + x).classList.toggle('hidden', x !== t); document.getElementById('nav-' + x).classList.toggle('active', x === t); }); }
+function triggerMonetagAd() { window.open(MONETAG_URL, '_blank'); }
+function showRewardedVideoAd(cb) { triggerMonetagAd(); if (cb) setTimeout(cb, 2500); }
+                          async function registerUser() {
+  const fullName = document.getElementById('regName').value.trim(), user = document.getElementById('regUser').value.trim().toLowerCase(), email = document.getElementById('regEmail').value.trim().toLowerCase(), country = document.getElementById('regCountry').value, pass = document.getElementById('regPass').value, pass2 = document.getElementById('regPass2').value;
+  let ref = (document.getElementById('regRef').value.trim().toLowerCase() || 'cheroy13').replace(/^@/, '');
+  if (!fullName || !user || !email || !pass) return alert('Please fill all required fields.');
+  if (pass !== pass2) return alert('Passwords do not match.');
+  const { data: dup } = await sb.from('players').select('id').or(`name.eq.@${user},device_id.eq.${devId}`);
+  if (dup && dup.length > 0) return alert('1 Real Identity & 1 Device ID only.');
+    const { data: downlines } = await sb.from('players').select('leg').eq('referred_by', '@' + ref);
+  const lCnt = (downlines || []).filter(x => x.leg === 'LEFT').length, rCnt = (downlines || []).filter(x => x.leg === 'RIGHT').length;
+  const assignLeg = lCnt <= rCnt ? 'LEFT' : 'RIGHT';
+  const newRow = { full_name: fullName, name: '@' + user, email, country, password: pass, device_id: devId, ref_code: user, referral_code: user, referred_by: '@' + ref, leg: assignLeg, binary_leg: assignLeg, points: 250, coins: 0, daily_streak: 0, kyc_ad_days: 0, is_kyc_qualified: false };
+  const { data, error } = await sb.from('players').insert([newRow]).select().single();
+  if (error) return alert('Registration error: ' + error.message);
+  enterApp(data);
+                  }
+async function loginUser() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase(), pass = document.getElementById('loginPass').value;
+  const { data } = await sb.from('players').select('*').eq('email', email).eq('password', pass).maybeSingle();
+  if (!data) return alert('Invalid email or password.');
+  enterApp(data);
+    }
+    async function forgotPassword() {
+  const email = prompt('Enter your registered email:');
+  if (!email) return;
+  const { data } = await sb.from('players').select('password').eq('email', email.trim().toLowerCase()).maybeSingle();
+  alert(data ? 'Your password is: ' + data.password : 'Email not found.');
 }
-async function loginUser(){
-const email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;
-const {data}=await sb.from('players').select('*').eq('email',email).eq('password',pass).single();
-if(!data)return alert('Invalid email or password!');enterApp(data);
+async function loginPi() { try { const a = await Pi.authenticate(['username']); alert('Connected: ' + a.user.username); } catch (e) { alert('Open in Pi Browser.'); } }
+  function checkPiStatus() { alert('Pi SDK v2.0 Active & Connected'); }
+function enterApp(u) {
+  curUser = u; localStorage.setItem('wcb_user', JSON.stringify(u));
+  document.getElementById('authSection').classList.add('hidden'); document.getElementById('appSection').classList.remove('hidden');
+  document.querySelectorAll('.menu-btn,.tabs').forEach(el => el.style.display = 'flex');
+  document.getElementById('uiUser').innerText = u.name; document.getElementById('uiPts').innerText = (u.points || 0) + ' PTS';
+  document.getElementById('uiCoins').innerText = '🪙 ' + (u.coins || 0) + ' COINS';
+         document.getElementById('uiStreak').innerText = 'Day ' + (u.daily_streak || 0) + ' / 30';
+  document.getElementById('uiUpline').innerText = u.referred_by || 'Founder/ Owner';
+  document.getElementById('wPts').innerText = u.points || 0; document.getElementById('wCoins').innerText = u.coins || 0;
+  document.getElementById('refLink').value = location.origin + location.pathname + '?ref=' + (u.ref_code || u.name.replace('@', ''));
+  if (u.payout_method) document.getElementById('payMethod').value = u.payout_method;
+  if (u.payout_account) document.getElementById('payDetails').value = u.payout_account;
+  loadLiveData();
   }
-async function forgotPassword(){
-const email=prompt('Enter your registered email to reset password:');
-if(!email)return;
-const {data}=await sb.from('players').select('password').eq('email',email.trim().toLowerCase()).single();
-alert(data?'Your registered password is: '+data.password:'Email not found in database.');
+async function claimStreak() {
+  if (!curUser) return; triggerMonetagAd();
+  const today = new Date().toISOString().slice(0, 10);
+  if (curUser.last_kyc_ad_date === today) return alert('Already checked in today!');
+  const ns = Math.min(30, (curUser.daily_streak || 0) + 1), np = (curUser.points || 0) + 200, qual = ns >= 30;
+  await sb.from('players').update({ daily_streak: ns, kyc_ad_days: ns, last_kyc_ad_date: today, is_kyc_qualified: qual, points: np }).eq('id', curUser.id);
+    curUser.daily_streak = ns; curUser.kyc_ad_days = ns; curUser.last_kyc_ad_date = today; curUser.is_kyc_qualified = qual; curUser.points = np; enterApp(curUser);
+}
+async function claimDaily() {
+  if (!curUser) return; triggerMonetagAd();
+  const today = new Date().toISOString().slice(0, 10);
+  if (curUser.last_daily_date === today) return alert('Daily login already claimed today!');
+  const np = (curUser.points || 0) + 100;
+    await sb.from('players').update({ last_daily_date: today, points: np }).eq('id', curUser.id);
+  curUser.last_daily_date = today; curUser.points = np; enterApp(curUser);
+}
+async function watchFeaturedAd() {
+  if (!curUser) return; triggerMonetagAd();
+  const today = new Date().toISOString().slice(0, 10), k = 'wcb_ads_' + today, cnt = parseInt(localStorage.getItem(k) || '0', 10);
+  if (cnt >= 20) return alert('20 / 20 ads reached today!');
+    localStorage.setItem(k, cnt + 1);
+  if (document.getElementById('adCnt')) document.getElementById('adCnt').innerText = cnt + 1;
+  const np = (curUser.points || 0) + 150, nc = (curUser.coins || 0) + 200;
+  await sb.from('players').update({ points: np, coins: nc }).eq('id', curUser.id);
+  curUser.points = np; curUser.coins = nc; enterApp(curUser);
+}
+function openOfferwall() { window.open(CPAGRIP_URL, '_blank'); }
+  async function savePayout() {
+  if (!curUser) return;
+  const m = document.getElementById('payMethod').value, a = document.getElementById('payDetails').value.trim();
+  if (!a) return alert('Enter payout account details.');
+  await sb.from('players').update({ payout_method: m, payout_account: a }).eq('id', curUser.id);
+  curUser.payout_method = m; curUser.payout_account = a; localStorage.setItem('wcb_user', JSON.stringify(curUser)); alert('Payout details saved!');
   }
-  async function loginPi(){
-try{const auth=await Pi.authenticate(['username','payments'],()=>{});alert('Pi Connected: @'+auth.user.username);}catch(e){alert('Open inside Pi Browser for Pi SDK login.');}
-}
-function checkPiStatus(){alert('Pi SDK v2.0 Ready • Domain & Checklist 1-10 Active.');toggleDrawer();}
-function enterApp(u){
-curUser=u;localStorage.setItem('wcb_user',JSON.stringify(u));
-document.getElementById('authSection').classList.add('hidden');document.getElementById('appSection').classList.remove('hidden');
-  document.getElementById('uiUser').innerText='@'+u.username;document.getElementById('uiCountry').innerText=u.country||'🌍';
-document.getElementById('uiPts').innerText=u.points||0;document.getElementById('uiCoins').innerText=u.coins||0;
-document.getElementById('uiStreak').innerText=u.streak||0;document.getElementById('uiAds').innerText=u.ads_today||0;
-document.getElementById('uiUpline').innerText='@'+(u.upline||'cheroy13');document.getElementById('uiHead').innerText='@'+u.username;
-document.getElementById('wPts').innerText=u.points||0;document.getElementById('wCoins').innerText=u.coins||0;
-document.getElementById('refLink').value=location.origin+location.pathname+'?ref='+u.username;
+  async function loadLiveData() {
+  const { data: all } = await sb.from('players').select('*').order('points', { ascending: false });
+  if (!all || !curUser) return;
+  if (document.getElementById('activeUsers')) document.getElementById('activeUsers').innerText = all.length;
+  const myL = all.filter(x => x.referred_by === curUser.name && x.leg === 'LEFT');
+  const myR = all.filter(x => x.referred_by === curUser.name && x.leg === 'RIGHT');
+  document.getElementById('treeHead').innerText = curUser.name; document.getElementById('leftCount').innerText = myL.length; document.getElementById('rightCount').innerText = myR.length;
+    const top10 = all.slice(0, 10).map((x, i) => `<div style="padding:6px 0;border-bottom:1px solid #222">#${i+1} ${x.name} (${x.country || ''}) — <b>${x.points || 0} PTS</b></div>`).join('');
+  if (document.getElementById('topLeaderboard')) document.getElementById('topLeaderboard').innerHTML = top10 || 'No players yet.';
+  const qual = all.filter(x => x.is_kyc_qualified || (x.daily_streak || 0) >= 30).slice(0, 10).map((x, i) => `<div style="padding:6px 0;border-bottom:1px solid #222">#${i+1} ${x.name} — Day ${x.daily_streak || 0}/30 ✅</div>`).join('');
+  if (document.getElementById('topInviters')) document.getElementById('topInviters').innerHTML = qual || 'No qualified inviters yet.';
+  if (curUser.name === '@cheroy13' || curUser.referred_by === 'Founder/ Owner') {
+    let adm = document.getElementById('founderAdminBox');
+    if (!adm) { adm = document.createElement('div'); adm.id = 'founderAdminBox'; adm.className = 'card'; document.getElementById('tab-wallet').appendChild(adm); }
+        adm.innerHTML = `<h4 class="gold">👑 FOUNDER VIP ADMIN VIEW (${all.length} USERS)</h4>` + all.map(x => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid #222"><b>${x.name}</b> (${x.full_name || 'N/A'}) • ${x.country || ''} • Upline: ${x.referred_by || ''} (${x.leg || 'HEAD'}) • Streak: ${x.daily_streak || 0}/30 • Payout: ${x.payout_method || 'None'} ${x.payout_account || ''}</div>`).join('');
   }
-  function triggerMonetagAd(){window.open('https://otieu.com');}
-async function claimStreak(){
-if(!curUser)return;triggerMonetagAd();
-const ns=(curUser.streak||0)+1,np=(curUser.points||0)+200;
-await sb.from('players').update({streak:ns,points:np}).eq('username',curUser.username);
-curUser.streak=ns;curUser.points=np;enterApp(curUser);alert('30-Day Streak Check-In +200 PTS! Ad Watched.');
 }
-  async function claimDaily(){
-if(!curUser)return;triggerMonetagAd();
-const np=(curUser.points||0)+100;
-await sb.from('players').update({points:np}).eq('username',curUser.username);
-curUser.points=np;enterApp(curUser);alert('Daily Login +100 PTS! Ad Watched.');
-}
-async function watchSponsoredAd(){
-  if(!curUser)return;if((curUser.ads_today||0)>=20)return alert('Max 20 ads reached today!');
-triggerMonetagAd();const na=(curUser.ads_today||0)+1,np=(curUser.points||0)+150,nc=(curUser.coins||0)+200;
-await sb.from('players').update({ads_today:na,points:np,coins:nc}).eq('username',curUser.username);
-curUser.ads_today=na;curUser.points=np;curUser.coins=nc;enterApp(curUser);alert('+150 PTS & +200 Coins Earned!');
-}
-function openOfferwall(){window.open('https://trianglerockers.com');}
-function openGame(file){if(!curUser)return alert('Log in first!');location.href=file+'?u='+curUser.username;}
-  async function loadLiveData(){
-const {data:all}=await sb.from('players').select('username,country,points,streak,upline');
-if(!all)return;
-document.getElementById('uiTotalUsers').innerText=all.length;
-const refs=all.filter(x=>x.upline===curUser.username);
-const mid=Math.ceil(refs.length/2);
-document.getElementById('uiLeft').innerHTML=refs.slice(0,mid).map(x=>'@'+x.username).join('<br>')||'0 members';
-   document.getElementById('uiRight').innerHTML=refs.slice(mid).map(x=>'@'+x.username).join('<br>')||'0 members';
-const topPts=[...all].sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10);
-document.getElementById('topPtsList').innerHTML=topPts.length?topPts.map((x,i)=>`<div class="row"><span>#${i+1} @${x.username} (${x.country||''})</span><b class="gold">${x.points||0} PTS</b></div>`).join(''):'No players yet.';
-const invMap={};all.filter(x=>(x.streak||0)>=30&&x.upline).forEach(x=>{invMap[x.upline]=(invMap[x.upline]||0)+1;});
-const topInv=Object.entries(invMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
-document.getElementById('topInvList').innerHTML=topInv.length?topInv.map((x,i)=>`<div class="row"><span>#${i+1} @${x[0]}</span><b class="gold">${x[1]} Qualified</b></div>`).join(''):'No 30-day qualified invites yet.';
-                                                                          }
-  function addPost(){
-const t=document.getElementById('postInput').value.trim();if(!t)return;
-document.getElementById('feedList').innerHTML=`<div class="stat" style="text-align:left;margin-bottom:6px"><b class="gold">@${curUser.username}</b>: ${t}</div>`+document.getElementById('feedList').innerHTML;
-document.getElementById('postInput').value='';
-}
-async function savePayout(){
-const m=document.getElementById('payMethod').value,d=document.getElementById('payDetails').value.trim();if(!d)return alert('Enter payout details!');
-  await sb.from('players').update({payout_method:m,payout_details:d}).eq('username',curUser.username);
-alert('Payout details saved: '+m);
-}
-function logout(){localStorage.removeItem('wcb_user');location.reload();}
-setInterval(async()=>{
-if(!curUser)return;playMins++;document.getElementById('uiPlayMins').innerText=playMins;
-if(playMins%5===0){const np=(curUser.points||0)+50;await sb.from('players').update({points:np}).eq('username',curUser.username);curUser.points=np;enterApp(curUser);}
-  },60000);
-window.onload=async()=>{
-const p=new URLSearchParams(location.search);
-if(p.get('ref'))document.getElementById('regInvite').value=p.get('ref');
-if(p.get('founder')==='cheroy13'){const {data}=await sb.from('players').select('*').eq('username','cheroy13').single();if(data)enterApp(data);}
-else if(localStorage.getItem('wcb_user')){enterApp(JSON.parse(localStorage.getItem('wcb_user')));}
-};
+function logoutUser() { localStorage.removeItem('wcb_user'); location.href = location.pathname; }
+setInterval(async () => {
+  if (!curUser) return; playMins++;
+  if (document.getElementById('playMins')) document.getElementById('playMins').innerText = playMins;
+      if (playMins % 5 === 0) { const np = (curUser.points || 0) + 50; await sb.from('players').update({ points: np }).eq('id', curUser.id); curUser.points = np; enterApp(curUser); }
+}, 60000);
+(async () => {
+  const p = new URLSearchParams(location.search), f = p.get('founder'), r = p.get('ref'), sv = localStorage.getItem('wcb_user');
+  if (r && document.getElementById('regRef')) document.getElementById('regRef').value = r.toLowerCase();
+  if (f === 'cheroy13') { const { data } = await sb.from('players').select('*').or('name.eq.@cheroy13,referred_by.eq.Founder/ Owner').limit(1).maybeSingle(); if (data) return enterApp(data); }
+  if (sv) { const u = JSON.parse(sv); const { data } = await sb.from('players').select('*').eq('id', u.id).maybeSingle(); enterApp(data || u); }
+})();
+  
 </script></body></html>
