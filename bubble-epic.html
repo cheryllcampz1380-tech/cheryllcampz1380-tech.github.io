@@ -1,170 +1,115 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bubble Epic - World Country Battle</title>
-<style>*{box-sizing:border-box;margin:0;padding:0;user-select:none}body{background:#090d16;color:#fff;font-family:sans-serif;display:flex;justify-content:center;overflow:hidden;height:100dvh}
-#app{width:100%;max-width:410px;height:100dvh;background:linear-gradient(180deg,#1e1b4b,#0f172a);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(0,0,0,.55);font-size:12px;font-weight:700;z-index:10}
-.btn{background:#f59e0b;color:#000;border:none;border-radius:8px;padding:6px 9px;font-weight:800;cursor:pointer;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 10px;flex:1;overflow-y:auto}
-.lvl{background:#1e293b;border:2px solid #38bdf8;border-radius:8px;padding:10px 0;text-align:center;font-weight:800;font-size:12px;cursor:pointer}
-.lvl.lk{opacity:.4;border-color:#475569;cursor:not-allowed}.card{margin:6px 10px;padding:8px 10px;background:rgba(255,255,255,.08);border-radius:10px;font-size:11px;line-height:1.4}
-#game{display:none;flex-direction:column;height:100dvh;background:#c7d2fe}canvas{width:100%;flex:1;touch-action:none;display:block}
-</style></head><body><div id="app">
-  <div id="lobby" style="display:flex;flex-direction:column;height:100%"><div class="top"><span>🫧 BUBBLE EPIC</span><span>🏆 <b id="pts">0</b> | 🪙 <b id="cns">0</b></span>
-<div><button class="btn" onclick="openOffer()">+1K</button> <button class="btn" id="sndB" onclick="togSnd()">🔊</button></div></div>
-<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-<span>Mode: <b id="modeTxt">CLASSIC</b></span><div><button class="btn" onclick="setMode('CLASSIC')">Classic</button>
-<button class="btn" onclick="setMode('ARCADE')">Arcade</button> <button class="btn" onclick="openSkins()">🎨 Skins</button></div></div>
-<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-<button class="btn" onclick="chgPage(-1)">◀ Prev</button><span id="pgLbl">Levels 1 - 50</span><button class="btn" onclick="chgPage(1)">Next ▶</button></div>
-<div class="grid" id="lvlGrid"></div>
-<div class="card"><b style="color:#fbbf24">📖 HOW TO PLAY & POWER-UPS:</b><br>• Aim & release to match <b>3+ same colors</b>; hanging colors drop for bonus!<br>• 🔥 <b>Fireball:</b> Pop 7 in a row | 💣 <b>Bomb:</b> Drop 10+ bubbles at once.</div></div>
-<div id="game"><div class="top"><span>LVL <b id="gLvl">1</b> (<b id="gMod">CLASSIC</b>)</span><span>SCORE: <b id="gSc">0</b></span>
-<button class="btn" style="background:#ef4444;color:#fff" onclick="exitGame()">✖</button></div>
-<canvas id="cv"></canvas></div></div>
-<div id="skinM" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;align-items:center;justify-content:center">
-<div class="card" style="width:90%;max-width:360px;background:#1e293b;border:2px solid #f59e0b"><h3 style="margin-bottom:8px">🎨 BUBBLE THEMES (Watch Ad to Equip)</h3>
-<div id="skinList"></div><button class="btn" style="margin-top:8px;width:100%" onclick="document.getElementById('skinM').style.display='none'">Close</button></div></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bubble Epic 3D - World Country Battle</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
+body{background:#090d16;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden;touch-action:none;}
+#hud{position:fixed;top:0;left:0;width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.8),transparent);}
+.pill{background:rgba(15,23,42,0.9);border:1px solid #38bdf8;padding:5px 11px;border-radius:20px;font-weight:700;font-size:12px;color:#bae6fd;}
+.btn-top{background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;}
+  #overlay{position:fixed;inset:0;background:rgba(5,8,15,0.9);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
+.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid #38bdf8;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.85);}
+.card h1{font-size:21px;color:#38bdf8;margin-bottom:6px;text-transform:uppercase;}
+.btn{width:100%;padding:12px;margin-top:9px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;}
+.btn-play{background:linear-gradient(90deg,#0284c7,#2563eb);box-shadow:0 4px 12px rgba(2,132,199,0.4);}
+.btn-ad{background:linear-gradient(90deg,#10b981,#059669);}
+.btn-shop{background:linear-gradient(90deg,#a855f7,#7e22ce);}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:170px;overflow-y:auto;}
+.item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px;}
+.item.active{border-color:#38bdf8;background:#1e1b4b;}
+#hint{position:fixed;bottom:14px;width:100%;text-align:center;font-size:12px;color:#94a3b8;pointer-events:none;z-index:10;}
+</style>
+</head>
+<body>
+  <div id="hud">
+  <div class="pill">LVL <span id="lvlTxt">1</span>/3000</div>
+  <div class="pill">🔮 <span id="ptsTxt">0</span> | 🎯 <span id="shTxt">25</span></div>
+  <div><button class="btn-top" id="muteBtn" onclick="toggleMute()">🔊</button> <button class="btn-top" onclick="location.href='index.html'">🏠</button></div>
+</div>
+<div id="hint">TAP OR DRAG TO AIM & SHOOT 3D BUBBLES</div>
+<div id="overlay"><div class="card" id="modalBox"></div></div>
 <script>
-const AD_URL='https://uplcm.com',OFFER_URL='https://trianglerockers.com';
-let pts=+localStorage.getItem('wcb_pts')||0,cns=+localStorage.getItem('wcb_coins')||0,unl=+localStorage.getItem('wcb_bub_unl')||5;
-let mode=localStorage.getItem('wcb_bub_mode')||'CLASSIC',pg=0,snd=1,curTheme=0,themes=[{n:'Classic Gloss',bg:'#c7d2fe'},{n:'Neon Night',bg:'#0f172a'},{n:'Sunset Gold',bg:'#fef3c7'}];
-
-function syncW(){
-  localStorage.setItem('wcb_pts',pts);
-  localStorage.setItem('wcb_coins',cns);
-  localStorage.setItem('wcb_bub_unl',unl);
-  document.getElementById('pts').innerText=pts;
-  document.getElementById('cns').innerText=cns;
+const SB_URL="https://supabase.co",SB_KEY="sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const MONETAG_VIDEO="https://otieu.com",MONETAG_VIGNETTE="12339774",CPAGRIP_URL="https://trianglerockers.com";
+const COLS=[0xef4444,0x3b82f6,0x10b981,0xfacc15,0xa855f7];
+const CANNONS=[{id:0,name:"Plasma Core",col:0x38bdf8,cost:0},{id:1,name:"Solar Flare",col:0xf97316,cost:600},{id:2,name:"Royal Gold",col:0xfbbf24,cost:1600},{id:3,name:"Nebula Void",col:0xc084fc,cost:3200}];
+let user=JSON.parse(localStorage.getItem("wcb_user")||"null")||{username:"Guest",country:"PH",points:0};
+  let st=JSON.parse(localStorage.getItem("be_save")||'{"lvl":1,"best":0,"can":0,"owned":[0]}'),muted=false;
+function triggerAd(type,cb){let u=type==="offer"?CPAGRIP_URL:(type==="vignette"?MONETAG_VIDEO+"?z="+MONETAG_VIGNETTE:MONETAG_VIDEO);window.open(u,"_blank");setTimeout(()=>{if(cb)cb();},2500);}
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+function sfx(f,t,d){if(muted)return;let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.13,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
+function toggleMute(){muted=!muted;document.getElementById("muteBtn").innerText=muted?"🔇":"🔊";}
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090d16,0.025);
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100);cam.position.set(0,0,11);
+  const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.65));const dl=new THREE.DirectionalLight(0xe0f2fe,1.3);dl.position.set(5,8,10);scene.add(dl);
+const canMat=new THREE.MeshStandardMaterial({color:CANNONS[st.can].col,metalness:0.7,roughness:0.25});
+const cannon=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.42,1.2,16),canMat);cannon.position.set(0,-4.4,0);scene.add(cannon);
+let playing=false,score=0,shots=25,bubbles=[],proj=null,curCol=COLS[0],aimAng=0,parts=[];
+function makeBub(col){return new THREE.Mesh(new THREE.SphereGeometry(0.42,18,18),new THREE.MeshStandardMaterial({color:col,roughness:0.15,metalness:0.25,emissive:col,emissiveIntensity:0.18}));}
+let nextB=makeBub(curCol);nextB.position.set(0,-3.6,0);scene.add(nextB);
+  function popFx(pos,col){for(let i=0;i<10;i++){let p=new THREE.Mesh(new THREE.SphereGeometry(0.1,6,6),new THREE.MeshBasicMaterial({color:col}));p.position.copy(pos);p.userData={v:new THREE.Vector3((Math.random()-0.5)*0.24,(Math.random()-0.5)*0.24,(Math.random()-0.5)*0.24),l:18};scene.add(p);parts.push(p);}}
+function buildBoard(){
+  bubbles.forEach(b=>scene.remove(b));bubbles=[];let rows=Math.min(4+Math.floor(st.lvl/25),7),nCol=Math.min(3+Math.floor(st.lvl/15),5);
+  for(let r=0;r<rows;r++){for(let c=-3;c<=3;c++){if(r%2&&c===3)continue;let col=COLS[Math.floor(Math.random()*nCol)],b=makeBub(col);b.position.set(c*0.9+(r%2?0.45:0),3.8-r*0.8,0);b.userData={col};scene.add(b);bubbles.push(b);}}
 }
-function trigAd(){
-  // I-save ang active level sa dili pa mo-open ang ad aron dili mobalik sa Level 1
-  if(run) localStorage.setItem('wcb_bub_active', curLvl);
-  const a=document.createElement('a');a.href=AD_URL;a.target='_blank';a.rel='noopener';
-  document.body.appendChild(a);a.click();a.remove();
+function pickNext(){let nCol=Math.min(3+Math.floor(st.lvl/15),5);curCol=COLS[Math.floor(Math.random()*nCol)];nextB.material.color.setHex(curCol);nextB.material.emissive.setHex(curCol);}
+function updateAim(cx){let nx=(cx/innerWidth)*2-1;aimAng=Math.max(-1.15,Math.min(1.15,-nx*1.2));cannon.rotation.z=aimAng;}
+  function fireBubble(){
+  if(!playing||proj||shots<=0)return;
+  if(actx.state==="suspended")actx.resume();
+  shots--;updateHUD();sfx(560,"sine",0.12);
+  proj=makeBub(curCol);proj.position.set(0,-3.6,0);
+  proj.userData={col:curCol,vx:-Math.sin(aimAng)*0.36,vy:Math.cos(aimAng)*0.36};
+  scene.add(proj);pickNext();
+  }
+  addEventListener("touchmove",e=>{if(playing)updateAim(e.touches[0].clientX);},{passive:true});
+addEventListener("mousemove",e=>{if(playing)updateAim(e.clientX);});
+addEventListener("touchend",e=>{if(playing&&e.target.tagName==="CANVAS"){updateAim(e.changedTouches[0].clientX);fireBubble();}});
+addEventListener("click",e=>{if(playing&&e.target.tagName==="CANVAS"){updateAim(e.clientX);fireBubble();}});
+function popMatches(hit){
+  let q=[hit],vis=new Set([hit]);
+  while(q.length){let cur=q.shift();bubbles.forEach(b=>{if(!vis.has(b)&&b.userData.col===hit.userData.col&&b.position.distanceTo(cur.position)<1.15){vis.add(b);q.push(b);}});}
+    if(vis.size>=3){vis.forEach(b=>{popFx(b.position,b.userData.col);scene.remove(b);bubbles=bubbles.filter(x=>x!==b);});score+=vis.size*30;sfx(780,"triangle",0.18);}else{sfx(320,"sine",0.08);}
+  updateHUD();if(bubbles.length===0)winLevel();else if(shots<=0)outOfShots();
 }
-function openOffer(){window.open(OFFER_URL,'_blank');pts+=1000;syncW();alert('+1,000 PTS Offerwall Bonus Added!');}
-
-const AC=window.AudioContext||window.webkitAudioContext,actx=AC?new AC():null;
-function sfx(f,t='sine',d=0.08){if(!snd||!actx)return;if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.value=0.1;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
-function togSnd(){snd=snd?0:1;document.getElementById('sndB').innerText=snd?'🔊':'🔇';}
-function setMode(m){
-  mode=m;localStorage.setItem('wcb_bub_mode',m);
-  document.getElementById('modeTxt').innerText=m;
-  document.querySelectorAll('.lvl:not(.lk)').forEach(el=>el.style.borderColor=m==='ARCADE'?'#ec4899':'#38bdf8');
+function updateHUD(){document.getElementById("lvlTxt").innerText=st.lvl;document.getElementById("ptsTxt").innerText=score;document.getElementById("shTxt").innerText=shots;}
+function showMenu(){
+  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>🔮 Bubble Epic 3D</h1><p style="font-size:13px;color:#cbd5e1">Level <b>${st.lvl}</b> / 3,000 • Best: <b>${st.best}</b></p><button class="btn btn-play" onclick="startGame(false)">▶ PLAY LEVEL ${st.lvl}</button><button class="btn btn-shop" onclick="openShop()">🚀 CANNON SKINS</button><button class="btn btn-ad" onclick="triggerAd('offer',()=>{user.points+=150;saveAll();alert('+150 PTS Bonus Added!');})">🎁 SUPER BONUS (CPAgrip)</button>`;
 }
-function openSkins(){const l=document.getElementById('skinList');l.innerHTML=themes.map((t,i)=>`<button class="btn" style="width:100%;margin:4px 0" onclick="eqSkin(${i})">${t.n} ${curTheme===i?'✅':'(Ad)'}</button>`).join('');document.getElementById('skinM').style.display='flex';}
-function eqSkin(i){if(i!==curTheme)trigAd();curTheme=i;document.getElementById('skinM').style.display='none';}
-function chgPage(d){pg=Math.max(0,Math.min(59,pg+d));renderLvls();}
-function renderLvls(){
-  const s=pg*50+1,e=s+49;document.getElementById('pgLbl').innerText=`Levels ${s} - ${e}`;
-  let h='';for(let i=s;i<=e;i++){const lk=i>unl;h+=`<div class="lvl ${lk?'lk':''}" onclick="${lk?'':`startLvl(${i})`}">${lk?'🔒':i}</div>`;}
-  document.getElementById('lvlGrid').innerHTML=h;
-  setMode(mode);
+  function openShop(){
+  const mb=document.getElementById("modalBox");
+  let h=`<h1>🚀 Cannon Skins</h1><p style="font-size:12px;color:#94a3b8">Points: <b>${user.points}</b></p><div class="grid">`;
+  CANNONS.forEach(c=>{let ow=st.owned.includes(c.id);h+=`<div class="item ${st.can===c.id?'active':''}" onclick="buyCan(${c.id})"><b>${c.name}</b><br>${ow?(st.can===c.id?'✅ Equipped':'Equip'):'🔥 '+c.cost+' PTS'}</div>`;});
+  mb.innerHTML=h+`</div><button class="btn btn-play" onclick="showMenu()">⬅ BACK</button>`;
 }
-
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const COLS=['#ef4444','#facc15','#22c55e','#3b82f6','#06b6d4','#d946ef'];
-let grid=[],R=18,ROWS=14,COLS_N=10,curLvl=1,score=0,run=0,shot=null,curB=0,nxtB=1,aimA=-1.57,aiming=0,streak=0,pwr='',arcShots=0;
-
-// Gipasaka ang shooter (95px gikan sa ubos) aron makita gyud sa tanang mobile browsers!
-const SHOOT_OFFSET = 95;
-function shootY(){ return cv.height - SHOOT_OFFSET; }
-
-function resizeCv(){
-  const g=document.getElementById('game');
-  if(!g) return;
-  g.style.height = window.innerHeight + 'px';
-  cv.width = cv.clientWidth || 380;
-  cv.height = cv.clientHeight || (window.innerHeight - 40);
-  R = cv.width / (COLS_N * 2 + 1);
+function buyCan(id){let c=CANNONS[id];if(st.owned.includes(id)){st.can=id;canMat.color.setHex(c.col);saveAll();openShop();}else if(user.points>=c.cost){user.points-=c.cost;st.owned.push(id);st.can=id;canMat.color.setHex(c.col);sfx(740,"sine",0.2);saveAll();openShop();}else alert("Not enough points!");}
+  function startGame(extra){
+  document.getElementById("overlay").style.display="none";
+  if(!extra){score=0;shots=25+Math.min(Math.floor(st.lvl/20),15);buildBoard();pickNext();}else{shots+=10;}
+  updateHUD();playing=true;
 }
-window.addEventListener('resize', ()=>{ if(run) resizeCv(); });
-
-function bPos(r,c){return{x:R+c*R*2+(r%2?R:0),y:R+r*R*1.74};}
-
-function startLvl(l){
-  curLvl=l;score=0;streak=0;pwr='';arcShots=0;run=1;
-  localStorage.setItem('wcb_bub_active', l);
-  document.getElementById('lobby').style.display='none';
-  document.getElementById('game').style.display='flex';
-  cv.style.background=themes[curTheme].bg;
-  resizeCv();
-  document.getElementById('gLvl').innerText=l;document.getElementById('gMod').innerText=mode;document.getElementById('gSc').innerText=0;
-  grid=Array.from({length:ROWS},(_,r)=>Array.from({length:COLS_N-(r%2)},(_,c)=>r<Math.min(8,4+Math.floor(l/40))?Math.floor(Math.random()*Math.min(6,4+Math.floor(l/150))):-1));
-  curB=Math.floor(Math.random()*4);nxtB=Math.floor(Math.random()*4);shot=null;
-  requestAnimationFrame(loop);
+function winLevel(){
+  playing=false;sfx(820,"sine",0.3);let bonus=shots*15+st.lvl*5;score+=bonus;if(st.lvl<3000)st.lvl++;
+    const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>✨ Stage Clear!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p><button class="btn btn-shop" onclick="triggerAd('vignette',()=>{score*=2;finishRun();})">✨ WATCH AD: 2X SCORE & CLAIM</button><button class="btn btn-play" onclick="finishRun()">✅ CLAIM & NEXT LEVEL</button>`;
 }
-
-function exitGame(){
-  run=0;
-  localStorage.removeItem('wcb_bub_active');
-  document.getElementById('game').style.display='none';
-  document.getElementById('lobby').style.display='flex';
-  renderLvls();
+function outOfShots(){
+  playing=false;sfx(150,"sawtooth",0.35);const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>💥 Out of Shots!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p><button class="btn btn-ad" onclick="triggerAd('video',()=>startGame(true))">🎬 WATCH VIDEO AD: +10 SHOTS & SAVE PTS</button><button class="btn btn-play" onclick="finishRun()">✅ SAVE SCORE & MENU</button>`;
 }
-
-function setAim(e){
-  const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;
-  const dx=(t.clientX-r.left)-cv.width/2,dy=(t.clientY-r.top)-shootY();
-  if(dy<-15)aimA=Math.max(-2.85,Math.min(-0.29,Math.atan2(dy,dx)));
+  async function finishRun(){if(score>st.best)st.best=score;user.points=(user.points||0)+score;score=0;saveAll();if(sb&&user.username!=="Guest"){try{await sb.from("game_scores").upsert({username:user.username,country:user.country,game:"bubble-epic",score:st.best},{onConflict:"username,game"});}catch(e){}}showMenu();}
+function saveAll(){localStorage.setItem("be_save",JSON.stringify(st));localStorage.setItem("wcb_user",JSON.stringify(user));}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+function animate(){
+  requestAnimationFrame(animate);if(proj){proj.position.x+=proj.userData.vx;proj.position.y+=proj.userData.vy;if(proj.position.x<-3.3||proj.position.x>3.3)proj.userData.vx*=-1;let hit=bubbles.find(b=>b.position.distanceTo(proj.position)<0.8);if(hit||proj.position.y>4.1){let snap=proj;proj=null;bubbles.push(snap);popMatches(snap);}}
+  parts.forEach((p,i)=>{p.position.add(p.userData.v);if(--p.userData.l<=0){scene.remove(p);parts.splice(i,1);}});ren.render(scene,cam);
 }
-cv.addEventListener('pointerdown',e=>{
-  if(!run||shot)return;const r=cv.getBoundingClientRect();
-  if(Math.abs(e.clientY-r.top-shootY())<45 && Math.abs(e.clientX-r.left-cv.width/2)<65){[curB,nxtB]=[nxtB,curB];sfx(520);return;}
-  aiming=1;setAim(e);
-});
-cv.addEventListener('pointermove',e=>{if(aiming)setAim(e);});
-cv.addEventListener('pointerup',()=>{
-  if(!aiming||shot||!run)return;aiming=0;sfx(420);
-  shot={x:cv.width/2,y:shootY(),vx:Math.cos(aimA)*13,vy:Math.sin(aimA)*13,c:curB,pw:pwr};
-  pwr='';curB=nxtB;nxtB=Math.floor(Math.random()*Math.min(6,4+Math.floor(curLvl/150)));
-});
-
-function drawBall(x,y,c,pw){
-  ctx.save();ctx.beginPath();ctx.arc(x,y,R-1,0,6.28);
-  ctx.fillStyle=pw==='FIRE'?'#f97316':pw==='BOMB'?'#111827':COLS[c];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff6';ctx.stroke();
-  ctx.beginPath();ctx.arc(x-R*.3,y-R*.3,R*.28,0,6.28);ctx.fillStyle='#fff9';ctx.fill();if(pw)ctx.fillText(pw==='FIRE'?'🔥':'💣',x-7,y+4);ctx.restore();
-}
-
-function nbrs(r,c){const o=r%2?0:-1,res=[];[[r,c-1],[r,c+1],[r-1,c+o],[r-1,c+o+1],[r+1,c+o],[r+1,c+o+1]].forEach(([nr,nc])=>{if(grid[nr]&&grid[nr][nc]!==undefined)res.push([nr,nc]);});return res;}
-
-function dropFloat(){
-  const vis=new Set(),q=[];
-  for(let c=0;c<grid[0].length;c++)if(grid[0][c]>=0){vis.add('0,'+c);q.push([0,c]);}
-  while(q.length){const[r,c]=q.shift();nbrs(r,c).forEach(([nr,nc])=>{const k=nr+','+nc;if(grid[nr][nc]>=0&&!vis.has(k)){vis.add(k);q.push([nr,nc]);}});}
-  let dr=0;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0&&!vis.has(r+','+c)){grid[r][c]=-1;dr++;}
-  if(dr>0){score+=dr*25;sfx(680,'triangle',0.15);if(dr>=10)pwr='BOMB';}
-}
-
-function resolveHit(r,c,col,pw){
-  if(pw==='BOMB'){sfx(140,'sawtooth',0.25);for(let i=0;i<ROWS;i++)for(let j=0;j<grid[i].length;j++){const p1=bPos(r,c),p2=bPos(i,j);if(grid[i][j]>=0&&Math.hypot(p1.x-p2.x,p1.y-p2.y)<R*3.4){grid[i][j]=-1;score+=15;}}dropFloat();return;}
-  const seen=new Set([r+','+c]),q=[[r,c]],grp=[[r,c]];while(q.length){const[cr,cc]=q.shift();nbrs(cr,cc).forEach(([nr,nc])=>{const k=nr+','+nc;if(grid[nr][nc]===col&&!seen.has(k)){seen.add(k);q.push([nr,nc]);grp.push([nr,nc]);}});}
-  if(grp.length>=3){grp.forEach(([gr,gc])=>grid[gr][gc]=-1);score+=grp.length*10;streak++;sfx(580);if(streak>=7){pwr='FIRE';streak=0;}dropFloat();}else streak=0;
-}
-function snapShot(x,y,col,pw){
-  let br=0,bc=0,bd=9e9;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]<0){const p=bPos(r,c),d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;br=r;bc=c;}}
-  grid[br][bc]=col;resolveHit(br,bc,col,pw);shot=null;document.getElementById('gSc').innerText=score;
-  if(mode==='ARCADE'&&run&&++arcShots>=5){arcShots=0;for(let r=ROWS-1;r>0;r--)grid[r]=[...grid[r-1]];grid[0]=Array.from({length:COLS_N},()=>Math.floor(Math.random()*Math.min(6,4+Math.floor(curLvl/150))));sfx(220,'sawtooth',0.15);}
-}
-function endLvl(win){
-  run=0;localStorage.removeItem('wcb_bub_active');trigAd();
-  if(win){pts+=100+curLvl*5;cns+=10;if(curLvl>=unl&&unl<3000)unl=curLvl+1;syncW();alert(`🎉 LEVEL ${curLvl} CLEARED!\n+PTS & +10 Coins!`);if(curLvl<3000)return startLvl(curLvl+1);}
-  else{pts=Math.max(0,pts-100);syncW();alert(`💀 GAME OVER! -100 PTS Penalty`);}
-  exitGame();
-}
-function loop(){
-  if(!run)return;ctx.clearRect(0,0,cv.width,cv.height);const sy=shootY();
-  if(aiming){let ax=cv.width/2,ay=sy,vx=Math.cos(aimA)*9,vy=Math.sin(aimA)*9;ctx.fillStyle=COLS[curB];for(let i=0;i<45;i++){ax+=vx;ay+=vy;if(ax<R||ax>cv.width-R)vx*=-1;if(ay<R)break;ctx.beginPath();ctx.arc(ax,ay,3,0,6.28);ctx.fill();}}
-  if(shot){shot.x+=shot.vx;shot.y+=shot.vy;if(shot.x<R||shot.x>cv.width-R)shot.vx*=-1;let hit=shot.y<=R;
-  for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){const p=bPos(r,c);if(Math.hypot(shot.x-p.x,shot.y-p.y)<R*1.8){if(shot.pw==='FIRE'){grid[r][c]=-1;score+=20;}else hit=1;}}
-  if(hit)snapShot(shot.x,shot.y,shot.c,shot.pw);else drawBall(shot.x,shot.y,shot.c,shot.pw);}
-  let left=0,low=0;for(let r=0;r<ROWS;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]>=0){left++;const p=bPos(r,c);if(p.y>sy-50)low=1;drawBall(p.x,p.y,grid[r][c]);}
-  ctx.beginPath();ctx.arc(cv.width/2,sy,R+4,0,6.28);ctx.strokeStyle='rgba(255,255,255,0.6)';ctx.lineWidth=2;ctx.stroke();
-  drawBall(cv.width/2,sy,curB,pwr);drawBall(cv.width/2+42,sy+6,nxtB);
-  if(!left)return endLvl(1);if(low)return endLvl(0);requestAnimationFrame(loop);
-}
-syncW();renderLvls();
-const savedLvl=+localStorage.getItem('wcb_bub_active');if(savedLvl>0)startLvl(savedLvl);
-
-
-</script></body></html>
+showMenu();animate();</script></body></html>
