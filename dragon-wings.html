@@ -1,163 +1,119 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Dragon Wings | World Country Battle</title>
-<script>(function(s){s.dataset.zone='12339774',s.src='https://nap5k.com'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<title>Dragon Wings 3D - World Country Battle</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none}
-html,body{width:100%;height:100%;background:#040c08;color:#fff;font-family:sans-serif;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-
-.hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;z-index:10;text-shadow:0 2px 4px #000}
-.hud-l{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:bold;font-size:15px}
-.w-badge{width:44px;height:44px;border-radius:50%;border:2px solid #22c55e;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;font-size:20px}
-.hud-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto}
-.pill{background:rgba(0,0,0,0.65);border:1px solid #22c55e;color:#fff;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(4,12,8,0.95);z-index:20;overflow-y:auto;padding:15px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:12px auto}
-.lvl{padding:12px 4px;border-radius:10px;font-weight:bold;border:1px solid #22c55e;background:#0a2618;color:#fff;cursor:pointer}
-.lvl.lock{background:#111827;border-color:#374151;color:#6b7280}
-.skin-card{display:inline-block;width:45%;margin:5px;padding:10px;border-radius:12px;border:2px solid #374151;background:#091c12;cursor:pointer}
-.skin-card.act{border-color:#22c55e;box-shadow:0 0 12px rgba(34,197,94,0.5)}
-</style></head><body>
-<div class="hud">
-  <div class="hud-l">
-    <div>Wave: <span id="hWave">1</span>/6 | LVL <span id="hLvl">1</span></div>
-    <div>❤️ x<span id="hLives">4</span></div>
-    <div class="w-badge">🟢</div>
-    <div>Lv. <span id="hWlv">1</span></div>
-  </div>
-  <div class="hud-r">
-        <div style="font-size:18px;font-weight:bold;color:#fbbf24">🪙 <span id="hCoins">0</span></div>
-    <button class="pill" id="sndBtn" onclick="toggleSnd()">🔊 SOUND: ON</button>
-    <button class="pill" onclick="openSkins()">🎨 SKINS (AD)</button>
-    <button class="pill" style="border-color:#f59e0b;color:#fbbf24" onclick="window.open('https://trianglerockers.com');localStorage.setItem('wcb_pts',parseInt(localStorage.getItem('wcb_pts')||'0')+1000);alert('🎁 +1,000 PTS Offerwall Bonus!')">🎁 +1K PTS</button>
-  </div>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
+body{background:#090d16;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden;touch-action:none;}
+#hud{position:fixed;top:0;left:0;width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75),transparent);pointer-events:none;}
+.pill{background:rgba(15,23,42,0.85);border:1px solid #f59e0b;padding:5px 11px;border-radius:20px;font-weight:700;font-size:13px;color:#fbbf24;}
+.btn-top{pointer-events:auto;background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;}
+  #overlay{position:fixed;inset:0;background:rgba(5,8,15,0.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
+.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid #f59e0b;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.8);}
+.card h1{font-size:22px;color:#fbbf24;margin-bottom:6px;text-transform:uppercase;}
+.btn{width:100%;padding:12px;margin-top:9px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;transition:0.15s;}
+.btn-play{background:linear-gradient(90deg,#f59e0b,#ea580c);box-shadow:0 4px 12px rgba(245,158,11,0.4);}
+.btn-ad{background:linear-gradient(90deg,#10b981,#059669);box-shadow:0 4px 12px rgba(16,185,129,0.4);}
+.btn-shop{background:linear-gradient(90deg,#3b82f6,#2563eb);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:180px;overflow-y:auto;}
+.skin-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px;}
+.skin-item.active{border-color:#fbbf24;background:#1e1b4b;}
+#fireBtn{position:fixed;bottom:22px;right:20px;width:68px;height:68px;border-radius:50%;background:radial-gradient(#f97316,#dc2626);border:3px solid #fde047;color:#fff;font-weight:900;font-size:13px;z-index:12;box-shadow:0 0 18px rgba(239,68,68,0.7);}
+</style>
+</head>
+<body>
+  <div id="hud">
+  <div class="pill">LVL <span id="lvlTxt">1</span>/3000</div>
+  <div class="pill">🔥 <span id="ptsTxt">0</span> | ❤️ <span id="hpTxt">3</span></div>
+  <div><button class="btn-top" id="muteBtn" onclick="toggleMute()">🔊</button> <button class="btn-top" onclick="location.href='index.html'">🏠</button></div>
 </div>
-<canvas id="cv"></canvas>
-<div class="modal" id="lvlModal">
-  <div style="display:flex;justify-content:space-between;align-items:center"><button class="pill" onclick="location.href='index.html'">⬅ LOBBY</button><button class="pill" onclick="openSkins()">🎨 DRAGON & MAP SKINS</button></div>
-  <h2 style="color:#22c55e;margin:10px 0 4px">🐉 DRAGON WINGS ARCADE</h2>
-    <p style="font-size:12px;color:#9ca3af">Unlocked: 1–<span id="maxUnl">4</span> | High-Altitude Forest Flight</p>
-  <div style="margin:8px 0"><button class="pill" onclick="changePage(-1)">◀ PREV 50</button> <b id="pgLbl">1 - 50</b> <button class="pill" onclick="changePage(1)">NEXT 50 ▶</button></div>
-  <div class="grid" id="lvlGrid"></div>
-</div>
-<div class="modal" id="skinModal" style="display:none">
-  <h2 style="color:#fbbf24;margin-bottom:4px">🎨 DRAGON & FOREST SKINS</h2>
-  <p style="font-size:12px;color:#9ca3af;margin-bottom:10px">Watch a quick Sponsored Ad to equip any Skin!</p>
-  <div id="skinList"></div>
-  <button class="pill" style="margin-top:14px;padding:10px 24px;background:#22c55e;color:#000" onclick="document.getElementById('skinModal').style.display='none'">✔ DONE</button>
-</div>
+<button id="fireBtn" ontouchstart="shootFire()" onclick="shootFire()">🔥 FIRE</button>
+<div id="overlay"><div class="card" id="modalBox"></div></div>
 <script>
-try{
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight;}resize();window.onresize=resize;
-let snd=localStorage.getItem('dw_snd')!=='0',actx=null;
-function toggleSnd(){snd=!snd;localStorage.setItem('dw_snd',snd?'1':'0');document.getElementById('sndBtn').innerText=snd?'🔊 SOUND: ON':'🔇 SOUND: OFF';}
-function sfx(f,t='sine',d=0.08){if(!snd)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}catch(e){}}
-const dSkins=[{id:0,n:'🐉 Emerald Viper',c:'#22c55e',b:'#4ade80'},{id:1,n:'🔥 Crimson Blaze',c:'#ef4444',b:'#fb923c'},{id:2,n:'⚡ Cyber Storm',c:'#06b6d4',b:'#38bdf8'},{id:3,n:'👑 Golden Emperor',c:'#eab308',b:'#fde047'}];
-const bSkins=[{id:0,n:'🌲 Deep Emerald Forest',g:'#082012',t:'#0d331d',r:'#1e293b'},{id:1,n:'🍂 Autumn Canyon Woods',g:'#271508',t:'#45220c',r:'#33261d'},{id:2,n:'🌌 Mystic Night Forest',g:'#071324',t:'#0f2647',r:'#1e293b'}];
-let curDS=parseInt(localStorage.getItem('dw_ds')||'0'),curBS=parseInt(localStorage.getItem('dw_bs')||'0');
-  function openSkins(){
-  const box=document.getElementById('skinList');box.innerHTML='<h4 style="color:#4ade80;margin:6px 0">Dragon Skins</h4>';
-  dSkins.forEach(s=>{box.innerHTML+=`<div class="skin-card ${curDS===s.id?'act':''}" onclick="pickSkin('d',${s.id})">${s.n}<br><small>${curDS===s.id?'EQUIPPED':'🎬 AD TO EQUIP'}</small></div>`;});
-  box.innerHTML+='<h4 style="color:#4ade80;margin:10px 0 6px">High-Altitude Forest Maps</h4>';
-  bSkins.forEach(s=>{box.innerHTML+=`<div class="skin-card ${curBS===s.id?'act':''}" onclick="pickSkin('b',${s.id})">${s.n}<br><small>${curBS===s.id?'EQUIPPED':'🎬 AD TO EQUIP'}</small></div>`;});
-  document.getElementById('skinModal').style.display='block';
+const SB_URL="https://supabase.co",SB_KEY="sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const MONETAG_VIDEO="https://otieu.com",MONETAG_VIGNETTE="12339774",CPAGRIP_URL="https://trianglerockers.com";
+const SKINS=[{id:0,name:"Fire Drake",col:0xf97316,cost:0},{id:1,name:"Emerald Wyrm",col:0x10b981,cost:500},{id:2,name:"Royal Gold",col:0xfbbf24,cost:1500},{id:3,name:"Shadow Void",col:0x8b5cf6,cost:3000}];
+let user=JSON.parse(localStorage.getItem("wcb_user")||"null")||{username:"Guest",country:"PH",points:0};
+let st=JSON.parse(localStorage.getItem("dw_save")||'{"lvl":1,"best":0,"skin":0,"owned":[0]}'),muted=false;
+  function triggerAd(type,cb){
+  let u=type==="offer"?CPAGRIP_URL:(type==="vignette"?MONETAG_VIDEO+"?z="+MONETAG_VIGNETTE:MONETAG_VIDEO);
+  window.open(u,"_blank");
+  setTimeout(()=>{if(cb)cb();},2500);
 }
-function pickSkin(t,id){
-  window.open('https://uplcm.com');sfx(600,'triangle',0.15);
-  if(t==='d'){curDS=id;localStorage.setItem('dw_ds',id);}else{curBS=id;localStorage.setItem('dw_bs',id);}openSkins();
-}
-  let unl=Math.max(4,parseInt(localStorage.getItem('dw_unl')||'4')),pg=0,curLvl=1;
-function renderGrid(){
-  document.getElementById('maxUnl').innerText=unl;
-  const s=pg*50+1,e=Math.min(1000,s+49),g=document.getElementById('lvlGrid');
-  document.getElementById('pgLbl').innerText=s+' - '+e;g.innerHTML='';
-  for(let i=s;i<=e;i++){
-    const b=document.createElement('button');b.className='lvl'+(i>unl?' lock':'');
-    b.innerHTML=i>unl?'🔒<br>'+i:(i%5===0?'👹<br>'+i:'🐉<br>'+i);
-    b.onclick=()=>{if(i<=unl)startLvl(i);else alert('Clear Level '+(i-1)+' first!');};g.appendChild(b);
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+function sfx(f,t,d){if(muted)return;let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
+  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090d16,0.035);
+const cam=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,100);cam.position.set(0,1.5,7);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.6));const dl=new THREE.DirectionalLight(0xffedd5,1.2);dl.position.set(5,10,7);scene.add(dl);
+const dragon=new THREE.Group(),bodyMat=new THREE.MeshStandardMaterial({color:SKINS[st.skin].col,roughness:0.35,metalness:0.4});
+const body=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.6,8),bodyMat);body.rotation.x=-Math.PI/2;dragon.add(body);
+const wGeo=new THREE.BoxGeometry(1.5,0.06,0.55),wL=new THREE.Mesh(wGeo,bodyMat),wR=new THREE.Mesh(wGeo,bodyMat);wL.position.x=-0.8;wR.position.x=0.8;dragon.add(wL,wR);scene.add(dragon);
+  let playing=false,score=0,hp=3,tx=0,ty=0,fires=[],objs=[],parts=[],spawnT=0;
+function toggleMute(){muted=!muted;document.getElementById("muteBtn").innerText=muted?"🔇":"🔊";}
+function moveDrag(cx,cy){tx=((cx/innerWidth)*2-1)*3.6;ty=(-((cy/innerHeight)*2-1))*2.4;}
+addEventListener("touchmove",e=>{if(playing)moveDrag(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+addEventListener("mousemove",e=>{if(playing)moveDrag(e.clientX,e.clientY);});
+function shootFire(){if(!playing)return;sfx(520,"sawtooth",0.12);let f=new THREE.Mesh(new THREE.SphereGeometry(0.18,8,8),new THREE.MeshBasicMaterial({color:0xfef08a}));f.position.copy(dragon.position);f.position.z-=0.8;scene.add(f);fires.push(f);}
+function boom(pos,col){for(let i=0;i<8;i++){let p=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,0.12),new THREE.MeshBasicMaterial({color:col}));p.position.copy(pos);p.userData={v:new THREE.Vector3((Math.random()-0.5)*0.2,(Math.random()-0.5)*0.2,(Math.random()-0.5)*0.2),l:20};scene.add(p);parts.push(p);}}
+  function spawnObj(){
+  let isRing=Math.random()<0.45,isBoss=!isRing&&(st.lvl%10===0)&&Math.random()<0.4;
+  let m=isRing?new THREE.Mesh(new THREE.TorusGeometry(0.65,0.1,8,18),new THREE.MeshStandardMaterial({color:0xfacc15,emissive:0xca8a04})):new THREE.Mesh(new THREE.DodecahedronGeometry(isBoss?1.1:0.55),new THREE.MeshStandardMaterial({color:isBoss?0xdc2626:0x64748b,roughness:0.6}));
+  m.position.set((Math.random()-0.5)*6.5,(Math.random()-0.5)*4,-38);
+  m.userData={ring:isRing,hp:isBoss?4:1,pts:isRing?25:(isBoss?100:15)};
+  scene.add(m);objs.push(m);
   }
-}
-  function changePage(d){pg=Math.max(0,Math.min(19,pg+d));renderGrid();}
-let p={x:200,y:500,lives:4,wlv:1,inv:0},wave=1,kills=0,coins=0,run=false,fr=0,bossWarn=0;
-let shots=[],ebul=[],foes=[],drops=[],boss=null;
-cv.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches;p.x=Math.max(25,Math.min(cv.width-25,t.clientX));p.y=Math.max(80,Math.min(cv.height-60,t.clientY-35));},{passive:false});
-cv.addEventListener('mousemove',e=>{if(e.buttons){p.x=Math.max(25,Math.min(cv.width-25,e.clientX));p.y=Math.max(80,Math.min(cv.height-60,e.clientY-35));}});
-function startLvl(l){
-  curLvl=l;p={x:cv.width/2,y:cv.height*0.72,lives:4,wlv:1,inv:60};wave=1;kills=0;coins=0;fr=0;bossWarn=0;
-  shots=[];ebul=[];foes=[];drops=[];boss=null;document.getElementById('lvlModal').style.display='none';
-  document.getElementById('hLvl').innerText=l;document.getElementById('sndBtn').innerText=snd?'🔊 SOUND: ON':'🔇 SOUND: OFF';
-  run=true;loop();
-}
-  function drawForest(){
-  const bs=bSkins[curBS],sp=(fr*1.4)%120;ctx.fillStyle=bs.g;ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.strokeStyle=bs.r;ctx.lineWidth=34;ctx.beginPath();
-  for(let y=-120;y<cv.height+120;y+=20){const wy=y+sp,wx=cv.width/2+Math.sin((wy+fr*1.4)*0.008)*95;y===-120?ctx.moveTo(wx,wy):ctx.lineTo(wx,wy);}
-  ctx.stroke();ctx.fillStyle=bs.t;
-  for(let y=-120;y<cv.height+120;y+=60){for(let x=15;x<cv.width;x+=55){
-    const rx=cv.width/2+Math.sin((y+sp+fr*1.4)*0.008)*95;if(Math.abs(x-rx)>42){ctx.beginPath();ctx.arc(x,y+sp,24,0,6.28);ctx.fill();}
-  }}
-}
-function drawDragon(){
-    const ds=dSkins[curDS],fl=Math.sin(fr*0.2)*8;ctx.save();ctx.translate(p.x,p.y);
-  ctx.fillStyle=ds.c;ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(-34,-2+fl);ctx.lineTo(-16,12);ctx.lineTo(0,28);ctx.lineTo(16,12);ctx.lineTo(34,-2+fl);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=ds.b;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,22,0,6.28);ctx.stroke();ctx.restore();
-}
-function spawnWave(){
-  if(fr%16===0){sfx(520,'triangle',0.05);const n=Math.min(7,p.wlv+1);
-  for(let i=0;i<n;i++){const off=(i-(n-1)/2);shots.push({x:p.x+off*11,y:p.y-20-Math.abs(off)*4,vx:off*0.5,vy:-9,c:dSkins[curDS].b});}}
-  if(wave<6&&fr%75===0)foes.push({x:40+Math.random()*(cv.width-80),y:-25,hp:22+curLvl*4,max:22+curLvl*4,vy:1.4+Math.min(2,curLvl*0.02)});
-  if(wave===6&&!boss&&bossWarn===0){bossWarn=120;sfx(180,'sawtooth',0.4);}
-}
-  function loop(){
-  if(!run)return;fr++;if(p.inv>0)p.inv--;drawForest();spawnWave();drawDragon();
-  if(bossWarn>0){
-    bossWarn--;ctx.fillStyle='rgba(220,38,38,0.35)';ctx.fillRect(0,0,22,cv.height);ctx.fillRect(cv.width-22,0,22,cv.height);
-    ctx.fillStyle='#fbbf24';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.fillText('⚠️ BOSS INCOMING ⚠️',cv.width/2,160);
-    if(bossWarn===0)boss={name:'GOAT O\' WAR',x:cv.width/2,y:110,hp:280+curLvl*45,max:280+curLvl*45,dir:1.5};
+  function showMenu(){
+  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>🐉 Dragon Wings 3D</h1><p style="font-size:13px;color:#cbd5e1">Level <b>${st.lvl}</b> / 3,000 • Best: <b>${st.best}</b></p>
+  <button class="btn btn-play" onclick="startGame(false)">▶ PLAY LEVEL ${st.lvl}</button>
+  <button class="btn btn-shop" onclick="openShop()">🛡️ 3D DRAGON SKINS</button>
+  <button class="btn btn-ad" onclick="triggerAd('offer',()=>{user.points+=150;saveAll();alert('+150 PTS Bonus Added!');})">🎁 SUPER BONUS OFFER (CPAgrip)</button>`;
   }
-  shots.forEach((s,i)=>{s.x+=s.vx;s.y+=s.vy;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,4,0,6.28);ctx.fill();if(s.y<0)shots.splice(i,1);});
-  foes.forEach((f,fi)=>{
-    f.y+=f.vy;ctx.font='30px serif';ctx.textAlign='center';ctx.fillText('🦇',f.x,f.y);
-        ctx.fillStyle='#22c55e';ctx.fillRect(f.x-15,f.y+10,30*(f.hp/f.max),4);
-    if(fr%110===0)ebul.push({x:f.x,y:f.y,vx:0,vy:2.6});
-    shots.forEach((s,si)=>{if(Math.hypot(s.x-f.x,s.y-f.y)<24){f.hp-=12+p.wlv*4;shots.splice(si,1);}});
-    if(f.hp<=0){sfx(240,'square',0.08);kills++;coins+=5;if(kills%6===0&&wave<6)wave++;
-      if(Math.random()<0.35)drops.push({x:f.x,y:f.y,t:Math.random()<0.3?'w':'c'});foes.splice(fi,1);}
-    if(Math.hypot(f.x-p.x,f.y-p.y)<24&&p.inv<=0){p.lives--;p.inv=80;sfx(120,'sawtooth',0.2);foes.splice(fi,1);}
-  });
-  drops.forEach((d,di)=>{d.y+=1.8;ctx.font='22px serif';ctx.fillText(d.t==='w'?'🟢':'🪙',d.x,d.y);
-    if(Math.hypot(d.x-p.x,d.y-p.y)<26){sfx(780,'sine',0.1);if(d.t==='w')p.wlv=Math.min(5,p.wlv+1);else coins+=10;drops.splice(di,1);}});
-  if(boss){boss.x+=boss.dir;if(boss.x<50||boss.x>cv.width-50)boss.dir*=-1;ctx.fillStyle='#ef4444';ctx.fillRect(40,65,(cv.width-80)*(boss.hp/boss.max),8);
-          ctx.font='48px serif';ctx.fillText('👹',boss.x,boss.y);if(fr%75===0)for(let a=0;a<6.28;a+=0.78)ebul.push({x:boss.x,y:boss.y,vx:Math.cos(a)*2.3,vy:Math.sin(a)*2.3});
-    shots.forEach((s,si)=>{if(Math.hypot(s.x-boss.x,s.y-boss.y)<36){boss.hp-=12+p.wlv*4;shots.splice(si,1);}});if(boss.hp<=0){coins+=50;winLvl();}
-  }
-  ebul.forEach((b,bi)=>{b.x+=b.vx;b.y+=b.vy;ctx.fillStyle='#e879f9';ctx.beginPath();ctx.arc(b.x,b.y,6,0,6.28);ctx.fill();
-    if(Math.hypot(b.x-p.x,b.y-p.y)<18&&p.inv<=0){p.lives--;p.inv=80;sfx(120,'sawtooth',0.2);ebul.splice(bi,1);}});
-  document.getElementById('hWave').innerText=wave;document.getElementById('hLives').innerText=Math.max(0,p.lives);document.getElementById('hWlv').innerText=p.wlv;document.getElementById('hCoins').innerText=coins;
-  if(p.lives<=0){run=false;window.open('https://uplcm.com/4/12345252');alert('💀 GAME OVER! Coins: '+coins);document.getElementById('lvlModal').style.display='block';}
-  else if(run)requestAnimationFrame(loop);
+  function openShop(){
+  const mb=document.getElementById("modalBox");
+  let h=`<h1>🛡️ Dragon Skins</h1><p style="font-size:12px;color:#94a3b8">Points: <b>${user.points}</b></p><div class="grid">`;
+  SKINS.forEach(s=>{let ow=st.owned.includes(s.id);h+=`<div class="skin-item ${st.skin===s.id?'active':''}" onclick="buySkin(${s.id})"><b>${s.name}</b><br>${ow?(st.skin===s.id?'✅ Equipped':'Equip'):'🔥 '+s.cost+' PTS'}</div>`;});
+  mb.innerHTML=h+`</div><button class="btn btn-play" onclick="showMenu()">⬅ BACK</button>`;
 }
-function winLvl(){run=false;sfx(880,'triangle',0.3);if(curLvl===unl&&unl<1000){unl++;localStorage.setItem('dw_unl',unl);}
-  const pts=curLvl*50+kills*10;localStorage.setItem('wcb_pts',parseInt(localStorage.getItem('wcb_pts')||'0')+pts);localStorage.setItem('wcb_coins',parseInt(localStorage.getItem('wcb_coins')||'0')+coins);
-  window.open('https://uplcm.com/4/12345252');alert('🔶 VICTORY! ⭐⭐⭐\nEliminated: '+kills+' Enemies\n+'+pts+' PTS & +'+coins+' Coins Added!');renderGrid();document.getElementById('lvlModal').style.display='block';}
-function resize(){cv.width=document.documentElement.clientWidth;cv.height=document.documentElement.clientHeight;}resize();
-cv.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches;p.x=Math.max(28,Math.min(cv.width-28,t.clientX));p.y=Math.max(90,Math.min(cv.height*0.8,t.clientY-45));},{passive:false});
-const _st2=startLvl;startLvl=function(l){let pt=parseInt(localStorage.getItem('wcb_pts')||'0');
-if(l===1&&pt<0){if(!confirm('⚠️ Not enough PTS! Watch Sponsored Ad to unlock Free Play?'))return;window.open('https://uplcm.com');localStorage.setItem('wcb_pts','0');}
-_st2(l);p.y=cv.height*0.62;p.inv=15;};
-setInterval(()=>{if(run){ebul.forEach(b=>{b.y+=1.5;});foes.forEach(f=>{if(Math.hypot(f.x-p.x,f.y-p.y)<26&&p.inv<=0){p.lives--;p.inv=40;sfx(100,'sawtooth',0.25);}});
-if(p.lives<=0&&run){run=false;localStorage.setItem('wcb_pts',parseInt(localStorage.getItem('wcb_pts')||'0')-100);
-window.open('https://uplcm.com/4/12345252');alert('💀 DEFEATED! You got hit!\n-100 PTS Penalty & Back to Level 1!\nWatch Ad to continue playing.');
-document.getElementById('lvlModal').style.display='block';}}},100);
-  cv.style.cssText='display:block;margin:65px auto 0;width:94%;max-width:410px;height:78vh;border:2px solid #22c55e;border-radius:14px';
-function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}resize();
-cv.addEventListener('touchmove',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),t=e.touches;
-p.x=Math.max(25,Math.min(cv.width-25,t.clientX-r.left));p.y=Math.max(40,Math.min(cv.height-35,t.clientY-r.top));},{passive:false});
-  setInterval(()=>{if(isNaN(p.x)||isNaN(p.y)){p.x=cv.width/2;p.y=cv.height*0.72;}},30);
-cv.ontouchstart=cv.ontouchmove=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),t=e.touches[0];
-p.x=Math.max(25,Math.min(cv.width-25,t.clientX-r.left));p.y=Math.max(40,Math.min(cv.height-35,t.clientY-r.top));};
-  renderGrid();}catch(e){console.error(e);}</script></body></html>
+function buySkin(id){let s=SKINS[id];if(st.owned.includes(id)){st.skin=id;bodyMat.color.setHex(s.col);saveAll();openShop();}else if(user.points>=s.cost){user.points-=s.cost;st.owned.push(id);st.skin=id;bodyMat.color.setHex(s.col);sfx(700,"sine",0.2);saveAll();openShop();}else alert("Not enough points!");}
+  function startGame(revive){
+  if(actx.state==="suspended")actx.resume();
+  document.getElementById("overlay").style.display="none";
+  if(!revive){score=0;hp=3;objs.forEach(o=>scene.remove(o));objs=[];fires.forEach(f=>scene.remove(f));fires=[];}else{hp=2;}
+  updateHUD();playing=true;
+}
+function updateHUD(){document.getElementById("lvlTxt").innerText=st.lvl;document.getElementById("ptsTxt").innerText=score;document.getElementById("hpTxt").innerText=hp;}
+  function gameOver(){
+  playing=false;sfx(150,"sawtooth",0.4);const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>💥 Dragon Down!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p>
+  <button class="btn btn-ad" onclick="triggerAd('video',()=>startGame(true))">🎬 WATCH VIDEO AD: EXTRA LIFE & SAVE PTS</button>
+  <button class="btn btn-shop" onclick="triggerAd('vignette',()=>{score*=2;finishRun();})">✨ WATCH AD: 2X SCORE & CLAIM</button>
+  <button class="btn btn-play" onclick="finishRun()">✅ SAVE SCORE & MENU</button>`;
+  }
+  async function finishRun(){
+  if(score>st.best)st.best=score;
+  if(score>=st.lvl*80&&st.lvl<3000)st.lvl++;
+  user.points=(user.points||0)+score;saveAll();
+  if(sb&&user.username!=="Guest"){try{await sb.from("game_scores").upsert({username:user.username,country:user.country,game:"dragon-wings",score:st.best},{onConflict:"username,game"});}catch(e){}}
+  showMenu();
+  }
+  function saveAll(){localStorage.setItem("dw_save",JSON.stringify(st));localStorage.setItem("wcb_user",JSON.stringify(user));}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+function animate(){
+  requestAnimationFrame(animate);let t=Date.now()*0.012;wL.rotation.z=Math.sin(t)*0.45;wR.rotation.z=-Math.sin(t)*0.45;
+  dragon.position.x+=(tx-dragon.position.x)*0.12;dragon.position.y+=(ty-dragon.position.y)*0.12;dragon.rotation.z=(dragon.position.x-tx)*0.25;
+  if(playing){
+    let spd=0.28+Math.min(st.lvl*0.0004,0.45);if(++spawnT>Math.max(18,45-Math.floor(st.lvl/40))){spawnObj();spawnT=0;}
+      fires.forEach((f,i)=>{f.position.z-=0.9;if(f.position.z<-40){scene.remove(f);fires.splice(i,1);}});
+    objs.forEach((o,i)=>{o.position.z+=spd;o.rotation.y+=0.03;fires.forEach((f,fi)=>{if(!o.userData.ring&&f.position.distanceTo(o.position)<0.9){scene.remove(f);fires.splice(fi,1);if(--o.userData.hp<=0){boom(o.position,0xf97316);sfx(300,"square",0.15);score+=o.userData.pts;updateHUD();scene.remove(o);objs.splice(i,1);}}});if(o.position.distanceTo(dragon.position)<0.85){if(o.userData.ring){sfx(880,"sine",0.15);score+=o.userData.pts;boom(o.position,0xfacc15);}else{sfx(140,"sawtooth",0.25);boom(dragon.position,0xef4444);if(--hp<=0)gameOver();}updateHUD();scene.remove(o);objs.splice(i,1);}else if(o.position.z>8){scene.remove(o);objs.splice(i,1);}});
+  }
+  parts.forEach((p,i)=>{p.position.add(p.userData.v);if(--p.userData.l<=0){scene.remove(p);parts.splice(i,1);}});ren.render(scene,cam);
+}
+showMenu();animate();
+</script></body></html>
