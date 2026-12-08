@@ -92,6 +92,78 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;bo
         <p class="muted">Day <span id="uiStreak">0</span> / 30 • Must complete 30 days + ads to qualify upline invite points.</p>
     <button class="btn" onclick="claimStreak()">✅ CHECK IN & WATCH AD (+200 PTS)</button>
   </div>
+      <div class="row" style="border:none"><div><b>5. Active Playtime USD Boost</b><div class="muted">Active: <span id="playMins">0</span> mins (+50 PTS / 5m)</div></div><span class="badge">LIVE</span></div>
+  </div>
+  <div class="card">
+    <h4 class="gold">🎮 3D MINI-GAMES (3,000 LEVELS + SKINS)</h4>
+    <p class="muted" style="margin-bottom:8px">Levels 2–3000, Skins, Armor & Extra Life inside each game</p>
+    <div class="row"><div><b>🐉 Dragon Wings 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('dragon-wings.html')">PLAY</button></div>
+    <div class="row"><div><b>⚔️ Arena Brawl 3D (Country vs Country)</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('arena-brawl.html')">PLAY</button></div>
+        <div class="row"><div><b>🫧 Bubble Epic 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('bubble-epic.html')">PLAY</button></div>
+    <div class="row" style="border:none"><div><b>🧱 Block Craft 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('block-craft.html')">PLAY</button></div>
+  </div>
+</div>
+<div id="tab-community" class="hidden">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+    <button class="btn" style="margin:0;padding:8px" onclick="commView('tree')">🌳 Binary Tree</button>
+        <button class="btn btn-blue" style="margin:0;padding:8px" onclick="commView('active')">🌍 Active Players</button>
+    <button class="btn btn-green" style="margin:0;padding:8px" onclick="commView('follow')">🤝 Following</button>
+    <button class="btn" style="margin:0;padding:8px;background:#7c3aed" onclick="commView('chat')">💬 Global Chat</button>
+  </div>
+  <div id="c-tree" class="card">
+    <h4 class="gold">🌳 BINARY TREE STRUCTURE (SANGA-SANGA)</h4>
+    <p class="muted">⬆️ Upline: <b id="uiUpline">Founder/Owner</b> • Tap branch to inspect</p>
+        <div id="treeVisual" class="tree-box" style="margin-top:8px">Loading tree...</div>
+  </div>
+  <div id="c-active" class="card hidden">
+    <h4 class="gold">🌍 ACTIVE PLAYERS WORLDWIDE</h4>
+    <div id="activeList" style="margin-top:6px">Loading...</div>
+  </div>
+  <div id="c-follow" class="card hidden">
+        <h4 class="gold">🤝 FOLLOWING & FOLLOWERS</h4>
+    <div id="followList" style="margin-top:6px">Loading...</div>
+  </div>
+  <div id="c-chat" class="card hidden">
+    <h4 class="gold">💬 GLOBAL BATTLE CHAT (NO BAD WORDS / NO FIGHTING)</h4>
+    <p class="muted" style="color:#f87171;margin-bottom:6px">⚠️ Strict Policy: Bad words or fighting = 2 Warnings, 3rd Offense Auto-Ban!</p>
+    <div id="feedList" style="max-height:220px;overflow-y:auto;margin-bottom:8px"></div>
+        <input id="postInput" type="text" placeholder="Type message (No bad words or fighting)...">
+    <button class="btn btn-blue" onclick="addPost()">📢 SEND MESSAGE</button>
+  </div>
+</div>
+<div id="tab-rankings" class="hidden">
+  <div class="card">
+    <h4 class="gold">🏆 SEASON ROADMAP (5 SEASONS + MORE SOON)</h4>
+        <p class="muted">Active Qualified Users: <b id="activeUsers">0</b> / 1,000 (Season 1) • S2: 2.5k • S3: 5k • S4: 7.5k • S5: 10k • More Seasons Soon!</p>
+    <p class="muted" style="margin-top:4px;color:#fbbf24">⚠️ DISCLAIMER: Season Top 10 rewards depend 100% on actual Ad Revenue collected and unlock once the Season Active Target is reached.</p>
+  </div>
+  <div class="card">
+    <h4 class="gold">🤝 TOP 10 QUALIFIED INVITERS (30-DAY STREAK + ADS)</h4>
+    <div id="topInviters" class="muted" style="margin-top:6px">Loading...</div>
+  </div>
+    <div class="card">
+    <h4 class="gold">🎮 TOP 10 PER GAME & COUNTRIES (ADS + GAME POINTS)</h4>
+    <select id="gameRankSel" onchange="renderGameRank()"><option value="dragon">🐉 Game 1: Dragon Wings Top 10</option><option value="brawl">⚔️ Game 2: Arena Brawl Top 10</option><option value="bubble">🫧 Game 3: Bubble Epic Top 10</option><option value="craft">🧱 Game 4: Block Craft Top 10</option><option value="countries">🌍 Top 10 Countries</option></select>
+    <div id="gameRankList" class="muted" style="margin-top:6px">Loading...</div>
+  </div>
+</div>
+<div id="tab-wallet" class="hidden">
+    <div class="card">
+    <h4 class="gold">👤 MY PROFILE & PAYOUT SETTINGS</h4>
+    <p class="muted" style="margin-top:6px">Full Name: <b id="pFullName">-</b></p>
+    <p class="muted">Username: <b id="pUserName">-</b> • Country: <b id="pCountry">-</b></p>
+    <p class="muted">Invited By (Sponsor): <b id="pSponsor">Founder/Owner</b></p>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="refLink" readonly style="margin:0"><button class="btn btn-blue" style="width:auto;padding:0 14px;margin:0" onclick="copyRef()">COPY</button></div>
+    <select id="payMethod" style="margin-top:8px"><option value="GCash (PHP)">📱 GCash (Philippines)</option><option value="PayPal (USD)">💳 PayPal (International USD)</option><option value="Pi Wallet">🥧 Pi Network Wallet</option></select>
+          <input id="payDetails" type="text" placeholder="Enter GCash Number / PayPal Email / Pi Address">
+    <button class="btn btn-green" onclick="savePayout()">💾 SAVE PAYOUT METHOD</button>
+    <p class="muted" style="margin-top:8px;line-height:1.4">📜 <b>RULES:</b> 1) Complete 20/20 Daily Ads + Login Ad. 2) New invites must finish 30d Check-In + Ads to qualify points. 3) 1 Device/IP per user. 4) Season rewards depend 100% on actual Ad Revenue.</p>
+    <button class="btn" style="background:#dc2626;margin-top:10px" onclick="logoutUser()">🚪 LOG OUT</button>
+  </div>
+  <div id="founderAdminCard" class="card hidden" style="border-color:#fbbf24">
+    <h4 class="gold">👑 FOUNDER ADMIN PANEL (VIP IP + DEVICE LOCKED)</h4><div id="adminUserList" class="muted" style="margin-top:6px">Loading users...</div>
+  </div>
+</div>
   
 <script>(function(s){s.dataset.zone='12339774',s.src='https://vemtoutcheeg.com'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script>
