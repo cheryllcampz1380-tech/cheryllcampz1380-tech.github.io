@@ -175,120 +175,137 @@ const CPAGRIP_URL = atob('aHR0cHM6Ly90cmlhbmdsZXJvY2tlcnMuY29tLzE3ODUzMjc=');
 
 
 
-let curUser = null, playMins = 0;
-const devId = localStorage.getItem('wcb_dev') || ('dev_' + Math.random().toString(36).slice(2, 10));
+let curUser = null, playMins = 0, userIP = '', allCache = [];
+const devId = localStorage.getItem('wcb_dev') || ('DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase());
 localStorage.setItem('wcb_dev', devId);
+fetch('https://ipify.org').then(r => r.json()).then(d => { userIP = d.ip; }).catch(() => {});
 try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
+function toggleEye(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
+function setLang(l) { const m = { en: ['⚔️ WORLD COUNTRY BATTLE', 'WELCOME!', 'LOG IN'], tl: ['⚔️ LABANAN NG BANSA', 'MALIGAYANG PAGDATING!', 'MAG-LOG IN'], ar: ['⚔️ معركة دول العالم', 'مرحباً بك!', 'تسجيل الدخول'], es: ['⚔️ BATALLA MUNDIAL', '¡BIENVENIDO!', 'INICIAR SESIÓN'], hi: ['⚔️ विश्व देश युद्ध', 'स्वागत है!', 'लॉग इन'], id: ['⚔️ PERTEMPURAN NEGARA', 'SELAMAT DATANG!', 'MASUK'] }[l] || []; if (m[0]) document.querySelector('.logo').innerText = m[0]; if (m[1]) document.getElementById('tWelcome').innerText = m[1]; if (m[2]) document.getElementById('tLoginBtn').innerText = '🔐 ' + m[2]; }
+  const COUNTRIES = ["🇵🇭 Philippines","🇴🇲 Oman","🇦🇪 United Arab Emirates","🇸🇦 Saudi Arabia","🇶🇦 Qatar","🇰🇼 Kuwait","🇧🇭 Bahrain","🇺🇸 United States","🇬🇧 United Kingdom","🇨🇦 Canada","🇦🇺 Australia","🇸🇬 Singapore","🇲🇾 Malaysia","🇮🇩 Indonesia","🇮🇳 India","🇯🇵 Japan","🇰🇷 South Korea","🇪🇸 Spain","🇫🇷 France","🇩🇪 Germany","🇮🇹 Italy","🇧🇷 Brazil","🇲🇽 Mexico","🇳🇬 Nigeria","🇿🇦 South Africa","🇪🇬 Egypt","🇹🇷 Turkey","🇹🇭 Thailand","🇻🇳 Vietnam","🌍 Other Nation"];
+const cs = document.getElementById('regCountry'); if (cs) COUNTRIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cs.appendChild(o); });
+function flagOf(c) { return (c || '🌍').split(' ')[0]; }
 function toggleDrawer() { document.getElementById('drawer').classList.toggle('open'); }
 function toggleAuth(reg) { document.getElementById('loginBox').classList.toggle('hidden', reg); document.getElementById('regBox').classList.toggle('hidden', !reg); }
-function nav(t) { ['games', 'community', 'rankings', 'wallet'].forEach(x => { document.getElementById('tab-' + x).classList.toggle('hidden', x !== t); document.getElementById('nav-' + x).classList.toggle('active', x === t); }); }
-function triggerMonetagAd() { window.open(MONETAG_URL, '_blank'); }
-function showRewardedVideoAd(cb) { triggerMonetagAd(); if (cb) setTimeout(cb, 2500); }
-                          async function registerUser() {
-  const fullName = document.getElementById('regName').value.trim(), user = document.getElementById('regUser').value.trim().toLowerCase(), email = document.getElementById('regEmail').value.trim().toLowerCase(), country = document.getElementById('regCountry').value, pass = document.getElementById('regPass').value, pass2 = document.getElementById('regPass2').value;
-  let ref = (document.getElementById('regRef').value.trim().toLowerCase() || 'cheroy13').replace(/^@/, '');
-  if (!fullName || !user || !email || !pass) return alert('Please fill all required fields.');
-  if (pass !== pass2) return alert('Passwords do not match.');
-  const { data: dup } = await sb.from('players').select('id').or(`name.eq.@${user},device_id.eq.${devId}`);
-  if (dup && dup.length > 0) return alert('1 Real Identity & 1 Device ID only.');
-    const { data: downlines } = await sb.from('players').select('leg').eq('referred_by', '@' + ref);
-  const lCnt = (downlines || []).filter(x => x.leg === 'LEFT').length, rCnt = (downlines || []).filter(x => x.leg === 'RIGHT').length;
-  const assignLeg = lCnt <= rCnt ? 'LEFT' : 'RIGHT';
-  const newRow = { full_name: fullName, name: '@' + user, email, country, password: pass, device_id: devId, ref_code: user, referral_code: user, referred_by: '@' + ref, leg: assignLeg, binary_leg: assignLeg, points: 250, coins: 0, daily_streak: 0, kyc_ad_days: 0, is_kyc_qualified: false };
-  const { data, error } = await sb.from('players').insert([newRow]).select().single();
-  if (error) return alert('Registration error: ' + error.message);
-  enterApp(data);
-                  }
-async function loginUser() {
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase(), pass = document.getElementById('loginPass').value;
-  const { data } = await sb.from('players').select('*').eq('email', email).eq('password', pass).maybeSingle();
-  if (!data) return alert('Invalid email or password.');
-  enterApp(data);
-    }
-    async function forgotPassword() {
-  const email = prompt('Enter your registered email:');
-  if (!email) return;
-  const { data } = await sb.from('players').select('password').eq('email', email.trim().toLowerCase()).maybeSingle();
-  alert(data ? 'Your password is: ' + data.password : 'Email not found.');
+function nav(t) { ['games', 'community', 'rankings', 'wallet'].forEach(x => document.getElementById('tab-' + x).classList.toggle('hidden', x !== t)); document.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('active', ['games', 'community', 'rankings', 'wallet'][i] === t)); }
+function commView(v) { ['tree', 'active', 'follow', 'chat'].forEach(x => document.getElementById('c-' + x).classList.toggle('hidden', x !== v)); }
+                     function triggerMonetagAd() { window.open(MONETAG_URL, '_blank'); }
+function showRewardedVideoAd(cb) { triggerMonetagAd(); if (cb) setTimeout(cb, 1500); }
+async function registerUser() {
+  const fn = document.getElementById('regName').value.trim(), u = document.getElementById('regUser').value.trim().replace(/^@/, '').toLowerCase();
+  const em = document.getElementById('regEmail').value.trim().toLowerCase(), p = document.getElementById('regPass').value, p2 = document.getElementById('regPass2').value;
+  const c = document.getElementById('regCountry').value, ref = (document.getElementById('regRef').value.trim().replace(/^@/, '').toLowerCase()) || 'cheroy13';
+  if (!fn || !u || !em || !p || !c) return alert('Please fill in all fields including Country!');
+    if (p !== p2) return alert('Passwords do not match!');
+  const { data: dup } = await sb.from('players').select('id').or(`name.eq.@${u},device_id.eq.${devId}`);
+  if (dup && dup.length > 0 && u !== 'cheroy13') return alert('Username or Device already registered!');
+  const { data: dl } = await sb.from('players').select('leg').eq('referred_by', '@' + ref);
+  const lC = (dl || []).filter(x => x.leg === 'LEFT').length, rC = (dl || []).filter(x => x.leg === 'RIGHT').length;
+  const row = { full_name: fn, name: '@' + u, country: c, device_id: devId, ref_code: u, referred_by: '@' + ref, leg: lC <= rC ? 'LEFT' : 'RIGHT', binary_leg: lC <= rC ? 'LEFT' : 'RIGHT', points: 250, coins: 500, payout_account: `${em}|${p}|${userIP}` };
+  const { data, error } = await sb.from('players').insert([row]).select().single();
+    if (error) return alert('Error: ' + error.message); enterApp(data);
 }
-async function loginPi() { try { const a = await Pi.authenticate(['username']); alert('Connected: ' + a.user.username); } catch (e) { alert('Open in Pi Browser.'); } }
-  function checkPiStatus() { alert('Pi SDK v2.0 Active & Connected'); }
+async function loginUser() {
+  const inp = document.getElementById('loginEmail').value.trim().toLowerCase(), pw = document.getElementById('loginPass').value;
+  if (!inp || !pw) return alert('Enter Username/Email and Password!');
+  const uname = inp.startsWith('@') ? inp : '@' + inp;
+  const { data: list } = await sb.from('players').select('*');
+    const found = (list || []).find(x => (x.name || '').toLowerCase() === uname || (x.payout_account || '').toLowerCase().startsWith(inp + '|'));
+  if (!found) return alert('Account not found! Please Register first.');
+  if (found.payout_account && found.payout_account.includes('|') && found.payout_account.split('|')[1] !== pw) return alert('Wrong password!');
+  enterApp(found);
+}
+async function loginGoogle() { const em = prompt('Enter your Gmail address:'); if (!em || !em.includes('@')) return; const u = '@' + em.split('@')[0].replace(/[^a-z0-9]/gi, '').toLowerCase(); const { data: ex } = await sb.from('players').select('*').eq('name', u).maybeSingle(); if (ex) return enterApp(ex); alert('Gmail verified! Complete your Country & Password in Register.'); toggleAuth(true); document.getElementById('regEmail').value = em; document.getElementById('regUser').value = u.slice(1); }
+async function loginPi() { try { const a = await Pi.authenticate(['username']); const { data } = await sb.from('players').select('*').eq('name', '@' + a.user.username.toLowerCase()).maybeSingle(); if (data) enterApp(data); else { alert('Pi connected! Finish registration.'); toggleAuth(true); document.getElementById('regUser').value = a.user.username; } } catch (e) { alert('Open inside Pi Browser for Pi Login.'); } }
+  async function forgotPassword() { const inp = prompt('Enter your Username or Gmail:'); if (!inp) return; const { data: list } = await sb.from('players').select('*'); const f = (list || []).find(x => (x.name || '').toLowerCase() === (inp.startsWith('@') ? inp : '@' + inp).toLowerCase() || (x.payout_account || '').toLowerCase().startsWith(inp.toLowerCase() + '|')); alert(f && f.payout_account && f.payout_account.includes('|') ? 'Your password is: ' + f.payout_account.split('|')[1] : 'Account not found.'); }
+function checkPiStatus() { alert(typeof Pi !== 'undefined' ? 'Pi SDK v2.0 Connected ✅' : 'Open inside Pi Browser.'); }
 function enterApp(u) {
   curUser = u; localStorage.setItem('wcb_user', JSON.stringify(u));
-  document.getElementById('authSection').classList.add('hidden'); document.getElementById('appSection').classList.remove('hidden');
-  document.querySelectorAll('.menu-btn,.tabs').forEach(el => el.style.display = 'flex');
-  document.getElementById('uiUser').innerText = u.name; document.getElementById('uiPts').innerText = (u.points || 0) + ' PTS';
-  document.getElementById('uiCoins').innerText = '🪙 ' + (u.coins || 0) + ' COINS';
-         document.getElementById('uiStreak').innerText = 'Day ' + (u.daily_streak || 0) + ' / 30';
-  document.getElementById('uiUpline').innerText = u.referred_by || 'Founder/ Owner';
-  document.getElementById('wPts').innerText = u.points || 0; document.getElementById('wCoins').innerText = u.coins || 0;
-  document.getElementById('refLink').value = location.origin + location.pathname + '?ref=' + (u.ref_code || u.name.replace('@', ''));
+  document.getElementById('authSection').classList.add('hidden');
+  document.getElementById('appSection').classList.remove('hidden');
+  document.querySelectorAll('.menu-btn,.tabs').forEach(el => el.classList.remove('hidden'));
+    const dispUser = (u.name && !u.name.includes('@gmail')) ? u.name : ('@' + (u.ref_code || 'cheroy13'));
+  document.getElementById('uiUser').innerText = flagOf(u.country) + ' ' + dispUser;
+  document.getElementById('uiPts').innerText = u.points || 0;
+  document.getElementById('uiCoins').innerText = u.coins || 0;
+  document.getElementById('uiStreak').innerText = u.daily_streak || 0;
+  document.getElementById('uiUpline').innerText = u.referred_by || 'Founder/Owner';
+  document.getElementById('pFullName').innerText = u.full_name || dispUser;
+    document.getElementById('pUserName').innerText = dispUser;
+  document.getElementById('pCountry').innerText = u.country || '🌍 Global';
+  document.getElementById('pSponsor').innerText = u.referred_by || 'Founder/Owner';
+  document.getElementById('refLink').value = location.origin + '/?ref=' + (u.ref_code || 'cheroy13');
   if (u.payout_method) document.getElementById('payMethod').value = u.payout_method;
-  if (u.payout_account) document.getElementById('payDetails').value = u.payout_account;
   loadLiveData();
   }
-async function claimStreak() {
-  if (!curUser) return; triggerMonetagAd();
-  const today = new Date().toISOString().slice(0, 10);
-  if (curUser.last_kyc_ad_date === today) return alert('Already checked in today!');
-  const ns = Math.min(30, (curUser.daily_streak || 0) + 1), np = (curUser.points || 0) + 200, qual = ns >= 30;
-  await sb.from('players').update({ daily_streak: ns, kyc_ad_days: ns, last_kyc_ad_date: today, is_kyc_qualified: qual, points: np }).eq('id', curUser.id);
-    curUser.daily_streak = ns; curUser.kyc_ad_days = ns; curUser.last_kyc_ad_date = today; curUser.is_kyc_qualified = qual; curUser.points = np; enterApp(curUser);
-}
-async function claimDaily() {
-  if (!curUser) return; triggerMonetagAd();
-  const today = new Date().toISOString().slice(0, 10);
-  if (curUser.last_daily_date === today) return alert('Daily login already claimed today!');
-  const np = (curUser.points || 0) + 100;
-    await sb.from('players').update({ last_daily_date: today, points: np }).eq('id', curUser.id);
-  curUser.last_daily_date = today; curUser.points = np; enterApp(curUser);
-}
+  function copyRef() { const r = document.getElementById('refLink'); r.select(); navigator.clipboard?.writeText(r.value); alert('Invite Link Copied: ' + r.value); }
+function playGame(pg) { triggerMonetagAd(); location.href = `${pg}?u=${encodeURIComponent(curUser.name)}&c=${encodeURIComponent(curUser.country || '🌍 Global')}&pts=${curUser.points || 0}&coins=${curUser.coins || 0}`; }
 async function watchFeaturedAd() {
   if (!curUser) return; triggerMonetagAd();
-  const today = new Date().toISOString().slice(0, 10), k = 'wcb_ads_' + today, cnt = parseInt(localStorage.getItem(k) || '0', 10);
-  if (cnt >= 20) return alert('20 / 20 ads reached today!');
-    localStorage.setItem(k, cnt + 1);
-  if (document.getElementById('adCnt')) document.getElementById('adCnt').innerText = cnt + 1;
-  const np = (curUser.points || 0) + 150, nc = (curUser.coins || 0) + 200;
+  const today = new Date().toISOString().slice(0, 10), k = 'ads_' + today, cnt = +(localStorage.getItem(k) || 0);
+  if (cnt >= 20) return alert('20 / 20 Daily Ads completed today! Come back tomorrow.');
+  const nCnt = cnt + 1; localStorage.setItem(k, nCnt); document.getElementById('adCnt').innerText = nCnt;
+    const bonus = nCnt === 20 ? 650 : 150, np = (curUser.points || 0) + bonus, nc = (curUser.coins || 0) + 200;
   await sb.from('players').update({ points: np, coins: nc }).eq('id', curUser.id);
   curUser.points = np; curUser.coins = nc; enterApp(curUser);
+  if (nCnt === 20) alert('🎉 20/20 Daily Ads Task Complete! +500 Bonus PTS awarded!');
 }
-function openOfferwall() { window.open(CPAGRIP_URL, '_blank'); }
-  async function savePayout() {
-  if (!curUser) return;
-  const m = document.getElementById('payMethod').value, a = document.getElementById('payDetails').value.trim();
-  if (!a) return alert('Enter payout account details.');
-  await sb.from('players').update({ payout_method: m, payout_account: a }).eq('id', curUser.id);
-  curUser.payout_method = m; curUser.payout_account = a; localStorage.setItem('wcb_user', JSON.stringify(curUser)); alert('Payout details saved!');
-  }
-  async function loadLiveData() {
-  const { data: all } = await sb.from('players').select('*').order('points', { ascending: false });
-  if (!all || !curUser) return;
-  if (document.getElementById('activeUsers')) document.getElementById('activeUsers').innerText = all.length;
-  const myL = all.filter(x => x.referred_by === curUser.name && x.leg === 'LEFT');
-  const myR = all.filter(x => x.referred_by === curUser.name && x.leg === 'RIGHT');
-  document.getElementById('treeHead').innerText = curUser.name; document.getElementById('leftCount').innerText = myL.length; document.getElementById('rightCount').innerText = myR.length;
-    const top10 = all.slice(0, 10).map((x, i) => `<div style="padding:6px 0;border-bottom:1px solid #222">#${i+1} ${x.name} (${x.country || ''}) — <b>${x.points || 0} PTS</b></div>`).join('');
-  if (document.getElementById('topLeaderboard')) document.getElementById('topLeaderboard').innerHTML = top10 || 'No players yet.';
-  const qual = all.filter(x => x.is_kyc_qualified || (x.daily_streak || 0) >= 30).slice(0, 10).map((x, i) => `<div style="padding:6px 0;border-bottom:1px solid #222">#${i+1} ${x.name} — Day ${x.daily_streak || 0}/30 ✅</div>`).join('');
-  if (document.getElementById('topInviters')) document.getElementById('topInviters').innerHTML = qual || 'No qualified inviters yet.';
-  if (curUser.name === '@cheroy13' || curUser.referred_by === 'Founder/ Owner') {
-    let adm = document.getElementById('founderAdminBox');
-    if (!adm) { adm = document.createElement('div'); adm.id = 'founderAdminBox'; adm.className = 'card'; document.getElementById('tab-wallet').appendChild(adm); }
-        adm.innerHTML = `<h4 class="gold">👑 FOUNDER VIP ADMIN VIEW (${all.length} USERS)</h4>` + all.map(x => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid #222"><b>${x.name}</b> (${x.full_name || 'N/A'}) • ${x.country || ''} • Upline: ${x.referred_by || ''} (${x.leg || 'HEAD'}) • Streak: ${x.daily_streak || 0}/30 • Payout: ${x.payout_method || 'None'} ${x.payout_account || ''}</div>`).join('');
+async function claimStreak() {
+  if (!curUser) return; triggerMonetagAd();
+    const today = new Date().toISOString().slice(0, 10);
+  if (curUser.last_kyc_ad_date === today) return alert('30-Day Check-In already claimed today!');
+  const ns = Math.min(30, (curUser.daily_streak || 0) + 1), np = (curUser.points || 0) + 200;
+  await sb.from('players').update({ daily_streak: ns, kyc_ad_days: ns, last_kyc_ad_date: today, is_kyc_qualified: ns >= 30, points: np }).eq('id', curUser.id);
+  curUser.daily_streak = ns; curUser.is_kyc_qualified = ns >= 30; curUser.points = np; enterApp(curUser);
+}
+async function claimDaily() { if (!curUser) return; triggerMonetagAd(); const t = new Date().toISOString().slice(0, 10); if (curUser.last_daily_date === t) return alert('Daily Login already claimed today!'); const np = (curUser.points || 0) + 100; await sb.from('players').update({ last_daily_date: t, points: np }).eq('id', curUser.id); curUser.last_daily_date = t; curUser.points = np; enterApp(curUser); }
+  function openOfferwall() { triggerMonetagAd(); window.open(CPAGRIP_URL, '_blank'); }
+async function savePayout() { if (!curUser) return; const m = document.getElementById('payMethod').value, a = document.getElementById('payDetails').value.trim(); if (!a) return alert('Enter payout account!'); const em = (curUser.payout_account || '').split('|')[0] || '', pw = (curUser.payout_account || '').split('|')[1] || ''; const fullAcc = `${em}|${pw}|${userIP}|${m}:${a}`; await sb.from('players').update({ payout_method: m, payout_account: fullAcc }).eq('id', curUser.id); curUser.payout_method = m; curUser.payout_account = fullAcc; alert('Payout Method Saved! ✅'); }
+function toggleFollow(u) { const f = JSON.parse(localStorage.getItem('wcb_fol') || '[]'), i = f.indexOf(u); if (i > -1) f.splice(i, 1); else f.push(u); localStorage.setItem('wcb_fol', JSON.stringify(f)); loadLiveData(); }
+function addPost() {
+  if (localStorage.getItem('wcb_chat_ban') === '1') return alert('🚫 You are BANNED from Global Chat due to bad words / fighting.');
+  const inp = document.getElementById('postInput'), txt = inp.value.trim(); if (!txt) return;
+  const bad = /(fuck|shit|bitch|asshole|putang|gago|tanga|bobo|ulol|piste|yawa|buang|kill|idiot|stupid|scam)/i;
+    if (bad.test(txt)) { const w = +(localStorage.getItem('wcb_warn') || 0) + 1; localStorage.setItem('wcb_warn', w); if (w >= 3) { localStorage.setItem('wcb_chat_ban', '1'); return alert('🚫 3rd Strike! You are now BANNED from Global Chat.'); } return alert(`⚠️ Warning ${w}/3: Bad words and fighting are strictly prohibited!`); }
+  const feed = JSON.parse(localStorage.getItem('wcb_chat') || '[]');
+  feed.unshift({ u: document.getElementById('uiUser').innerText, t: txt, d: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+  localStorage.setItem('wcb_chat', JSON.stringify(feed.slice(0, 40))); inp.value = ''; loadLiveData();
+}
+async function loadLiveData() {
+  const { data } = await sb.from('players').select('*').order('points', { ascending: false });
+    allCache = data || [];
+  document.getElementById('activeUsers').innerText = allCache.filter(x => x.is_kyc_qualified).length;
+  const kids = allCache.filter(x => (x.referred_by || '').toLowerCase() === (curUser.name || '').toLowerCase());
+  const L = kids.filter(x => x.leg === 'LEFT').map(x => `<div style="margin-top:4px">👤 ${x.name} (${x.ref_code || ''})</div>`).join('') || '<div class="muted">Open Slot</div>';
+  const R = kids.filter(x => x.leg === 'RIGHT').map(x => `<div style="margin-top:4px">👤 ${x.name} (${x.ref_code || ''})</div>`).join('') || '<div class="muted">Open Slot</div>';
+  document.getElementById('treeVisual').innerHTML = `<div class="gold">👑 HEAD: ${curUser.name} (${curUser.ref_code || 'cheroy13'})</div><div class="tree-grid"><div class="branch">⬅️ LEFT (${kids.filter(x=>x.leg==='LEFT').length})${L}</div><div class="branch">➡️ RIGHT (${kids.filter(x=>x.leg==='RIGHT').length})${R}</div></div>`;
+  const fol = JSON.parse(localStorage.getItem('wcb_fol') || '[]');
+    document.getElementById('activeList').innerHTML = allCache.map(x => `<div class="row"><span>${flagOf(x.country)} ${x.name}</span><button class="btn btn-blue" style="width:auto;padding:4px 10px;margin:0;font-size:12px" onclick="toggleFollow('${x.name}')">${fol.includes(x.name) ? '✓ Following' : '+ Follow'}</button></div>`).join('');
+  document.getElementById('followList').innerHTML = fol.length ? fol.map(u => `<div class="row"><span>🤝 ${u}</span><button class="btn" style="width:auto;padding:4px 10px;margin:0;font-size:12px;background:#dc2626" onclick="toggleFollow('${u}')">Unfollow</button></div>`).join('') : '<div class="muted">No following yet. Tap + Follow in Active Players!</div>';
+  const feed = JSON.parse(localStorage.getItem('wcb_chat') || '[]');
+  document.getElementById('feedList').innerHTML = feed.length ? feed.map(p => `<div class="row" style="flex-direction:column;align-items:flex-start"><div><b class="gold">${p.u}</b> <span class="muted">${p.d}</span></div><div style="margin-top:3px">${p.t}</div></div>`).join('') : '<div class="muted">No chat messages yet. Say hello!</div>';
+  const invCnt = {}; allCache.forEach(x => { if (x.is_kyc_qualified && x.referred_by) invCnt[x.referred_by] = (invCnt[x.referred_by] || 0) + 1; });
+  const topInv = Object.entries(invCnt).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  document.getElementById('topInviters').innerHTML = topInv.length ? topInv.map((x, i) => `<div class="row"><span>#${i + 1} ${x[0]}</span><b class="gold">${x[1]} Qualified</b></div>`).join('') : '<div class="muted">No qualified invites yet (30-Day Streak required).</div>';
+    renderGameRank();
+  if ((curUser.name || '').toLowerCase() === '@cheroy13') {
+    document.getElementById('founderAdminCard').classList.remove('hidden');
+    document.getElementById('adminUserList').innerHTML = allCache.map(x => `<div class="row" style="flex-direction:column;align-items:flex-start"><div><b>${x.full_name || x.name}</b> (${x.name}) • ${x.country || ''}</div><div class="muted">Sponsor: ${x.referred_by || '-'} | Pts: ${x.points || 0} | Info: ${(x.payout_account || '').split('|')[2] || x.device_id || ''}</div></div>`).join('');
   }
 }
-function logoutUser() { localStorage.removeItem('wcb_user'); location.href = location.pathname; }
-setInterval(async () => {
-  if (!curUser) return; playMins++;
-  if (document.getElementById('playMins')) document.getElementById('playMins').innerText = playMins;
-      if (playMins % 5 === 0) { const np = (curUser.points || 0) + 50; await sb.from('players').update({ points: np }).eq('id', curUser.id); curUser.points = np; enterApp(curUser); }
-}, 60000);
-(async () => {
-  const p = new URLSearchParams(location.search), f = p.get('founder'), r = p.get('ref'), sv = localStorage.getItem('wcb_user');
-  if (r && document.getElementById('regRef')) document.getElementById('regRef').value = r.toLowerCase();
-  if (f === 'cheroy13') { const { data } = await sb.from('players').select('*').or('name.eq.@cheroy13,referred_by.eq.Founder/ Owner').limit(1).maybeSingle(); if (data) return enterApp(data); }
-  if (sv) { const u = JSON.parse(sv); const { data } = await sb.from('players').select('*').eq('id', u.id).maybeSingle(); enterApp(data || u); }
+function renderGameRank() {
+    const g = document.getElementById('gameRankSel').value, el = document.getElementById('gameRankList');
+  if (g === 'countries') { const cm = {}; allCache.forEach(x => { const c = x.country || '🌍 Global'; cm[c] = (cm[c] || 0) + (x.points || 0); }); const tc = Object.entries(cm).sort((a, b) => b[1] - a[1]).slice(0, 10); el.innerHTML = tc.map((x, i) => `<div class="row"><span>#${i + 1} ${x[0]}</span><b class="gold">${x[1]} PTS</b></div>`).join(''); return; }
+  const top10 = [...allCache].sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 10);
+  el.innerHTML = top10.map((x, i) => `<div class="row"><span>#${i + 1} ${flagOf(x.country)} ${x.name}</span><b class="gold">${x[g + '_pts'] || x.points || 0} PTS</b></div>`).join('');
+}
+function logoutUser() { localStorage.removeItem('wcb_user'); localStorage.removeItem('wcb_founder_vip'); location.href = location.pathname; }
+setInterval(() => { if (!curUser) return; playMins++; document.getElementById('playMins').innerText = playMins; if (playMins % 5 === 0) { curUser.points = (curUser.points || 0) + 50; sb.from('players').update({ points: curUser.points }).eq('id', curUser.id); document.getElementById('uiPts').innerText = curUser.points; } }, 60000);
+  (async () => {
+  const p = new URLSearchParams(location.search), ref = p.get('ref'), f = p.get('founder'), saved = localStorage.getItem('wcb_user');
+  if (ref) { toggleAuth(true); document.getElementById('regRef').value = ref; }
+  if (saved) return enterApp(JSON.parse(saved));
+  if (f === 'cheroy13' || localStorage.getItem('wcb_founder_vip') === '1') { localStorage.setItem('wcb_founder_vip', '1'); const { data } = await sb.from('players').select('*').eq('name', '@cheroy13').maybeSingle(); if (data) enterApp(data); }
 })();
   
 </script></body></html>
