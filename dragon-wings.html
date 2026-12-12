@@ -1,127 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Dragon Wings 3D - World Country Battle</title>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>Dragon of War 3D</title>
 <script src="https://cloudflare.com"></script>
-<script src="https://jsdelivr.net"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
-body{background:#090d16;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden;touch-action:none;}
-#hud{position:fixed;top:0;left:0;width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75),transparent);pointer-events:none;}
-.pill{background:rgba(15,23,42,0.85);border:1px solid #f59e0b;padding:5px 11px;border-radius:20px;font-weight:700;font-size:13px;color:#fbbf24;}
-.btn-top{pointer-events:auto;background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;}
-  #overlay{position:fixed;inset:0;background:rgba(5,8,15,0.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
-.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid #f59e0b;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.8);}
-.card h1{font-size:22px;color:#fbbf24;margin-bottom:6px;text-transform:uppercase;}
-.btn{width:100%;padding:12px;margin-top:9px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;transition:0.15s;}
-.btn-play{background:linear-gradient(90deg,#f59e0b,#ea580c);box-shadow:0 4px 12px rgba(245,158,11,0.4);}
-.btn-ad{background:linear-gradient(90deg,#10b981,#059669);box-shadow:0 4px 12px rgba(16,185,129,0.4);}
-.btn-shop{background:linear-gradient(90deg,#3b82f6,#2563eb);}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:180px;overflow-y:auto;}
-.skin-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px;}
-.skin-item.active{border-color:#fbbf24;background:#1e1b4b;}
-#fireBtn{position:fixed;bottom:22px;right:20px;width:68px;height:68px;border-radius:50%;background:radial-gradient(#f97316,#dc2626);border:3px solid #fde047;color:#fff;font-weight:900;font-size:13px;z-index:12;box-shadow:0 0 18px rgba(239,68,68,0.7);}
-</style>
-</head>
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}body{background:#09050d;color:#fff;overflow-x:hidden}.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#140c1f;border-bottom:1px solid #3b2259}.btn{border:none;border-radius:10px;padding:8px 12px;font-weight:900;cursor:pointer;color:#fff}.card{background:#140c1f;border:1px solid #3b2259;border-radius:14px;padding:10px;margin:8px 10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}</style></head>
 <body>
-  <div id="hud">
-  <div class="pill">LVL <span id="lvlTxt">1</span>/3000</div>
-  <div class="pill">🔥 <span id="ptsTxt">0</span> | ❤️ <span id="hpTxt">3</span></div>
-  <div><button class="btn-top" id="muteBtn" onclick="toggleMute()">🔊</button> <button class="btn-top" onclick="location.href='index.html'">🏠</button></div>
-</div>
-<button id="fireBtn" ontouchstart="shootFire()" onclick="shootFire()">🔥 FIRE</button>
-<div id="overlay"><div class="card" id="modalBox"></div></div>
-<script>
-const SB_URL="https://supabase.co",SB_KEY="sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
-const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-const MONETAG_VIDEO="https://otieu.com",MONETAG_VIGNETTE="12339774",CPAGRIP_URL="https://trianglerockers.com";
-const SKINS=[{id:0,name:"Fire Drake",col:0xf97316,cost:0},{id:1,name:"Emerald Wyrm",col:0x10b981,cost:500},{id:2,name:"Royal Gold",col:0xfbbf24,cost:1500},{id:3,name:"Shadow Void",col:0x8b5cf6,cost:3000}];
-let user=JSON.parse(localStorage.getItem("wcb_user")||"null")||{username:"Guest",country:"PH",points:0};
-let st=JSON.parse(localStorage.getItem("dw_save")||'{"lvl":1,"best":0,"skin":0,"owned":[0]}'),muted=false;
-  function triggerAd(type,cb){
-  let u=type==="offer"?CPAGRIP_URL:(type==="vignette"?MONETAG_VIDEO+"?z="+MONETAG_VIGNETTE:MONETAG_VIDEO);
-  window.open(u,"_blank");
-  setTimeout(()=>{if(cb)cb();},2500);
+<div class="top"><button class="btn" style="background:#3b2259" onclick="location.href='index.html'">⬅ BACK</button><b style="color:#fbbf24;font-size:13px">🐉 DRAGON OF WAR 3D</b><span id="coinBox" style="background:#1f1230;padding:6px 10px;border-radius:8px;font-size:11px;color:#fbbf24">🪙 0</span></div>
+<div id="lobbyView"></div><div id="skyView" style="display:none;position:fixed;inset:0;z-index:20;background:#09050d"></div><script>
+  let st=JSON.parse(localStorage.getItem("wcb_g_dw")||'{"unl":1,"sk":[0],"ar":[0],"eqS":0,"eqA":0,"coins":200}'),pg=0;
+const SKINS=[{n:"Fire Dragon",h:0xef4444,c:"#ef4444",p:0},{n:"Ice Wyvern",h:0x38bdf8,c:"#38bdf8",p:300},{n:"Shadow Dragon",h:0xa855f7,c:"#a855f7",p:600},{n:"Royal Gold",h:0xfbbf24,c:"#fbbf24",p:900},{n:"Blood Drake",h:0xbe123c,c:"#be123c",p:1200},{n:"Celestial",h:0x34d399,c:"#34d399",p:1500}];
+const ARMORS=[{n:"Scale Plate",b:0,p:0},{n:"Obsidian Claws",b:15,p:400},{n:"Celestial Wings",b:30,p:800}];
+const WORLDS=["🌋 Volcanic Kingdom","❄️ Frozen Citadel","🌑 Shadow Abyss","✨ Celestial Sky","🏰 Ancient Dungeons"];
+function save(){localStorage.setItem("wcb_g_dw",JSON.stringify(st));document.getElementById("coinBox").innerText="🪙 "+(st.coins||0);}
+function addPts(p){let u=JSON.parse(localStorage.getItem("wcb_user")||'{"username":"cheroy13","points":500}');u.points=(u.points||0)+p;localStorage.setItem("wcb_user",JSON.stringify(u));}
+function renderLobby(){
+  save();const wName=WORLDS[Math.min(4,Math.floor((st.unl-1)/600))],skH=SKINS.map((s,i)=>{let ow=st.sk.includes(i),eq=st.eqS===i;return `<div style="background:#1f1230;border:1px solid ${eq?'#fbbf24':'#3b2259'};border-radius:8px;padding:6px;text-align:center"><b style="font-size:10px;color:${s.c}">${s.n}</b><button onclick="buyItem('sk',${i})" style="margin-top:4px;width:100%;padding:4px;border:none;border-radius:6px;font-size:9px;font-weight:900;background:${eq?'#10b981':(ow?'#0284c7':'#f59e0b')};color:${eq||ow?'#fff':'#000'}">${eq?'EQUIPPED':(ow?'EQUIP':'📺 '+s.p)}</button></div>`;}).join("");
+  const arH=ARMORS.map((a,i)=>{let ow=st.ar.includes(i),eq=st.eqA===i;return `<div style="background:#1f1230;border:1px solid ${eq?'#fbbf24':'#3b2259'};border-radius:8px;padding:6px;text-align:center"><b style="font-size:10px;color:#fde68a">${a.n} (+${a.b})</b><button onclick="buyItem('ar',${i})" style="margin-top:4px;width:100%;padding:4px;border:none;border-radius:6px;font-size:9px;font-weight:900;background:${eq?'#10b981':(ow?'#0284c7':'#f59e0b')};color:${eq||ow?'#fff':'#000'}">${eq?'EQUIPPED':(ow?'EQUIP':'📺 '+a.p)}</button></div>`;}).join("");
+  let lvH="";for(let i=pg*20+1;i<=Math.min(3000,(pg+1)*20);i++){let op=i<=st.unl,bs=i%5===0;lvH+=`<button onclick="flyDragon(${i})" style="padding:8px 2px;border-radius:8px;border:1px solid ${op?(bs?'#ef4444':'#10b981'):'#29183d'};background:${op?(bs?'#7f1d1d':'#064e3b'):'#140c1f'};color:${op?'#fff':'#6b7280'};font-weight:900;font-size:10px">${op?(bs?'👹 '+i:'▶ '+i):'🔒 '+i}</button>`;}
+  document.getElementById("lobbyView").innerHTML=`<div class="card"><b style="color:#fbbf24;font-size:11px">🐉 DRAGON SKINS (6 ELEMENTS)</b><div class="grid3" style="margin-top:6px">${skH}</div></div><div class="card"><b style="color:#fde68a;font-size:11px">🛡️ DRAGON ARMOR & CLAWS</b><div class="grid3" style="margin-top:6px">${arH}</div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button class="btn" style="background:#3b2259;padding:5px 10px" onclick="pg=Math.max(0,pg-1);renderLobby()">◀</button><b style="font-size:10px;color:#34d399">${wName} • ${pg*20+1}–${Math.min(3000,(pg+1)*20)}</b><button class="btn" style="background:#3b2259;padding:5px 10px" onclick="pg=Math.min(149,pg+1);renderLobby()">▶</button></div><div class="grid5">${lvH}</div></div>`;
 }
-const actx=new(window.AudioContext||window.webkitAudioContext)();
-function sfx(f,t,d){if(muted)return;let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
-  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090d16,0.035);
-const cam=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,100);cam.position.set(0,1.5,7);
-const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,0.6));const dl=new THREE.DirectionalLight(0xffedd5,1.2);dl.position.set(5,10,7);scene.add(dl);
-const dragon=new THREE.Group(),bodyMat=new THREE.MeshStandardMaterial({color:SKINS[st.skin].col,roughness:0.35,metalness:0.4});
-const body=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.6,8),bodyMat);body.rotation.x=-Math.PI/2;dragon.add(body);
-const wGeo=new THREE.BoxGeometry(1.5,0.06,0.55),wL=new THREE.Mesh(wGeo,bodyMat),wR=new THREE.Mesh(wGeo,bodyMat);wL.position.x=-0.8;wR.position.x=0.8;dragon.add(wL,wR);scene.add(dragon);
-  let playing=false,score=0,hp=3,tx=0,ty=0,fires=[],objs=[],parts=[],spawnT=0;
-function toggleMute(){muted=!muted;document.getElementById("muteBtn").innerText=muted?"🔇":"🔊";}
-function moveDrag(cx,cy){tx=((cx/innerWidth)*2-1)*3.6;ty=(-((cy/innerHeight)*2-1))*2.4;}
-addEventListener("touchmove",e=>{if(playing)moveDrag(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-addEventListener("mousemove",e=>{if(playing)moveDrag(e.clientX,e.clientY);});
-function shootFire(){if(!playing)return;sfx(520,"sawtooth",0.12);let f=new THREE.Mesh(new THREE.SphereGeometry(0.18,8,8),new THREE.MeshBasicMaterial({color:0xfef08a}));f.position.copy(dragon.position);f.position.z-=0.8;scene.add(f);fires.push(f);}
-function boom(pos,col){for(let i=0;i<8;i++){let p=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,0.12),new THREE.MeshBasicMaterial({color:col}));p.position.copy(pos);p.userData={v:new THREE.Vector3((Math.random()-0.5)*0.2,(Math.random()-0.5)*0.2,(Math.random()-0.5)*0.2),l:20};scene.add(p);parts.push(p);}}
-  function spawnObj(){
-  let isRing=Math.random()<0.45,isBoss=!isRing&&(st.lvl%10===0)&&Math.random()<0.4;
-  let m=isRing?new THREE.Mesh(new THREE.TorusGeometry(0.65,0.1,8,18),new THREE.MeshStandardMaterial({color:0xfacc15,emissive:0xca8a04})):new THREE.Mesh(new THREE.DodecahedronGeometry(isBoss?1.1:0.55),new THREE.MeshStandardMaterial({color:isBoss?0xdc2626:0x64748b,roughness:0.6}));
-  m.position.set((Math.random()-0.5)*6.5,(Math.random()-0.5)*4,-38);
-  m.userData={ring:isRing,hp:isBoss?4:1,pts:isRing?25:(isBoss?100:15)};
-  scene.add(m);objs.push(m);
-  }
-  function showMenu(){
-  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
-  mb.innerHTML=`<h1>🐉 Dragon Wings 3D</h1><p style="font-size:13px;color:#cbd5e1">Level <b>${st.lvl}</b> / 3,000 • Best: <b>${st.best}</b></p>
-  <button class="btn btn-play" onclick="startGame(false)">▶ PLAY LEVEL ${st.lvl}</button>
-  <button class="btn btn-shop" onclick="openShop()">🛡️ 3D DRAGON SKINS</button>
-  <button class="btn btn-ad" onclick="triggerAd('offer',()=>{user.points+=150;saveAll();alert('+150 PTS Bonus Added!');})">🎁 SUPER BONUS OFFER (CPAgrip)</button>`;
-  }
-  function openShop(){
-  const mb=document.getElementById("modalBox");
-  let h=`<h1>🛡️ Dragon Skins</h1><p style="font-size:12px;color:#94a3b8">Points: <b>${user.points}</b></p><div class="grid">`;
-  SKINS.forEach(s=>{let ow=st.owned.includes(s.id);h+=`<div class="skin-item ${st.skin===s.id?'active':''}" onclick="buySkin(${s.id})"><b>${s.name}</b><br>${ow?(st.skin===s.id?'✅ Equipped':'Equip'):'🔥 '+s.cost+' PTS'}</div>`;});
-  mb.innerHTML=h+`</div><button class="btn btn-play" onclick="showMenu()">⬅ BACK</button>`;
+window.buyItem=(t,i)=>{let list=t==="sk"?SKINS:ARMORS,arr=t==="sk"?st.sk:st.ar;if(arr.includes(i)){if(t==="sk")st.eqS=i;else st.eqA=i;renderLobby();}else if(st.coins>=list[i].p){const go=()=>{st.coins-=list[i].p;arr.push(i);if(t==="sk")st.eqS=i;else st.eqA=i;renderLobby();};if(window.triggerAd)window.triggerAd("vignette",go);else go();}else alert("❌ Need "+list[i].p+" Coins!");};
+function makeDragon3D(colHex,scale){
+  const g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color:colHex});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.6,2.2),mat),head=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.5,0.8),mat);head.position.set(0,0.3,1.3);
+  const wL=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.08,1.1),mat),wR=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.08,1.1),mat);wL.position.set(-1.3,0.2,0);wR.position.set(1.3,0.2,0);
+  g.add(body,head,wL,wR);g.scale.set(scale,scale,scale);return{g,wL,wR};
 }
-function buySkin(id){let s=SKINS[id];if(st.owned.includes(id)){st.skin=id;bodyMat.color.setHex(s.col);saveAll();openShop();}else if(user.points>=s.cost){user.points-=s.cost;st.owned.push(id);st.skin=id;bodyMat.color.setHex(s.col);sfx(700,"sine",0.2);saveAll();openShop();}else alert("Not enough points!");}
-  function startGame(revive){
-  if(actx.state==="suspended")actx.resume();
-  document.getElementById("overlay").style.display="none";
-  if(!revive){score=0;hp=3;objs.forEach(o=>scene.remove(o));objs=[];fires.forEach(f=>scene.remove(f));fires=[];}else{hp=2;}
-  updateHUD();playing=true;
-}
-function updateHUD(){document.getElementById("lvlTxt").innerText=st.lvl;document.getElementById("ptsTxt").innerText=score;document.getElementById("hpTxt").innerText=hp;}
-  function gameOver(){
-  playing=false;sfx(150,"sawtooth",0.4);const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
-  mb.innerHTML=`<h1>💥 Dragon Down!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p>
-  <button class="btn btn-ad" onclick="triggerAd('video',()=>startGame(true))">🎬 WATCH VIDEO AD: EXTRA LIFE & SAVE PTS</button>
-  <button class="btn btn-shop" onclick="triggerAd('vignette',()=>{score*=2;finishRun();})">✨ WATCH AD: 2X SCORE & CLAIM</button>
-  <button class="btn btn-play" onclick="finishRun()">✅ SAVE SCORE & MENU</button>`;
-  }
-  async function finishRun(){
-  if(score>st.best)st.best=score;
-  if(score>=st.lvl*80&&st.lvl<3000)st.lvl++;
-  user.points=(user.points||0)+score;saveAll();
-  if(sb&&user.username!=="Guest"){try{await sb.from("game_scores").upsert({username:user.username,country:user.country,game:"dragon-wings",score:st.best},{onConflict:"username,game"});}catch(e){}}
-  showMenu();
-  }
-  function saveAll(){localStorage.setItem("dw_save",JSON.stringify(st));localStorage.setItem("wcb_user",JSON.stringify(user));}
-addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
-function animate(){
-  requestAnimationFrame(animate);let t=Date.now()*0.012;wL.rotation.z=Math.sin(t)*0.45;wR.rotation.z=-Math.sin(t)*0.45;
-  dragon.position.x+=(tx-dragon.position.x)*0.12;dragon.position.y+=(ty-dragon.position.y)*0.12;dragon.rotation.z=(dragon.position.x-tx)*0.25;
-  if(playing){
-    let spd=0.28+Math.min(st.lvl*0.0004,0.45);if(++spawnT>Math.max(18,45-Math.floor(st.lvl/40))){spawnObj();spawnT=0;}
-      fires.forEach((f,i)=>{f.position.z-=0.9;if(f.position.z<-40){scene.remove(f);fires.splice(i,1);}});
-    objs.forEach((o,i)=>{o.position.z+=spd;o.rotation.y+=0.03;fires.forEach((f,fi)=>{if(!o.userData.ring&&f.position.distanceTo(o.position)<0.9){scene.remove(f);fires.splice(fi,1);if(--o.userData.hp<=0){boom(o.position,0xf97316);sfx(300,"square",0.15);score+=o.userData.pts;updateHUD();scene.remove(o);objs.splice(i,1);}}});if(o.position.distanceTo(dragon.position)<0.85){if(o.userData.ring){sfx(880,"sine",0.15);score+=o.userData.pts;boom(o.position,0xfacc15);}else{sfx(140,"sawtooth",0.25);boom(dragon.position,0xef4444);if(--hp<=0)gameOver();}updateHUD();scene.remove(o);objs.splice(i,1);}else if(o.position.z>8){scene.remove(o);objs.splice(i,1);}});
-  }
-  parts.forEach((p,i)=>{p.position.add(p.userData.v);if(--p.userData.l<=0){scene.remove(p);parts.splice(i,1);}});ren.render(scene,cam);
-}
-showMenu();animate();
-</script></body></html>
-<script src="wcb-fix.js"></script>
-<script src="pi-hub.js"></script>
-<script src="games-3d.js"></script>
-<script src="wcb-upgrade.js"></script>
-<script src="monetag-real.js"></script>
-<script src="ads-master.js"></script>
-<script src="games-3d-fix.js"></script>
-<script src="adult-aaa-3d.js"></script>
+  window.flyDragon=lvl=>{
+  if(lvl>st.unl)return alert("🔒 Complete Level "+st.unl+" first!");
+  const isBoss=lvl%5===0,sk=SKINS[st.eqS||0],pwr=20+ARMORS[st.eqA||0].b,sv=document.getElementById("skyView");sv.style.display="block";
+  sv.innerHTML=`<div style="position:fixed;top:10px;left:10px;right:10px;z-index:25;display:flex;justify-content:space-between;align-items:center;background:rgba(20,12,31,.9);padding:8px 12px;border-radius:12px"><button class="btn" style="background:#3b2259;padding:6px 10px" onclick="location.reload()">⬅</button><b id="hpHud" style="font-size:11px;color:#34d399">❤️ 100% | LVL ${lvl}</b><span id="eHud" style="font-size:11px;color:#ef4444">${isBoss?'👹 BOSS':'🐉 FOE'}: 100%</span></div><div style="position:fixed;bottom:14px;left:10px;right:10px;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><button class="btn" style="background:#dc2626;padding:10px 4px;font-size:10px" onclick="castSk('fire')">🔥 FIREBALL</button><button class="btn" style="background:#0284c7;padding:10px 4px;font-size:10px" onclick="castSk('ice')">❄️ FREEZE</button><button class="btn" style="background:#059669;padding:10px 4px;font-size:10px" onclick="castSk('heal')">💚 ROAR HEAL</button><button class="btn" style="background:#9333ea;padding:10px 4px;font-size:10px" onclick="castSk('ult')">💥 INFERNO</button></div>`;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100),ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);sv.appendChild(ren.domElement);cam.position.set(0,4.5,8);cam.lookAt(0,0,-2);
+  const me=makeDragon3D(sk.h,0.85),foe=makeDragon3D(0x991b1b,isBoss?1.4:0.9);me.g.position.set(0,0,3);foe.g.position.set(0,0.4,-4.5);foe.g.rotation.y=Math.PI;sc.add(me.g,foe.g);
+  let tx=0,pHp=100,eMax=isBoss?240+lvl*20:100+lvl*10,eHp=eMax,frz=0,t=0,fires=[];
+  ren.domElement.addEventListener("pointermove",e=>{tx=((e.clientX/innerWidth)*2-1)*3.2;});
+      window.castSk=k=>{if(k==="heal"){pHp=Math.min(100,pHp+35);return;}if(k==="ice")frz=90;let dmg=k==="ult"?pwr*2.8:pwr*1.3;eHp-=dmg;const fb=new THREE.Mesh(new THREE.SphereGeometry(k==="ult"?0.5:0.25),new THREE.MeshBasicMaterial({color:k==="ice"?0x38bdf8:sk.h}));fb.position.copy(me.g.position);sc.add(fb);fires.push(fb);if(eHp<=0){let rew=(isBoss?250:80)+lvl*10;st.coins=(st.coins||0)+rew;addPts(rew);if(lvl===st.unl&&st.unl<3000)st.unl++;save();const go=()=>location.reload();if(window.triggerAd)window.triggerAd("video",go);else go();}};
+  (function loop(){if(eHp<=0||pHp<=0)return;requestAnimationFrame(loop);t+=0.15;me.wL.rotation.z=Math.sin(t)*0.5;me.wR.rotation.z=-Math.sin(t)*0.5;foe.wL.rotation.z=Math.cos(t)*0.5;foe.wR.rotation.z=-Math.cos(t)*0.5;me.g.position.x+=(tx-me.g.position.x)*0.12;if(frz>0)frz--;else{foe.g.position.x=Math.sin(t*0.2)*2.6;if(Math.random()<0.025&&Math.abs(me.g.position.x-foe.g.position.x)<1.4){pHp-=isBoss?12:7;if(pHp<=0){const go=()=>location.reload();if(window.triggerAd)window.triggerAd("checkin",go);else go();}}}fires.forEach((f,i)=>{f.position.z-=0.35;if(f.position.z<-4.5){sc.remove(f);fires.splice(i,1);}});document.getElementById("hpHud").innerText=`❤️ ${Math.max(0,pHp)}% | LVL ${lvl}`;document.getElementById("eHud").innerText=`${isBoss?'👹 BOSS':'🐉 FOE'}: ${Math.max(0,Math.round((eHp/eMax)*100))}%`;ren.render(sc,cam);})();
+};
+renderLobby();
+</script>
+<script src="wcb-fix.js"></script><script src="pi-hub.js"></script><script src="monetag-real.js"></script><script src="ads-master.js"></script>
+</body></html>
