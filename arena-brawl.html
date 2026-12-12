@@ -1,130 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Arena Brawl 3D - World Country Battle</title>
-<script src="https://cloudflare.com"></script>
-<script src="https://jsdelivr.net"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
-body{background:#0b0f19;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden;touch-action:none;}
-#hud{position:fixed;top:0;left:0;width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.8),transparent);}
-.pill{background:rgba(15,23,42,0.9);border:1px solid #ef4444;padding:5px 11px;border-radius:20px;font-weight:700;font-size:12px;color:#fca5a5;}
-.btn-top{background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;}
-   #hpBars{position:fixed;top:48px;left:0;width:100%;padding:0 14px;display:flex;justify-content:space-between;gap:10px;z-index:10;pointer-events:none;}
-.barWrap{flex:1;background:#1e293b;border:1px solid #475569;border-radius:8px;height:14px;overflow:hidden;position:relative;}
-.barFill{height:100%;transition:0.15s;}
-#pHp{background:linear-gradient(90deg,#10b981,#34d399);width:100%;}
-#eHp{background:linear-gradient(90deg,#ef4444,#f87171);width:100%;float:right;}
-#overlay{position:fixed;inset:0;background:rgba(5,8,15,0.9);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
-.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid #ef4444;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.85);}
-    .card h1{font-size:21px;color:#f87171;margin-bottom:6px;text-transform:uppercase;}
-.btn{width:100%;padding:12px;margin-top:9px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;}
-.btn-play{background:linear-gradient(90deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(239,68,68,0.4);}
-.btn-ad{background:linear-gradient(90deg,#10b981,#059669);}
-.btn-shop{background:linear-gradient(90deg,#3b82f6,#2563eb);}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:170px;overflow-y:auto;}
-.item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px;}
-    .item.active{border-color:#fbbf24;background:#1e1b4b;}
-#controls{position:fixed;bottom:20px;left:0;width:100%;padding:0 18px;display:flex;justify-content:space-between;align-items:center;z-index:12;}
-.actBtn{width:68px;height:68px;border-radius:50%;border:3px solid #fde047;color:#fff;font-weight:900;font-size:12px;box-shadow:0 0 16px rgba(239,68,68,0.6);}
-#atkBtn{background:radial-gradient(#ef4444,#991b1b);}
-#blkBtn{background:radial-gradient(#3b82f6,#1d4ed8);border-color:#93c5fd;}
-</style>
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>Arena Brawl 3D - Ultimate Upgrade</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}body{background:#07090f;color:#fff;overflow-x:hidden}.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111827;border-bottom:1px solid #374151}.btn{border:none;border-radius:10px;padding:8px 12px;font-weight:900;cursor:pointer;color:#fff}.card{background:#111827;border:1px solid #374151;border-radius:14px;padding:12px;margin:10px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}</style></head>
 <body>
-<div id="hud">
-  <div class="pill">LVL <span id="lvlTxt">1</span>/3000 | <span id="vsTxt">🇵🇭 vs 🇺🇸</span></div>
-  <div class="pill">⚔️ <span id="ptsTxt">0</span></div>
-  <div><button class="btn-top" id="muteBtn" onclick="toggleMute()">🔊</button> <button class="btn-top" onclick="location.href='index.html'">🏠</button></div>
-</div>
-<div id="hpBars"><div class="barWrap"><div class="barFill" id="pHp"></div></div><div class="barWrap"><div class="barFill" id="eHp"></div></div></div>
-<div id="controls">
-  <button class="actBtn" id="blkBtn" ontouchstart="setBlk(true)" ontouchend="setBlk(false)" onmousedown="setBlk(true)" onmouseup="setBlk(false)">🛡️ BLOCK</button>
-  <button class="actBtn" id="atkBtn" ontouchstart="attack()" onclick="attack()">⚔️ STRIKE</button>
-</div>
-<div id="overlay"><div class="card" id="modalBox"></div></div>
+<div class="top"><button class="btn" style="background:#374151" onclick="location.href='index.html'">⬅ BACK</button><b style="color:#fbbf24;font-size:13px">⚔️ ARENA BRAWL 3D</b><span id="coinBox" style="background:#1f2937;padding:6px 10px;border-radius:8px;font-size:11px;color:#fbbf24">🪙 0</span></div>
+<div id="lobbyView"></div><div id="arenaView" style="display:none;position:fixed;inset:0;z-index:20;background:#07090f"></div>
 <script>
-const SB_URL="https://supabase.co",SB_KEY="sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
-   const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-const MONETAG_VIDEO="https://otieu.com",MONETAG_VIGNETTE="12339774",CPAGRIP_URL="https://trianglerockers.com";
-const FLAGS={"PH":"🇵🇭","US":"🇺🇸","JP":"🇯🇵","KR":"🇰🇷","BR":"🇧🇷","IN":"🇮🇳","ID":"🇮🇩","SA":"🇸🇦","AE":"🇦🇪","GB":"🇬🇧"};
-const GEAR=[{id:0,name:"Iron Blade",dmg:18,col:0x94a3b8,cost:0},{id:1,name:"Flame Saber",dmg:28,col:0xf97316,cost:600},{id:2,name:"Royal Claymore",dmg:40,col:0xfbbf24,cost:1800},{id:3,name:"Void Katana",dmg:55,col:0xa855f7,cost:3500}];
-let user=JSON.parse(localStorage.getItem("wcb_user")||"null")||{username:"Guest",country:"PH",points:0};
-let st=JSON.parse(localStorage.getItem("ab_save")||'{"lvl":1,"best":0,"gear":0,"owned":[0]}'),muted=false;
-function triggerAd(type,cb){let u=type==="offer"?CPAGRIP_URL:(type==="vignette"?MONETAG_VIDEO+"?z="+MONETAG_VIGNETTE:MONETAG_VIDEO);window.open(u,"_blank");setTimeout(()=>{if(cb)cb();},2500);}
-   const actx=new(window.AudioContext||window.webkitAudioContext)();
-function sfx(f,t,d){if(muted)return;let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.14,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
-function toggleMute(){muted=!muted;document.getElementById("muteBtn").innerText=muted?"🔇":"🔊";}
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0b0f19,0.03);
-const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100);cam.position.set(0,3.2,7.5);cam.lookAt(0,1,0);
-const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,0.65));const dl=new THREE.DirectionalLight(0xfef3c7,1.2);dl.position.set(4,9,6);scene.add(dl);
-   const floor=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.5,0.4,32),new THREE.MeshStandardMaterial({color:0x1e293b,roughness:0.7}));floor.position.y=-0.2;scene.add(floor);
-const ring=new THREE.Mesh(new THREE.RingGeometry(5.1,5.45,32),new THREE.MeshBasicMaterial({color:0xef4444,side:2}));ring.rotation.x=-Math.PI/2;ring.position.y=0.02;scene.add(ring);
-function makeFighter(bCol,sCol){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:bCol,roughness:0.4});const b=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.55,1.6,12),m);b.position.y=0.8;g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(0.38,12,12),m);h.position.y=1.85;g.add(h);const sw=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.3,0.18),new THREE.MeshStandardMaterial({color:sCol,metalness:0.8,roughness:0.2}));sw.position.set(0.65,1.2,0.4);sw.rotation.x=0.5;g.add(sw);g.userData={sw};return g;}
-const pMesh=makeFighter(0x10b981,GEAR[st.gear].col);pMesh.position.x=-1.6;scene.add(pMesh);
-const eMesh=makeFighter(0xef4444,0xf87171);eMesh.position.x=1.6;scene.add(eMesh);
-let playing=false,pHp=100,eHp=100,pMax=100,eMax=100,blk=false,cd=0,aiT=0,score=0,parts=[];
-function sparks(pos,col){for(let i=0;i<10;i++){let p=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,0.12),new THREE.MeshBasicMaterial({color:col}));p.position.copy(pos);p.position.y+=1;p.userData={v:new THREE.Vector3((Math.random()-0.5)*0.25,Math.random()*0.2,(Math.random()-0.5)*0.25),l:18};scene.add(p);parts.push(p);}}
-     function setBlk(v){if(!playing)return;blk=v;pMesh.rotation.y=v?-0.5:0;}
-function attack(){
-  if(!playing||cd>0||blk)return;cd=18;pMesh.position.x=-0.5;pMesh.userData.sw.rotation.x=1.4;sfx(420,"sawtooth",0.12);
-  let dmg=GEAR[st.gear].dmg;eHp=Math.max(0,eHp-dmg);sparks(eMesh.position,0xfacc15);updateBars();
-  if(eHp<=0)winMatch();
+let st=JSON.parse(localStorage.getItem("wcb_g_ab")||'{"unl":1,"owned":[0],"eq":0,"coins":200}'),pg=0;
+const SKINS=[{n:"Iron Knight",c:"#94a3b8",w:"#38bdf8",p:0},{n:"Crimson Warlord",c:"#ef4444",w:"#fbbf24",p:300},{n:"Shadow Assassin",c:"#8b5cf6",w:"#ec4899",p:600},{n:"24K Golden Titan",c:"#fbbf24",w:"#ef4444",p:1000}];
+function save(){localStorage.setItem("wcb_g_ab",JSON.stringify(st));document.getElementById("coinBox").innerText="🪙 "+(st.coins||0);}
+function addPts(p){let u=JSON.parse(localStorage.getItem("wcb_user")||'{"username":"cheroy13","points":500}');u.points=(u.points||0)+p;localStorage.setItem("wcb_user",JSON.stringify(u));}
+function renderLobby(){
+  save();const skH=SKINS.map((s,i)=>{let ow=st.owned.includes(i),eq=st.eq===i;return `<div style="background:#1f2937;border:1px solid ${eq?'#fbbf24':'#374151'};border-radius:10px;padding:8px;text-align:center"><div style="width:24px;height:24px;border-radius:50%;background:${s.c};border:2px solid ${s.w};margin:0 auto 4px"></div><b style="font-size:10px">${s.n}</b><button onclick="buySk(${i})" style="margin-top:5px;width:100%;padding:5px;border:none;border-radius:6px;font-size:9px;font-weight:900;background:${eq?'#10b981':(ow?'#0284c7':'#f59e0b')};color:${eq||ow?'#fff':'#000'}">${eq?'EQUIPPED':(ow?'EQUIP':'📺 AD + '+s.p)}</button></div>`;}).join("");
+  let lvH="";for(let i=pg*20+1;i<=Math.min(3000,(pg+1)*20);i++){let op=i<=st.unl,bs=i%5===0;lvH+=`<button onclick="startFight(${i})" style="padding:9px 2px;border-radius:8px;border:1px solid ${op?(bs?'#ef4444':'#10b981'):'#1f2937'};background:${op?(bs?'#7f1d1d':'#064e3b'):'#111827'};color:${op?'#fff':'#6b7280'};font-weight:900;font-size:10px">${op?(bs?'👹 '+i:'▶ '+i):'🔒 '+i}</button>`;}
+  document.getElementById("lobbyView").innerHTML=`<div class="card"><b style="color:#fbbf24;font-size:11px">🛡️ WARRIOR SKINS, ARMOR & SWORDS</b><div class="grid4" style="margin-top:8px">${skH}</div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button class="btn" style="background:#374151;padding:5px 10px" onclick="pg=Math.max(0,pg-1);renderLobby()">◀</button><b style="font-size:11px;color:#34d399">ARENA LEVELS ${pg*20+1}–${Math.min(3000,(pg+1)*20)} / 3,000</b><button class="btn" style="background:#374151;padding:5px 10px" onclick="pg=Math.min(149,pg+1);renderLobby()">▶</button></div><div class="grid5">${lvH}</div></div>`;
 }
-function updateBars(){document.getElementById("pHp").style.width=(pHp/pMax*100)+"%";document.getElementById("eHp").style.width=(eHp/eMax*100)+"%";document.getElementById("ptsTxt").innerText=score;}
-  function showMenu(){
-  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
-  mb.innerHTML=`<h1>⚔️ Arena Brawl 3D</h1><p style="font-size:13px;color:#cbd5e1">Level <b>${st.lvl}</b> / 3,000 • Best: <b>${st.best}</b></p>
-  <button class="btn btn-play" onclick="startMatch(false)">⚔️ FIGHT LEVEL ${st.lvl}</button>
-  <button class="btn btn-shop" onclick="openShop()">🗡️ WEAPONS & ARMOR</button>
-  <button class="btn btn-ad" onclick="triggerAd('offer',()=>{user.points+=150;saveAll();alert('+150 PTS Bonus Added!');})">🎁 SUPER BONUS (CPAgrip)</button>`;
+   window.buySk=i=>{if(st.owned.includes(i)){st.eq=i;renderLobby();}else if(st.coins>=SKINS[i].p){const go=()=>{st.coins-=SKINS[i].p;st.owned.push(i);st.eq=i;renderLobby();};if(window.triggerAd)window.triggerAd("vignette",go);else go();}else alert("❌ Need "+SKINS[i].p+" Coins! Win battles to earn more.");};
+window.startFight=lvl=>{
+  if(lvl>st.unl)return alert("🔒 Complete Level "+st.unl+" first!");
+  const isBoss=lvl%5===0,sk=SKINS[st.eq||0];let pHp=100,eMax=isBoss?250+lvl*20:100+lvl*12,eHp=eMax,blk=false,ddg=false,ult=0,log="⚔️ Battle Started! Use Combos & Special Powers!";
+  const av=document.getElementById("arenaView");av.style.display="block";
+  function draw(){
+    av.innerHTML=`<div style="padding:12px;max-width:440px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" style="background:#374151;padding:6px 10px" onclick="av.style.display='none';renderLobby()">⬅ EXIT</button><b style="color:${isBoss?'#ef4444':'#fbbf24'}">${isBoss?'👹 BOSS LEVEL ':'⚔️ LEVEL '}${lvl}</b><span style="font-size:11px;color:#38bdf8">ULT: ${ult}%</span></div><div style="background:radial-gradient(circle at bottom,#78350f,#111827 70%);border:2px solid #b45309;border-radius:16px;padding:14px;text-align:center;position:relative"><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:14px"><div style="flex:1;text-align:left"><small>🦸 YOU (${sk.n})</small><div style="background:#1f2937;height:10px;border-radius:6px;overflow:hidden"><div style="background:#10b981;height:100%;width:${Math.max(0,pHp)}%"></div></div><small>${pHp}/100 HP</small></div><div style="flex:1;text-align:right"><small>${isBoss?'🐉 LEVIATHAN BOSS':'🥷 AI GLADIATOR'}</small><div style="background:#1f2937;height:10px;border-radius:6px;overflow:hidden"><div style="background:#ef4444;height:100%;width:${Math.max(0,(eHp/eMax)*100)}%"></div></div><small>${eHp}/${eMax} HP</small></div></div><div style="display:flex;justify-content:space-around;align-items:center;padding:18px 0;font-size:54px"><div style="filter:drop-shadow(0 0 12px ${sk.c})">${blk?'🛡️':(ddg?'💨':'🦸')}</div><div style="font-size:22px;color:#fbbf24;font-weight:900">VS</div><div style="filter:drop-shadow(0 0 14px #ef4444)">${isBoss?'🐉':'🥷'}</div></div><div id="cLog" style="background:rgba(0,0,0,.6);padding:8px;border-radius:8px;font-size:11px;color:#fde68a">${log}</div></div><div><div class="grid5" style="margin-bottom:6px"><button class="btn" style="background:#dc2626;padding:8px 2px;font-size:10px" onclick="act('fire')">🔥<br>FIRE</button><button class="btn" style="background:#0284c7;padding:8px 2px;font-size:10px" onclick="act('ice')">❄️<br>ICE</button><button class="btn" style="background:#d97706;padding:8px 2px;font-size:10px" onclick="act('zap')">⚡<br>ZAP</button><button class="btn" style="background:#059669;padding:8px 2px;font-size:10px" onclick="act('heal')">💚<br>HEAL</button><button class="btn" style="background:${ult>=100?'#9333ea':'#374151'};padding:8px 2px;font-size:10px" onclick="act('ult')">💥<br>ULT</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px"><button class="btn" style="background:#2563eb;padding:12px" onclick="act('blk')">🛡️ BLOCK</button><button class="btn" style="background:#4f46e5;padding:12px" onclick="act('ddg')">↔️ DODGE</button><button class="btn" style="background:#f59e0b;color:#000;padding:12px" onclick="act('hit')">⚔️ STRIKE</button></div></div></div>`;
   }
-    function openShop(){
-  const mb=document.getElementById("modalBox");
-  let h=`<h1>🗡️ Armory Shop</h1><p style="font-size:12px;color:#94a3b8">Points: <b>${user.points}</b></p><div class="grid">`;
-  GEAR.forEach(g=>{let ow=st.owned.includes(g.id);h+=`<div class="item ${st.gear===g.id?'active':''}" onclick="buyGear(${g.id})"><b>${g.name}</b><br>DMG: ${g.dmg}<br>${ow?(st.gear===g.id?'✅ Equipped':'Equip'):'🔥 '+g.cost+' PTS'}</div>`;});
-  mb.innerHTML=h+`</div><button class="btn btn-play" onclick="showMenu()">⬅ BACK</button>`;
-}
-function buyGear(id){let g=GEAR[id];if(st.owned.includes(id)){st.gear=id;pMesh.userData.sw.material.color.setHex(g.col);saveAll();openShop();}else if(user.points>=g.cost){user.points-=g.cost;st.owned.push(id);st.gear=id;pMesh.userData.sw.material.color.setHex(g.col);sfx(720,"sine",0.2);saveAll();openShop();}else alert("Not enough points!");}
-    function startMatch(revive){
-  if(actx.state==="suspended")actx.resume();
-  document.getElementById("overlay").style.display="none";
-  let foes=Object.keys(FLAGS).filter(c=>c!==user.country),foe=foes[Math.floor(Math.random()*foes.length)]||"US";
-  document.getElementById("lvlTxt").innerText=st.lvl;document.getElementById("vsTxt").innerText=(FLAGS[user.country]||"🏳️")+" vs "+(FLAGS[foe]||"🏳️");
-  if(!revive){pMax=100;eMax=90+st.lvl*8;pHp=pMax;eHp=eMax;}else{pHp=Math.ceil(pMax*0.6);}
-  updateBars();playing=true;
-    }
-    function winMatch(){
-  playing=false;sfx(680,"sine",0.25);let gain=50+st.lvl*10;score+=gain;
-  if(st.lvl<3000)st.lvl++;
-  const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
-  mb.innerHTML=`<h1>🏆 Victory!</h1><p style="font-size:13px">Earned: <b>+${gain}</b> PTS</p>
-  <button class="btn btn-shop" onclick="triggerAd('vignette',()=>{score+=gain;finishMatch();})">✨ WATCH AD: 2X REWARD (+${gain*2})</button>
-  <button class="btn btn-play" onclick="finishMatch()">✅ CLAIM & CONTINUE</button>`;
-    }
-    function loseMatch(){
-  playing=false;sfx(140,"sawtooth",0.35);const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
-  mb.innerHTML=`<h1>💀 Defeated!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p>
-  <button class="btn btn-ad" onclick="triggerAd('video',()=>startMatch(true))">🎬 WATCH VIDEO AD: EXTRA LIFE & SAVE PTS</button>
-  <button class="btn btn-play" onclick="finishMatch()">✅ SAVE SCORE & MENU</button>`;
-}
-async function finishMatch(){if(score>st.best)st.best=score;user.points=(user.points||0)+score;score=0;saveAll();if(sb&&user.username!=="Guest"){try{await sb.from("game_scores").upsert({username:user.username,country:user.country,game:"arena-brawl",score:st.best},{onConflict:"username,game"});}catch(e){}}showMenu();}
-    function saveAll(){localStorage.setItem("ab_save",JSON.stringify(st));localStorage.setItem("wcb_user",JSON.stringify(user));}
-addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
-function animate(){
-  requestAnimationFrame(animate);if(cd>0)cd--;pMesh.position.x+=(-1.6-pMesh.position.x)*0.15;pMesh.userData.sw.rotation.x+=(0.5-pMesh.userData.sw.rotation.x)*0.15;eMesh.position.x+=(1.6-eMesh.position.x)*0.15;eMesh.userData.sw.rotation.x+=(0.5-eMesh.userData.sw.rotation.x)*0.15;
-  if(playing&&++aiT>Math.max(25,75-Math.floor(st.lvl/25))){aiT=0;eMesh.position.x=0.5;eMesh.userData.sw.rotation.x=1.4;let eDmg=Math.max(3,Math.floor((10+st.lvl*1.5)*(blk?0.2:1)));sfx(blk?240:180,"square",0.12);pHp=Math.max(0,pHp-eDmg);sparks(pMesh.position,blk?0x3b82f6:0xef4444);updateBars();if(pHp<=0)loseMatch();}
-  parts.forEach((p,i)=>{p.position.add(p.userData.v);if(--p.userData.l<=0){scene.remove(p);parts.splice(i,1);}});ren.render(scene,cam);
-}
-showMenu();animate();</script></body></html>
-<script src="wcb-fix.js"></script>
-<script src="pi-hub.js"></script>
-<script src="games-3d.js"></script>
-<script src="wcb-upgrade.js"></script>
-<script src="monetag-real.js"></script>
-<script src="ads-master.js"></script>
-<script src="games-3d-fix.js"></script>
-<script src="adult-aaa-3d.js"></script>
+     window.act=type=>{
+    blk=type==="blk";ddg=type==="ddg";let dmg=0,stun=false;
+    if(type==="hit"){dmg=22+st.eq*8;ult=Math.min(100,ult+25);log=`⚔️ Sword Combo! -${dmg} HP`;}
+    else if(type==="fire"){dmg=38+st.eq*10;ult=Math.min(100,ult+20);log=`🔥 Fire Blast! -${dmg} HP`;}
+    else if(type==="ice"){dmg=25;stun=true;ult=Math.min(100,ult+20);log=`❄️ Ice Freeze! Enemy stunned & -${dmg} HP`;}
+    else if(type==="zap"){dmg=34+st.eq*8;ult=Math.min(100,ult+20);log=`⚡ Lightning Strike! -${dmg} HP`;}
+    else if(type==="heal"){pHp=Math.min(100,pHp+35);log="💚 Healing Aura! +35 HP";}
+    else if(type==="ult"){if(ult<100)return alert("⚡ Charge Ultimate to 100% first!");dmg=95+st.eq*25;ult=0;log=`💥 ULTIMATE WRATH! -${dmg} HP`;}
+    else if(blk)log="🛡️ Shield Raised! 80% Damage Blocked!";else if(ddg)log="↔️ Shadow Dodge! Evaded Next Strike!";
+    eHp-=dmg;
+    if(eHp<=0){let rew=(isBoss?250:80)+lvl*10;st.coins=(st.coins||0)+rew;addPts(rew);if(lvl===st.unl&&st.unl<3000)st.unl++;const go=()=>{av.style.display="none";renderLobby();};if(window.triggerAd)window.triggerAd("video",go);else go();return;}
+    if(!stun){let eDmg=Math.floor((14+lvl*2)*(isBoss?1.4:1));if(ddg)eDmg=0;else if(blk)eDmg=Math.floor(eDmg*0.2);pHp-=eDmg;log+=eDmg===0?" | ✨ Dodged Enemy Hit!":` | Enemy hits -${eDmg} HP`;}
+    if(pHp<=0){const go=()=>{av.style.display="none";renderLobby();};if(window.triggerAd)window.triggerAd("checkin",go);else go();return;}
+    draw();
+  };
+  draw();
+};
+renderLobby();
+</script>
+<script src="wcb-fix.js"></script><script src="pi-hub.js"></script><script src="monetag-real.js"></script><script src="ads-master.js"></script>
+</body></html>
