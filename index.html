@@ -1,319 +1,1763 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>World Country Battle — Play & Earn</title>
-<script>document.write('<scr'+'ipt src="'+atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9Ac3VwYWJhc2Uvc3VwYWJhc2UtanNAMg==')+'"></scr'+'ipt>');</script>
-
-<script src="https://minepi.com"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>World Country Battle — App Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#090d16;color:#f8fafc;padding-bottom:75px;overflow-x:hidden}
-.header{background:linear-gradient(90deg,#0f172a,#1e293b);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #fbbf24;position:sticky;top:0;z-index:50}
-.logo{font-weight:900;color:#fbbf24;font-size:15px;letter-spacing:.5px}
-.badge{background:#0284c7;color:#fff;font-size:10px;padding:3px 7px;border-radius:12px;font-weight:700}
-  .card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:15px;margin:12px}
-.btn{background:linear-gradient(90deg,#f59e0b,#d97706);color:#090d16;border:none;padding:11px 15px;border-radius:10px;font-weight:800;width:100%;cursor:pointer;font-size:13px;margin-top:8px}
-.btn-blue{background:linear-gradient(90deg,#0284c7,#0369a1);color:#fff}
-.btn-green{background:linear-gradient(90deg,#16a34a,#15803d);color:#fff}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#090d16;border:1px solid #334155;color:#fff;border-radius:9px;font-size:13px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#0f172a;display:flex;border-top:1px solid #1e293b;z-index:50}
-.tab{flex:1;padding:10px 4px;text-align:center;font-size:11px;color:#94a3b8;font-weight:700;cursor:pointer}
-  .tab.active{color:#fbbf24;border-top:2px solid #fbbf24;background:#1e293b}
-.drawer{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#0f172a;border-right:2px solid #fbbf24;z-index:100;transition:.3s;padding:20px}
-.drawer.open{left:0}
-.tree-box{background:#090d16;border:1px solid #334155;border-radius:10px;padding:12px;text-align:center;margin-top:8px}
-.tree-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.branch{background:#111827;border:1px solid #0284c7;border-radius:8px;padding:8px;font-size:12px}
+*{box-sizing:border-box}html{scroll-behavior:auto;overscroll-behavior-y:none}
+:root{--ink:#241b4d;--muted:#6b6590;--purple:#7c5cff;--deep:#4b2fb3;--blue:#2ea8ff;--sky:#e8f4ff;--lav:#efeaff;--line:#ddd6ff;--gold:#ffb703;--green:#18b26b;--red:#e5484d;--card:#fff;--bg:#eef2ff}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* drag-down / pull-to-refresh must not throw the user out of a page or game:
+   stop overscroll chaining from inner scrollers to the browser refresh gesture */
+.drawer,.sheet,.treewrap,.tablewrap,.modal{overscroll-behavior:contain}
+button,input,select{font:inherit}button{cursor:pointer;min-height:44px;touch-action:manipulation}
+h1,h2,h3,.display{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0}
+p{margin:0}.small{font-size:.82rem;color:var(--muted);font-weight:700}.tiny{font-size:.72rem;color:var(--muted);font-weight:800}
+.app{max-width:580px;margin:0 auto;min-height:100dvh;background:#f8f9ff;position:relative}
+@media(min-width:900px){.app{max-width:760px}}
+/* header */
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(120deg,#5b35d6,#7c5cff 55%,#2ea8ff);color:#fff;padding:12px 16px 10px}
+.toprow{display:flex;align-items:center;gap:10px}
+.iconbtn{width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;font-size:1.25rem;display:grid;place-items:center;flex:none}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.globe{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.55rem;flex:none;box-shadow:inset 0 0 0 3px #bfe3ff}
+.logo b{font-family:"Baloo 2";font-size:1.12rem;line-height:1;display:block;white-space:nowrap}
+.logo span{font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.translate{border:0;border-radius:999px;background:#fff;color:var(--deep);font-weight:900;padding:0 14px;display:flex;gap:6px;align-items:center}
+@media(max-width:480px){.logo .globe{width:34px;height:34px;font-size:1.15rem}.logo{gap:7px}.logo b{font-size:.86rem;white-space:normal}.logo span{font-size:.54rem;letter-spacing:.05em;white-space:nowrap}.translate{padding:0 11px;font-size:.95rem}.translate span{display:none}.iconbtn{width:40px;height:40px}.topbar{padding:10px 12px 10px}.toprow{gap:7px}}
+main{padding:18px 16px 118px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.hero{background:linear-gradient(140deg,#efeaff,#e3f2ff);border-color:#cfc2ff;text-align:center;padding:24px 18px}
+.hero .globe{width:76px;height:76px;font-size:2.8rem;margin:0 auto 10px}
+.hero h1{font-size:2rem;color:var(--deep)}.hero h2{font-size:1.45rem;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.75rem;font-weight:900;color:var(--deep)}
+.pill.gold{background:#fff3cf;border-color:#ffd970;color:#7a5200}.pill.green{background:#e5f8ee;border-color:#a9e8c6;color:#0b6b3c}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--lav);border-radius:16px;padding:5px;margin:16px 0}
+.tabs button{border:0;background:transparent;border-radius:12px;font-weight:900;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 3px 10px rgba(75,47,179,.15)}
+label{display:block;font-size:.82rem;font-weight:900;margin:13px 0 6px}
+input,select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);font-weight:700;outline:none}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #e4dcff}
+.hint{font-size:.76rem;color:var(--muted);font-weight:700;margin-top:5px;line-height:1.45}
+.notice{background:#eef7ff;border:1.5px solid #bfe0ff;border-radius:16px;padding:13px 14px;font-size:.86rem;font-weight:800;line-height:1.5}
+.notice b{color:#075e9e}.notice.warn{background:#fff8e1;border-color:#ffe08a}.notice.warn b{color:#7a5200}
+.btn{width:100%;border:0;border-radius:16px;background:linear-gradient(120deg,var(--purple),var(--blue));color:#fff;font-weight:900;font-size:1rem;padding:0 18px;box-shadow:0 8px 18px rgba(124,92,255,.3)}
+.btn.secondary{background:#fff;color:var(--deep);border:2px solid var(--line);box-shadow:none}
+.btn.pi{background:#5b35d6}.btn:disabled{opacity:.55}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .auto{flex:none}
+.linkbtn{background:none;border:0;color:var(--deep);font-weight:900;padding:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:.86rem;line-height:1.45;margin:16px 0}
+.check input{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--purple);margin-top:1px}
+.rules{display:grid;gap:9px;margin-top:14px}.rule{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:800;line-height:1.45}
+.rule i{width:26px;height:26px;flex:none;border-radius:9px;background:var(--lav);display:grid;place-items:center;font-style:normal}
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 2px 14px}
+.sectionhead h2{font-size:1.65rem;color:var(--deep)}.sectionhead p{font-size:.85rem;color:var(--muted);font-weight:800;margin-top:3px}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,#ffd166,#ff8fab);display:grid;place-items:center;font-family:"Baloo 2";font-size:1.5rem;color:#5b2a00;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.14);flex:none}
+.avatar.sm{width:46px;height:46px;font-size:1.15rem}
+.profile{display:flex;gap:14px;align-items:center}.profile h2{font-size:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.stats.four{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.stat .v{font-family:"Baloo 2";font-size:1.45rem;color:var(--deep);line-height:1}
+.stat .k{font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.db{font-size:.68rem;font-weight:900;color:#0873b8;background:var(--sky);border-radius:999px;padding:2px 7px;display:inline-block;margin-top:7px}
+.task{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eeeaff}.task:last-child{border:0}
+.task i{width:42px;height:42px;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-style:normal;font-size:1.2rem;flex:none}
+.progress{height:12px;background:#e8e4ff;border-radius:999px;overflow:hidden;margin:10px 0 6px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:999px}
+.copybox{display:flex;gap:8px}.copybox input{flex:1;min-width:0}.copybox button{flex:none;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:900;padding:0 16px}
+.games{display:grid;gap:12px}@media(min-width:620px){.games{grid-template-columns:1fr 1fr}}
+.game{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:168px;display:flex;flex-direction:column}
+.game .emoji{font-size:2.6rem;line-height:1}.game h3{font-size:1.35rem;margin-top:8px}.game p{font-size:.83rem;font-weight:800;opacity:.94;line-height:1.45;margin:4px 0 12px}
+.game .play{margin-top:auto;align-self:flex-start;border:0;background:#fff;color:var(--deep);border-radius:999px;padding:0 20px;font-weight:900}
+.game .lvl{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.22);padding:5px 9px;border-radius:999px;font-size:.7rem;font-weight:900}
+.g1{background:linear-gradient(135deg,#6d28d9,#db2777)}.g2{background:linear-gradient(135deg,#b45309,#dc2626)}.g3{background:linear-gradient(135deg,#15803d,#65a30d)}.g4{background:linear-gradient(135deg,#0369a1,#06b6d4)}.g5{background:linear-gradient(135deg,#c2410c,#eab308)}.g6{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:0 15px;font-weight:900;font-size:.83rem}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.empty{text-align:center;padding:30px 18px;border:2px dashed #cfc6ff;border-radius:20px;background:#fbfaff}
+.empty .big{font-size:2.4rem}.empty h3{margin:8px 0 5px;color:var(--deep)}.empty p{color:var(--muted);font-weight:800;font-size:.87rem;line-height:1.55}
+.userrow{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #eeeaff}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px #d9f6e7}.dot.off{background:#b8b3cc;box-shadow:0 0 0 3px #efedf7}
+.follow{flex:none;border:0;border-radius:999px;padding:0 15px;font-weight:900;background:var(--lav);color:var(--deep)}
+.follow.on{background:var(--deep);color:#fff}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(580px,100%);z-index:45;background:#fff;border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){.bottomnav{width:min(760px,100%)}}
+.bottomnav button{border:0;background:none;border-radius:14px;color:var(--muted);font-weight:900;font-size:.68rem;display:grid;place-items:center;gap:1px;padding:5px 2px;min-height:52px}
+.bottomnav button span{font-size:1.25rem;line-height:1}.bottomnav button.on{background:var(--lav);color:var(--deep)}
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(30,20,70,.5);z-index:60;opacity:0;pointer-events:none;transition:.2s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{display:none;position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);background:#fff;z-index:61;overflow-y:auto;padding:20px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.on{display:block;box-shadow:20px 0 50px rgba(0,0,0,.25);animation:slidein .25s ease}
+@keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.drawer.on{animation:none}}
+.menuitem{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:12px 8px;border-radius:14px;font-weight:900;color:var(--ink)}
+.menuitem:hover{background:var(--lav)}.menuitem i{width:38px;height:38px;border-radius:12px;background:var(--lav);display:grid;place-items:center;font-style:normal;flex:none}
+.menuitem small{display:block;color:var(--muted);font-weight:800}.menuitem .chev{margin-left:auto;color:#aaa}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:end center;background:rgba(30,20,70,.5);padding:14px}
+.modal.on{display:grid}.sheet{background:#fff;border-radius:24px;padding:22px;width:min(520px,100%);max-height:88dvh;overflow:auto}
+.langgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.langgrid button{border:1.5px solid var(--line);background:#fff;border-radius:15px;font-weight:900;text-align:left;padding:0 14px}
+.langgrid button.on{background:var(--lav);border-color:var(--purple);color:var(--deep)}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:18px;padding:12px 18px;font-weight:900;font-size:.86rem;z-index:80;line-height:1.45;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* binary tree */
+.treewrap{overflow:auto;border:1.5px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 0,#efeaff,#fff 62%);padding:20px 10px;-webkit-overflow-scrolling:touch}
+.tree{width:660px;margin:0 auto}
+.tnode{display:flex;flex-direction:column;align-items:center;position:relative}
+.tchildren{display:flex;justify-content:center;position:relative;padding-top:34px}
+.tchildren::before{content:"";position:absolute;top:0;left:50%;width:2px;height:17px;background:#b9aaff}
+.tchild{position:relative;padding:17px 8px 0}
+.tchild::before,.tchild::after{content:"";position:absolute;top:0;height:17px;border-top:2px solid #b9aaff;width:50%}
+.tchild::before{right:50%}.tchild::after{left:50%;border-left:2px solid #b9aaff}
+.tchild:first-child::before{border:0}.tchild:last-child::after{border:0}
+.tchild:last-child::before{border-right:2px solid #b9aaff}
+.leg{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);color:var(--deep);font-size:.62rem;font-weight:900;border-radius:999px;padding:2px 7px;z-index:2;white-space:nowrap}
+.nodecard{width:148px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 9px;text-align:center;position:relative;z-index:1}
+.nodecard.root{width:178px;border-color:var(--gold);background:#fffaf0;box-shadow:0 10px 24px rgba(255,183,3,.25)}
+.nodecard.empty-slot{border-style:dashed;background:#fbfaff;color:var(--muted)}
+.nodecard.member{border-color:var(--purple);background:linear-gradient(160deg,#efeaff,#fff);box-shadow:0 8px 20px rgba(124,92,255,.18)}
+.nodecard .db{margin-top:5px}
+.nodecard .avatar{margin:0 auto 7px}.nodecard b{display:block;font-size:.9rem;overflow-wrap:anywhere}
+.crown{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:1.55rem;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.slotplus{width:46px;height:46px;margin:0 auto 7px;border-radius:50%;border:2px dashed #c9bfff;display:grid;place-items:center;font-size:1.4rem;color:var(--purple);background:#fff}
+.zoom{display:flex;gap:8px;align-items:center}.zoom button{width:44px;border:1.5px solid var(--line);background:#fff;border-radius:13px;font-weight:900;font-size:1.1rem}
+.legstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eeeaff}th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.tablewrap{overflow-x:auto}
+.checklist{display:grid;gap:10px}.checkitem{display:flex;gap:11px;align-items:flex-start;font-weight:800;font-size:.88rem;line-height:1.45}
+.checkitem i{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#e5f8ee;color:#0b6b3c}
+.checkitem.todo i{background:#fff3cf;color:#7a5200}
 .hidden{display:none!important}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#090d16;padding:10px;border-radius:10px;border:1px solid #1e293b;text-align:center}
-.gold{color:#fbbf24;font-weight:800}
-.muted{color:#94a3b8;font-size:12px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;font-size:13px}
+[id^="comm-"]{scroll-margin-top:92px}
+body.locked .bottomnav{display:none}
+body.locked main{padding-bottom:40px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.subnav button{flex:1 1 30%;border:1.5px solid var(--line);background:#fff;color:var(--deep);border-radius:14px;font-weight:900;font-size:.82rem;padding:0 8px}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quickgrid button{border:1.5px solid var(--line);background:linear-gradient(140deg,#efeaff,#e3f2ff);color:var(--deep);border-radius:18px;font-weight:900;padding:14px 8px;font-size:.95rem}
+.kycbadge{display:inline-flex;gap:6px;align-items:center;background:#fff3cf;border:1.5px solid #ffd970;color:#7a5200;border-radius:999px;padding:6px 11px;font-size:.75rem;font-weight:900}
+.lockedcard{background:linear-gradient(140deg,#2b1b63,#4b2fb3);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+.lockedcard p{opacity:.92;font-weight:800;font-size:.88rem;line-height:1.55}
+.lockedcard input{margin-top:12px;text-align:center;letter-spacing:.35em;font-size:1.1rem}
+.methodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.methodgrid button{border:1.5px solid var(--line);background:#fff;border-radius:15px;font-weight:900;color:var(--muted);padding:10px 4px;font-size:.82rem}
+.methodgrid button.on{background:var(--lav);border-color:var(--purple);color:var(--deep)}
+
+/* welcome-back entry */
+.entrybtn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border-radius:16px;padding:10px 16px;font-weight:900;font-size:1rem;line-height:1.25;min-height:60px;margin-top:4px}
+.entrybtn .eicon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:"Baloo 2";font-size:1.25rem}
+.entrybtn.gmail{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.entrybtn.gmail .eicon{background:#fff;border:1.5px solid var(--line);color:#ea4335}
+.entrybtn.pi-btn{background:linear-gradient(120deg,#5b35d6,#7c5cff);border:2px solid #5b35d6;color:#fff;box-shadow:0 8px 18px rgba(91,53,214,.28)}
+.entrybtn.pi-btn .eicon{background:rgba(255,255,255,.2);color:#fff}
+.entrybtn.primary{background:linear-gradient(120deg,var(--purple),var(--blue));border:2px solid transparent;color:#fff;box-shadow:0 8px 18px rgba(124,92,255,.3)}
+.entrybtn.primary .eicon{background:rgba(255,255,255,.22);color:#fff}
+.entrybtn.secondary-entry{background:#fff;border:2px solid #c9bfff;color:var(--deep)}
+.entrybtn.secondary-entry .eicon{background:var(--lav);color:var(--deep)}
+.entrybtn[aria-expanded="true"]{outline:3px solid #c9bfff;outline-offset:2px}
+.entrynote{font-size:.8rem;color:var(--muted);font-weight:800;line-height:1.45;margin:7px 4px 14px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.78rem;font-weight:900;margin:6px 0 12px}
+.divider::before,.divider::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.passwrap{position:relative}
+.passwrap input{padding-right:58px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;border:0;border-radius:12px;background:var(--lav);font-size:1.15rem;display:grid;place-items:center}
+.eye[aria-pressed="true"]{background:#d9ceff;box-shadow:inset 0 0 0 2px var(--purple)}
+.authcard h2{color:var(--deep);font-size:1.5rem}
+#loginCard,#registerCard,#profile-pihub,#profile-kyc{scroll-margin-top:92px}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(124,92,255,.55)}100%{box-shadow:0 0 0 14px rgba(124,92,255,0)}}
+.pulse{animation:pulseRing .7s ease 2}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+/* pi hub mini tree */
+.minitree{text-align:center;margin:16px auto 6px;max-width:420px}
+.minihead{display:inline-block;background:#fffaf0;border:2px solid var(--gold);border-radius:16px;padding:10px 18px;position:relative}
+.ministem{width:2px;height:20px;background:#b9aaff;margin:0 auto}
+.minibranch{display:flex;justify-content:center;gap:14px;position:relative;padding-top:18px}
+.minibranch::before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border-top:2px solid #b9aaff;border-left:2px solid #b9aaff;border-right:2px solid #b9aaff;border-radius:10px 10px 0 0}
+.minislot{flex:1;max-width:170px;background:#fbfaff;border:2px dashed #c9bfff;border-radius:16px;padding:12px 8px;color:var(--muted)}
+.minislot.filled{border-style:solid;border-color:var(--purple);background:linear-gradient(160deg,#efeaff,#fff);color:var(--ink)}
+.minichain{width:2px;height:16px;background:#b9aaff;margin:6px auto}
+.minichild{border:2px solid var(--blue);background:#eef7ff;border-radius:13px;padding:8px 6px}
+.modechips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.modechips .chip{flex:1}
+[dir=rtl] .menuitem{text-align:right}[dir=rtl] .drawer{left:auto;right:0;transform:translateX(105%)}[dir=rtl] .drawer.on{transform:none}
+/* KYC identity verification */
+.statuschips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.statuschip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:.74rem;font-weight:900}
+.statuschip.current{background:#fff3cf;border-color:#ffd970;color:#7a5200;box-shadow:0 0 0 2px #ffe9a8}
+.statuschip.verified{background:#e5f8ee;border-color:#a9e8c6;color:#0b6b3c}
+.statuschip.rejected{background:#fdecec;border-color:#f5b5b7;color:#9c1c20}
+.idgrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:560px){.idgrid{grid-template-columns:1fr 1fr}}
+.idbox{border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#fbfaff}
+.idbox.primary{border-color:#a9e8c6;background:#f3fdf7}
+.idbox h4{margin:0 0 9px;font-family:"Baloo 2";color:var(--deep);font-size:1rem}
+.idlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.87rem;font-weight:800;line-height:1.4}
+.idlist li{display:flex;gap:8px;align-items:flex-start}
+.idlist li::before{content:"🪪";flex:none}
+.verifiedbadge{display:flex;gap:12px;align-items:center;border:2px dashed #a9e8c6;background:#f3fdf7;border-radius:18px;padding:14px;margin-top:14px}
+.verifiedbadge .shield{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;border:2px solid #a9e8c6;display:grid;place-items:center;font-size:1.45rem}
+
+/* pi browser portion + dashboard back/daily */
+.backbtn{width:auto;padding:0 13px;border:0;border-radius:14px;background:#fff;color:var(--deep);font-weight:900;display:flex;align-items:center;gap:4px;flex:none}
+.backbtn.hidden{display:none}
+#piCard{border:2px solid #b9aaff;background:linear-gradient(180deg,#f3efff,#fff)}
+#piCard h2{color:#4b2fb3}
+.readonly-field{background:#efeaff;color:var(--deep);border-style:dashed}
+.daily-prominent{border:2px solid #ffd970;background:linear-gradient(150deg,#fffaf0,#eef7ff);box-shadow:0 10px 24px rgba(255,183,3,.16)}
+.refresh-note{background:#e5f8ee;border:1.5px solid #a9e8c6;border-radius:16px;padding:12px 14px;font-size:.86rem;font-weight:800;line-height:1.5;margin-bottom:14px}
+@media(max-width:480px){.backbtn{padding:0 9px;font-size:.85rem}.backbtn span{display:none}}
+/* points & coins economy */
+.earngrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:560px){.earngrid{grid-template-columns:1fr 1fr}}
+.earnbox{border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#fbfaff}
+.earnbox.goldbox{border-color:#ffd970;background:#fffaf0}
+.earnbox.bluebox{border-color:#bfe0ff;background:#f3faff}
+.earnbox h4{margin:0 0 8px;font-family:"Baloo 2";color:var(--deep);font-size:1.02rem}
+.earnlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem;font-weight:800;line-height:1.45}
+.earnlist li{display:flex;justify-content:space-between;gap:10px}
+.earnlist b{color:var(--deep);white-space:nowrap}
+.balancegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(min-width:620px){.balancegrid{grid-template-columns:repeat(4,1fr)}}
+.convertrow{display:flex;gap:8px;align-items:stretch;margin-top:10px}
+.convertrow input{flex:1;min-width:0}.convertrow button{flex:none;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:900;padding:0 16px}
+/* discreet private preview + Pi gate (preview only; removed/gated for users in live app) */
+[data-owner-only]{display:none!important}
+.private-preview{text-align:center;padding:6px 10px 2px}
+.private-preview button{background:none;border:0;color:#9a94bd;font-size:.72rem;font-weight:800;line-height:1.45;padding:8px 10px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#piGate{border:2px solid #b9aaff;background:linear-gradient(180deg,#f3efff,#fff)}
+#piGate h2{color:#4b2fb3}
+.simbox{border:1.5px dashed #c9bfff;background:#fbfaff;border-radius:16px;padding:13px 14px;margin-top:14px}
+/* $5 payout pilot */
+.payout-hero{border:2px solid #a9e8c6;background:linear-gradient(150deg,#f3fdf7,#eef7ff)}
+.rategrid{display:grid;gap:10px;margin:13px 0}
+@media(min-width:560px){.rategrid{grid-template-columns:repeat(3,1fr)}}
+.ratebox{border:1.5px solid #a9e8c6;background:#fff;border-radius:18px;padding:15px;text-align:center}
+.ratebox .big{font-family:"Baloo 2";font-size:1.55rem;color:#0b6b3c;line-height:1.1}
+.ratebox .sub{font-size:.8rem;color:var(--muted);font-weight:900;margin-top:4px;line-height:1.45}
+.poolgrid{display:grid;gap:8px;margin-top:11px}
+@media(min-width:560px){.poolgrid{grid-template-columns:1fr 1fr}}
+.poolbox{border:1.5px solid var(--line);background:#fbfaff;border-radius:15px;padding:12px 14px;font-weight:800;font-size:.88rem;line-height:1.5}
+.poolbox b{color:var(--deep)}
+.queuebox{border:1.5px dashed #b9aaff;background:#fbfaff;border-radius:16px;padding:13px 14px;margin-top:12px;font-size:.88rem;font-weight:800;line-height:1.55}
+/* welcome-back face: choices at the top, Pi vs non-Pi groups */
+#view-auth .hero{padding:16px 18px 14px}
+#view-auth .hero .globe{width:52px;height:52px;font-size:1.9rem;margin-bottom:6px}
+#view-auth .hero h1{font-size:1.7rem}
+.welcome-tagline{max-width:470px;margin:11px auto 3px;padding:11px 14px;border:1.5px solid #ffd970;border-radius:16px;background:linear-gradient(120deg,#fff8df,#fff 52%,#eef7ff);color:var(--deep);font-size:.94rem;font-weight:900;line-height:1.45;box-shadow:0 6px 16px rgba(75,47,179,.1)}
+@media(max-width:480px){.welcome-tagline{font-size:.88rem;padding:10px 11px}}
+.facegroup{display:flex;align-items:center;gap:8px;font-family:"Baloo 2";font-size:1.05rem;color:var(--deep);margin:2px 0 9px}
+.facegroup .gicon{width:32px;height:32px;border-radius:50%;background:#5b35d6;color:#fff;display:grid;place-items:center;font-size:1rem;flex:none}
+.facegroup.nonpi{margin-top:4px}
+.facegroup.nonpi .gicon{background:var(--lav);color:var(--deep)}
+.pichoice{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+@media(max-width:400px){.pichoice{grid-template-columns:1fr}}
+.pichoice button{border-radius:15px;font-weight:900;font-size:.95rem;padding:10px 8px;line-height:1.3;min-height:56px}
+.pichoice .reg{background:linear-gradient(120deg,#5b35d6,#7c5cff);border:2px solid #5b35d6;color:#fff}
+.pichoice .log{background:#fff;border:2px solid #b9aaff;color:#4b2fb3}
+
+/* menu Profile (inside top-left hamburger) */
+.drawer{width:min(380px,94vw)}
+.drawerhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.drawerhead h2{color:var(--deep);font-size:1.45rem;flex:1}
+.profilerows{display:grid;gap:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin:14px 0}
+.prow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;border-bottom:1px solid #eeeaff;background:#fff;padding:12px 13px;font-weight:900;color:var(--ink);min-height:56px}
+.prow:last-child{border-bottom:0}
+.prow i{width:38px;height:38px;border-radius:12px;background:var(--lav);display:grid;place-items:center;font-style:normal;flex:none}
+.prow .plabel{display:block;font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.prow .pval{display:block;font-size:.98rem;overflow-wrap:anywhere;line-height:1.3}
+.prow .pval small{color:var(--muted);font-weight:800}
+.prow .chev{margin-left:auto;color:#aaa;flex:none}
+.prow.static{cursor:default}
+.menu-section{font-family:"Baloo 2";color:var(--deep);font-size:1.05rem;margin:18px 2px 8px}
+.kyc-mini{border:1.5px solid #ffd970;background:#fffaf0;border-radius:18px;padding:14px;margin:12px 0}
+.kyc-verified-example{display:flex;gap:10px;align-items:center;border:2px dashed #a9e8c6;background:#f3fdf7;border-radius:15px;padding:11px 12px;margin-top:11px;font-weight:900;color:#0b6b3c;line-height:1.4}
+.dangerbtn{color:#b42318!important}
+.dangerbtn i{background:#fdecec!important}
+.admin-secret-entry{background:linear-gradient(140deg,#2b1b63,#4b2fb3)!important;color:#fff!important;border-radius:16px;margin-top:8px}
+.admin-secret-entry small{color:#ddd3ff!important}
+.admin-secret-entry i{background:rgba(255,255,255,.18)!important}
+.gentable td b{color:var(--deep)}
+.fundgrid{display:grid;gap:9px;margin:12px 0}
+@media(min-width:560px){.fundgrid{grid-template-columns:repeat(3,1fr)}}
+.fundbox{border:1.5px solid var(--line);background:#fbfaff;border-radius:16px;padding:13px;text-align:center}
+.fundbox .pct{font-family:"Baloo 2";font-size:1.7rem;color:var(--deep);line-height:1}
+details.card summary{cursor:pointer;font-family:"Baloo 2";color:var(--deep);font-size:1.15rem;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"  ▾";color:var(--purple)}
+
+/* eye icon (mata): clearly visible in the Welcome Back hero corner, no label.
+   It opens ONLY the secret-code prompt; Admin content stays locked/unrendered. */
+#authHero{position:relative}
+.secret-access{position:absolute;top:10px;right:10px;z-index:3}
+.secret-access button{width:52px;height:52px;min-height:52px;border-radius:50%;border:2.5px solid var(--purple);background:#fff;color:var(--deep);display:grid;place-items:center;padding:0;box-shadow:0 6px 16px rgba(75,47,179,.28)}
+.secret-access button:active{transform:scale(.95)}
+.secret-access button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.secret-access svg{width:31px;height:31px;display:block}
+#adminError{min-height:1.4em;color:#ffd970;font-weight:900;font-size:.86rem;line-height:1.45;margin-top:10px}
+#adminModal input:disabled,#adminModal button:disabled{opacity:.55}
+/* owner's bonus draw + social follow */
+#bonusDraw{scroll-margin-top:92px}
+.bonuscard{border:2px solid #ffd970;background:linear-gradient(150deg,#fffaf0,#fdf2f8)}
+.socialgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+@media(max-width:560px){.socialgrid{grid-template-columns:1fr}}
+.socialbtn{display:flex;align-items:center;gap:11px;border:0;border-radius:16px;color:#fff;font-weight:900;text-align:left;padding:11px 14px;min-height:58px;width:100%}
+.socialbtn .sicon{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-family:"Baloo 2";font-size:1.15rem;line-height:1}
+.socialbtn small{display:block;font-weight:800;opacity:.92;font-size:.72rem;margin-top:1px}
+.socialbtn.fb{background:#1877f2}.socialbtn.tt{background:#141414}.socialbtn.yt{background:#e62117}.socialbtn.tw{background:#0f1419}.socialbtn.tg{background:#229ed9}
+@media(min-width:561px){.socialgrid .socialbtn:last-child{grid-column:span 2}}
+/* private owner Pi Developer Portal readiness (Admin only) */
+#piReadiness{scroll-margin-top:92px;border:2px solid #b9aaff;background:linear-gradient(180deg,#f6f2ff,#fff)}
+.readygroups{display:grid;gap:12px;margin-top:14px}
+@media(min-width:620px){.readygroups{grid-template-columns:1fr 1fr}.readygroups .wide{grid-column:span 2}}
+.readygroup{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:#fff;min-width:0}
+.readygroup h4{margin:0 0 4px;font-family:"Baloo 2";color:var(--deep);font-size:1.05rem;line-height:1.2}
+.readygroup .checklist{margin-top:11px}
+.readygroup .checkitem{font-size:.85rem}
+.readygroup .checkitem i{background:#fff3cf;color:#7a5200}
+.readygroup .checkitem.owner i{background:#fdecec;color:#9c1c20}
+.readygroup .checkitem.wait i{background:#efeaff;color:var(--deep)}
+.readystatus{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 8px;font-size:.68rem;font-weight:900;white-space:nowrap;vertical-align:middle}
+.readystatus.prep{background:#eef7ff;color:#075e9e;border:1px solid #bfe0ff}
+.readystatus.owner{background:#fdecec;color:#9c1c20;border:1px solid #f5b5b7}
+.readystatus.rebuild{background:#fff3cf;color:#7a5200;border:1px solid #ffd970}
+.readystatus.wait{background:#efeaff;color:var(--deep);border:1px solid #cfc2ff}
+.stepgrid{display:grid;gap:8px;margin-top:11px}
+@media(min-width:560px){.stepgrid{grid-template-columns:1fr 1fr}}
+.steprow{display:flex;gap:10px;align-items:flex-start;border:1.5px dashed #cfc2ff;border-radius:14px;padding:11px 12px;background:#fbfaff;font-size:.84rem;font-weight:800;line-height:1.45}
+.steprow b{flex:none;width:30px;height:30px;border-radius:50%;background:#5b35d6;color:#fff;display:grid;place-items:center;font-family:"Baloo 2"}
+/* private owner Pi Hub contents preview (Admin only; simulation, no payments) */
+#piHubContents{scroll-margin-top:92px;border:2px solid #b9aaff;background:linear-gradient(180deg,#f6f2ff,#fff)}
+.hubtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+@media(max-width:520px){.hubtiles{grid-template-columns:1fr}}
+.hubtile{border:1.5px solid var(--line);background:#fbfaff;border-radius:16px;padding:13px;text-align:center}
+.hubtile .hic{font-size:1.7rem;line-height:1}
+.hubtile b{display:block;font-family:"Baloo 2";color:var(--deep);margin-top:5px}
+.hubtile p{font-size:.78rem;color:var(--muted);font-weight:800;line-height:1.45;margin-top:3px}
+.hubcols{display:grid;gap:12px;margin-top:14px}
+@media(min-width:620px){.hubcols{grid-template-columns:1fr 1fr}}
+.hubcol{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:#fff;min-width:0}
+.hubcol.current{border-color:#f5b5b7;background:#fffafa}
+.hubcol.safe{border-color:#a9e8c6;background:#f7fdf9}
+.hubcol h4{margin:0 0 4px;font-family:"Baloo 2";color:var(--deep);font-size:1.08rem;line-height:1.2}
+.hubsec{font-family:"Baloo 2";color:var(--deep);margin:15px 0 7px;font-size:1rem}
+.hubitem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eeeaff}
+.hubitem:last-child{border-bottom:0}
+.hubitem .hic{width:42px;height:42px;flex:none;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:1.25rem}
+.hubitem .hmain{flex:1;min-width:0}
+.hubitem .hmain b{display:block;line-height:1.3}
+.hubitem .hmain p{font-size:.8rem;color:var(--muted);font-weight:800;line-height:1.45}
+.payoff{flex:none;border:1.5px dashed #c9bfff;background:#f3efff;color:#6b6590;border-radius:999px;padding:0 12px;font-weight:900;font-size:.78rem;cursor:not-allowed}
+@media(max-width:480px){.hubitem{align-items:flex-start}.payoff{padding:0 9px}}
+/* Pi Hub services & daily-return roadmap */
+#piHubServices{scroll-margin-top:92px;margin-top:16px;border-top:2px dashed #cfc2ff;padding-top:18px}
+.svcgrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:620px){.svcgrid{grid-template-columns:1fr 1fr}.svcgrid.three{grid-template-columns:repeat(3,1fr)}}
+.svcbox{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:#fff;min-width:0}
+.svcbox.planned{border-color:#bfe0ff;background:linear-gradient(160deg,#f3faff,#fff)}
+.svcbox .sic{font-size:1.9rem;line-height:1}
+.svcbox h5{margin:7px 0 5px;font-family:"Baloo 2";color:var(--deep);font-size:1.08rem;line-height:1.2}
+.svcbox p{font-size:.85rem;color:var(--muted);font-weight:800;line-height:1.55}
+.svcbox .payoff{margin-top:12px;width:100%;min-height:46px;white-space:normal;line-height:1.3}
+.dailygrid{display:grid;gap:9px;margin-top:12px}
+@media(min-width:620px){.dailygrid{grid-template-columns:1fr 1fr}}
+.dailyitem{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:13px;background:#fbfaff;min-width:0}
+.dailyitem .dic{width:42px;height:42px;flex:none;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:1.25rem}
+.dailyitem b{display:block;line-height:1.3}
+.dailyitem p{font-size:.82rem;color:var(--muted);font-weight:800;line-height:1.5;margin-top:2px}
+.phasegrid{display:grid;gap:9px;margin-top:12px}
+@media(min-width:620px){.phasegrid{grid-template-columns:repeat(3,1fr)}}
+.phasebox{border:1.5px dashed #cfc2ff;border-radius:16px;padding:13px;background:#fbfaff;font-size:.85rem;font-weight:800;line-height:1.55}
+.phasebox b{color:var(--deep);font-family:"Baloo 2";display:block;margin-bottom:4px}
+/* monetization placement map (Admin) + public Featured Bonus Offers */
+#monetizationMap,#featuredOffers{scroll-margin-top:92px}
+#monetizationMap{border:2px solid #ffd970;background:linear-gradient(180deg,#fffaf0,#fff)}
+#featuredOffers{border:2px solid #a9e8c6;background:linear-gradient(150deg,#f3fdf7,#eef7ff)}
+.admap{display:grid;gap:10px;margin-top:13px}
+@media(min-width:620px){.admap{grid-template-columns:1fr 1fr}.admap .wide{grid-column:span 2}}
+.adslot{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:#fff;min-width:0}
+.adslot .num{width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;margin-bottom:8px}
+.adslot h4{margin:0 0 5px;font-family:"Baloo 2";color:var(--deep);font-size:1.05rem;line-height:1.2}
+.adslot p{font-size:.85rem;color:var(--muted);font-weight:800;line-height:1.55}
+.adslot .cap{display:inline-block;margin-top:9px;background:var(--sky);color:#075e9e;border:1px solid #bfe0ff;border-radius:999px;padding:3px 9px;font-size:.7rem;font-weight:900}
+.offergrid{display:grid;gap:9px;margin-top:12px}
+@media(min-width:620px){.offergrid{grid-template-columns:repeat(3,1fr)}}
+.offerbox{border:1.5px solid #a9e8c6;background:#fff;border-radius:16px;padding:13px;font-size:.86rem;font-weight:800;line-height:1.5}
+.offerbox b{color:#0b6b3c;font-family:"Baloo 2";display:block;margin-bottom:3px}
 </style>
 </head>
-<body>
-<div class="header">
-  <div><div class="logo">⚔️ WORLD COUNTRY BATTLE</div><span class="badge">PI SDK + WEB3</span></div>
-  <div style="display:flex;gap:6px;align-items:center">
-    <select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:5px 8px;margin:0;font-size:12px"><option value="en">🇺🇸 EN</option><option value="tl">🇵🇭 PH/BIS</option><option value="ar">🇸🇦 AR</option><option value="es">🇪🇸 ES</option><option value="hi">🇮🇳 HI</option><option value="id">🇮🇩 ID</option></select>
-    <button id="menuBtn" class="menu-btn hidden" onclick="toggleDrawer()" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:6px 10px;border-radius:8px;font-size:16px">☰</button>
+<body class="locked">
+<div class="app" id="app">
+<header class="topbar">
+  <div class="toprow">
+    <button class="iconbtn hidden" id="menuBtn" aria-label="Open menu — Profile">☰</button>
+    <button class="backbtn hidden" id="backBtn" aria-label="Back to previous page">← <span>Back</span></button>
+    <div class="logo"><div class="globe" aria-hidden="true">🌍</div><div><b>World Country Battle</b><span>Play • Invite • Earn</span></div></div>
+    <button class="translate" id="translateBtn">🌐 <span data-t="translate">Translate</span></button>
   </div>
-</div>
-  <div id="drawer" class="drawer">
-  <h3 class="gold" style="margin-bottom:15px">⚔️ WCB MENU</h3>
-  <div class="row" onclick="nav('games');toggleDrawer()">🎮 4 Mini-Games</div>
-  <div class="row" onclick="nav('community');toggleDrawer()">🌐 Binary & Referral</div>
-  <div class="row" onclick="nav('rankings');toggleDrawer()">🏆 Top 10 Leaderboards</div>
-  <div class="row" onclick="nav('wallet');toggleDrawer()">💰 Payouts & Rules</div>
-  <div class="row" onclick="checkPiStatus();toggleDrawer()">✅ Pi SDK Status</div>
-      <button class="btn" style="background:#dc2626" onclick="logoutUser()">🚪 Logout</button>
-</div>
-<div id="authSection" class="card">
-  <h2 id="tWelcome" class="gold" style="text-align:center">🐉⚔️🌍 WELCOME!</h2>
-  <p id="tSub" class="muted" style="text-align:center;margin-bottom:12px">Real Identity • 1 Device • Play & Earn</p>
-  <div id="loginBox">
-    <input id="loginEmail" type="text" placeholder="Username (@player) or Email">
-        <div style="position:relative"><input id="loginPass" type="password" placeholder="Password"><span onclick="toggleEye('loginPass')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
-    <button id="tLoginBtn" class="btn" onclick="loginUser()">🔐 LOG IN</button>
-    <button class="btn" style="background:#fff;color:#111" onclick="loginGoogle()">🌐 Continue with Google / Gmail</button>
-    <button class="btn btn-blue" onclick="loginPi()">π Continue with Pi Network</button>
-    <p onclick="forgotPassword()" style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px;cursor:pointer">Forgot Password?</p>
-    <p id="tNoAcc" onclick="toggleAuth(true)" style="text-align:center;color:#fbbf24;font-size:13px;margin-top:10px;cursor:pointer">No account? Create Account (+250 PTS)</p>
+</header>
+
+<main>
+<!-- ============ AUTH ============ -->
+<section class="view on" id="view-auth">
+  <div class="card hero" id="authHero">
+    <div class="secret-access" id="secretAccessWrap"><button type="button" id="secretAccessBtn" aria-label="👁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></button></div>
+    <div class="globe">🌍</div>
+    <p class="tiny" style="letter-spacing:.1em;text-transform:uppercase">World Country Battle · Play · Invite · Earn</p>
+    <h1 data-t="welcome" style="margin-top:6px">Welcome back!</h1>
+    <p class="welcome-tagline">🎮 Play &amp; Earn · Invite Friends · 📻 While playing, listen to your favorite songs on the radio!</p>
   </div>
-    <div id="regBox" class="hidden">
-    <input id="regName" type="text" placeholder="Real Full Name (Required for Payout)">
-    <input id="regUser" type="text" placeholder="Username (e.g. player123)">
-    <input id="regEmail" type="email" placeholder="Gmail / Email Address">
-    <div style="position:relative"><input id="regPass" type="password" placeholder="Create Password"><span onclick="toggleEye('regPass')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
-    <div style="position:relative"><input id="regPass2" type="password" placeholder="Confirm Password"><span onclick="toggleEye('regPass2')" style="position:absolute;right:12px;top:14px;cursor:pointer;font-size:18px">👁️</span></div>
-    <select id="regCountry"><option value="">-- Select Your Country (All Nations) --</option></select>
-          <input id="regRef" type="text" value="cheroy13" placeholder="Sponsor / Upline Username">
-    <button id="tRegBtn" class="btn btn-green" onclick="registerUser()">🚀 REGISTER (+250 PTS)</button>
-      
-<p onclick="toggleAuth(false)" style="text-align:center;color:#94a3b8;font-size:13px;margin-top:10px;cursor:pointer">Already have an account? <b>Log In</b></p>
-</div>
-</div>
-<div id="appSection" class="hidden">
-<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-<div><b id="uiUser" class="gold">@player</b><div id="uiCountry" class="muted">🌍</div></div>
-<div style="text-align:right"><div class="gold"><span id="uiPts">0</span> PTS</div><div class="muted">🪙 <span id="uiCoins">0</span> COINS</div></div>
-</div>
-<div id="tab-games">
+
+  <div class="card" id="entryCard">
+    <div class="facegroup"><span class="gicon" aria-hidden="true">π</span><span>For Pi Network users</span></div>
+    <button type="button" class="entrybtn pi-btn" id="entryPi" aria-expanded="false" aria-controls="piGate"><span class="eicon" aria-hidden="true">π</span><span>Continue with Pi Browser</span></button>
+    <p class="entrynote">Pi users open World Country Battle <b>inside Pi Browser</b>. The Pi <b>Register / Create Account</b> and <b>Log In</b> are <b>inside Pi Browser only</b> — they are <b>not on this public Welcome Back face</b>.</p>
+    <div class="divider" aria-hidden="true">• • •</div>
+    <div class="facegroup nonpi"><span class="gicon" aria-hidden="true">🌍</span><span>Welcome Back — for non-Pi users only</span></div>
+    <p class="entrynote" style="margin-top:0">The <b>Register / Create Account</b> and <b>Log In</b> on this face are for <b>non-Pi users only</b>.</p>
+    <button type="button" class="entrybtn primary" id="entryRegister" aria-expanded="false" aria-controls="registerCard"><span class="eicon" aria-hidden="true">📝</span><span data-t="register">Register / Create Account</span></button>
+    <p class="entrynote">New users only — existing accounts do not register again.</p>
+    <button type="button" class="entrybtn secondary-entry" id="entryLogin" aria-expanded="false" aria-controls="loginCard" style="margin-top:4px"><span class="eicon" aria-hidden="true">🔐</span><span data-t="login">Log In</span></button>
+    <p class="entrynote">Already have an account? Log in here.</p>
+    <button type="button" class="entrybtn gmail" id="entryGmail" style="margin-top:4px"><span class="eicon" aria-hidden="true">G</span><span>Continue with Gmail</span></button>
+    <p class="entrynote" style="margin-bottom:2px">For already registered/linked accounts only. New users must register first.</p>
+  </div>
+
+
+  <div class="card authcard" id="piGate" hidden>
+    <span class="pill" style="background:#5b35d6;color:#fff;border-color:#5b35d6">π Continue with Pi Browser — For Pi Network Users</span>
+    <h2 style="margin-top:11px">Open World Country Battle inside Pi Browser</h2>
+    <p class="small" style="margin-top:6px;line-height:1.6">You are <b>outside Pi Browser</b>, so the Pi log-in cannot open here. Pi Network users: open the <b>Pi Browser</b> app, then open <b>World Country Battle</b> inside Pi Browser and tap <b>Continue with Pi Browser</b> there.</p>
+    <div class="notice" style="margin-top:12px">π <b>Inside Pi Browser only:</b> that is where Pi users will see their own <b>Register / Create Account</b> and <b>Log In</b>. Those Pi forms are <b>not part of this public Welcome Back face</b> — the Register and Log In visible here are for <b>non-Pi users only</b>.</div>
+  </div>
+
+  <div class="card authcard" id="piCard" hidden>
+    <button type="button" class="linkbtn" id="piBackBtn" style="padding-left:0">← Back to public Welcome Back face (private preview only)</button>
+    <div style="margin-top:6px">
+    <span class="pill" style="background:#5b35d6;color:#fff;border-color:#5b35d6">π Inside Pi Browser only · For Pi Network Users</span>
+    <span class="pill gold">Simulation — not live yet</span>
+    </div>
+    <p class="hint" style="margin-top:9px">This Pi Register / Log In portion is <b>not part of the public Welcome Back face</b>. Pi users see it only after opening World Country Battle inside Pi Browser.</p>
+    <div class="notice warn" style="margin-top:12px">⚠️ <b>Simulation only — not live yet.</b> In the live app, this Pi Welcome Back / register portion is seen <b>only inside Pi Browser</b>, after <b>Pi Developer Portal registration</b> + <b>Pi SDK authentication</b>. Because that registration is not done yet, Pi users cannot see this portion yet.</div>
+    <h2 style="margin-top:14px">Welcome Back to World Country Battle</h2>
+    <p class="small" style="margin-top:6px;line-height:1.55">This portion is seen <b>only in Pi Browser, for Pi Network users</b>. After log-in, Pi users see the <b>same Dashboard</b> as non-Pi users — Daily Tasks, Games, Community, Leaderboards and Wallet.</p>
+    <div class="pichoice">
+      <button type="button" class="reg" id="piChoiceRegister">📝 Register / Create Account</button>
+      <button type="button" class="log" id="piChoiceLogin">🔐 Log In</button>
+    </div>
+    <p class="entrynote" style="text-align:center">New Pi user? Register / Create Account. Already have an account? Log In.</p>
+    <p class="hint" style="font-size:.88rem;margin-top:10px">Don&#39;t have an account? <button type="button" class="linkbtn" id="piGoRegister">Click to register</button></p>
+    <div class="notice" style="margin-top:10px">π <b>Already a linked Pi user?</b> Log in below — you go <b>straight to the same dashboard, no new account</b> and no duplicate binary tree. <button type="button" class="btn secondary" id="piLinkedBtn" style="margin-top:10px">π Already linked — go to Dashboard →</button></div>
+    <h3 id="piRegisterHeading" style="color:var(--deep);margin-top:20px;font-size:1.25rem;scroll-margin-top:92px">Register / Create Account — Pi Account</h3>
+    <form id="piRegisterForm" novalidate>
+      <label for="piUsername">Pi Username / Account</label>
+      <input id="piUsername" class="readonly-field" readonly placeholder="From Pi authentication" aria-describedby="piUsernameHint">
+      <p class="hint" id="piUsernameHint">Filled automatically from Pi authentication in Pi Browser (read-only) — you do not type or change your Pi username here.</p>
+      <label for="piFullName">Full Name (as shown on valid ID)</label>
+      <input id="piFullName" autocomplete="name" placeholder="Your full name">
+      <label for="piEmail">Email Address</label>
+      <input id="piEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <p class="hint">One email per account — used for password recovery.</p>
+      <label for="piPass">Password</label>
+      <div class="passwrap"><input id="piPass" type="password" autocomplete="new-password" placeholder="Min. 8 characters"><button type="button" class="eye" data-eye="piPass" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <label for="piPass2">Rewrite Password</label>
+      <div class="passwrap"><input id="piPass2" type="password" autocomplete="new-password" placeholder="Rewrite your password"><button type="button" class="eye" data-eye="piPass2" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <p class="hint" id="piPassHint"></p>
+      <label for="piInviter">Who invited you? / Referral Code</label>
+      <input id="piInviter" autocomplete="off" placeholder="Enter your inviter's code">
+      <p class="hint">If someone invited you, enter <b>that person&#39;s code</b>. <b>No referral code? You may enter cheroy13.</b> If you leave this blank, <b>cheroy13</b> will be used as your sponsor.</p>
+      <p class="hint" id="piFormError" style="color:var(--red);font-weight:900"></p>
+      <button class="btn pi" type="submit" style="margin-top:8px">CREATE ACCOUNT</button>
+    </form>
+    <div class="divider" style="margin-top:22px">Already registered? Log In</div>
+    <h3 id="piLoginHeading" style="color:var(--deep);font-size:1.25rem;scroll-margin-top:92px">Log In</h3>
+    <form id="piLoginForm">
+      <label for="piLoginId">Username / Email or Pi Username</label>
+      <input id="piLoginId" autocomplete="username" placeholder="Your username or email">
+      <label for="piLoginPass">Password</label>
+      <div class="passwrap"><input id="piLoginPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" data-eye="piLoginPass" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <div style="text-align:right"><button type="button" class="linkbtn" data-toast="Forgot-password email will be connected to the secure database in the rebuild.">Forgot Password?</button></div>
+      <button class="btn pi" type="submit">Log In</button>
+      <p class="hint" style="text-align:center;margin-top:12px">Don&#39;t have an account? <button type="button" class="linkbtn" id="piGoRegister2">Click to register</button></p>
+    </form>
+  </div>
+
+  <div class="card authcard" id="loginCard" hidden>
+    <span class="pill">🔐 For non-Pi users</span>
+    <h2 style="margin-top:10px">Log In</h2>
+    <form id="loginForm">
+      <label for="loginId">Username or Email</label>
+      <input id="loginId" autocomplete="username" placeholder="Your username or email">
+      <label for="loginPass">Password</label>
+      <div class="passwrap"><input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" data-eye="loginPass" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <div style="text-align:right"><button type="button" class="linkbtn" data-toast="Forgot-password email will be connected to the secure database in the rebuild.">Forgot Password?</button></div>
+      <button class="btn" type="submit" data-t="login">Log In</button>
+      <p class="hint" style="text-align:center;margin-top:12px">Don&#39;t have an account? <button type="button" class="linkbtn" id="goRegister">Sign up / Register</button></p>
+    </form>
+  </div>
+
+  <div class="card authcard" id="registerCard" hidden>
+    <span class="pill">🔐 For non-Pi users</span>
+    <h2 style="margin-top:10px">Register / Create Account</h2>
+    <p class="small" style="margin-top:5px">Non-Pi registration — please include your <b>Email Address</b> below.</p>
+    <form id="registerForm" novalidate>
+      <label for="fullName">Real Name (As shown on valid ID)</label>
+      <input id="fullName" autocomplete="name" placeholder="Your real name">
+      <label for="username">Create Username</label>
+      <input id="username" autocomplete="username" placeholder="unique_username">
+      <p class="hint">Must be unique — one name per user.</p>
+      <label for="email">Email Address</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <p class="hint">One email per account. Used for password recovery and Continue with Gmail after you register.</p>
+      <label for="pass">Create Password</label>
+      <div class="passwrap"><input id="pass" type="password" autocomplete="new-password" placeholder="Min. 8 characters"><button type="button" class="eye" data-eye="pass" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <label for="pass2">Rewrite Password</label>
+      <div class="passwrap"><input id="pass2" type="password" autocomplete="new-password" placeholder="Rewrite your password"><button type="button" class="eye" data-eye="pass2" aria-label="Show password" aria-pressed="false">👁️</button></div>
+      <p class="hint" id="passHint"></p>
+      <label for="country">Country</label>
+      <select id="country">
+        <option value="PH">🇵🇭 Philippines</option><option value="US">🇺🇸 United States</option>
+        <option value="ID">🇮🇩 Indonesia</option><option value="IN">🇮🇳 India</option>
+        <option value="NG">🇳🇬 Nigeria</option><option value="BR">🇧🇷 Brazil</option>
+        <option value="MX">🇲🇽 Mexico</option><option value="ES">🇪🇸 Spain</option>
+        <option value="FR">🇫🇷 France</option><option value="AE">🇦🇪 United Arab Emirates</option>
+        <option value="OTHER">🌍 Other country…</option>
+      </select>
+      <p class="hint">Your flag shows beside your username in Community and leaderboards.</p>
+      <label for="inviter">Who invited you? / Referral Code</label>
+      <input id="inviter" autocomplete="off" placeholder="Enter your inviter's code">
+      <p class="hint">If someone invited you, enter <b>that person&#39;s code</b>. <b>No referral code? You may enter cheroy13.</b> If you leave this blank, <b>cheroy13</b> will be used as your sponsor.</p>
+      <label class="check"><input type="checkbox" id="terms"><span>I agree to the Terms &amp; Rules: <b>1 user, 1 name, 1 device</b>. Duplicate or dummy accounts do not qualify for prizes.</span></label>
+      <p class="hint" id="formError" style="color:var(--red);font-weight:900"></p>
+      <button class="btn" type="submit">Confirm</button>
+      <p class="hint" style="text-align:center;margin-top:12px">Already registered? <button type="button" class="linkbtn" id="goLogin">Log In</button></p>
+    </form>
+  </div>
+
+  <div class="card" id="howJoining">
+    <h3 style="color:var(--deep)">How joining works</h3>
+    <div class="rules">
+      <div class="rule"><i>π</i><span><b>Pi Network users:</b> tap <b>Continue with Pi Browser</b> and open World Country Battle <b>inside Pi Browser</b> — only there will you see the Pi <b>Register / Create Account</b> and <b>Log In</b>. The Register and Log In on this public face are for <b>non-Pi users only</b>.</span></div>
+      <div class="rule"><i>🔐</i><span><b>Already have an account?</b> Log in — do not register again. Existing accounts are preserved.</span></div>
+      <div class="rule"><i>1️⃣</i><span><b>New users:</b> register with your real name, a unique username and email. At <b>Who invited you? / Referral Code</b>, enter your inviter&#39;s code — <b>no referral code? You may enter cheroy13</b> (or leave it blank and cheroy13 will be your sponsor).</span></div>
+      <div class="rule"><i>2️⃣</i><span>You are placed in the binary tree under your sponsor, on the Left or Right leg. Pi and non-Pi users share the <b>same tree</b>.</span></div>
+      <div class="rule"><i>3️⃣</i><span><b>Newly invited users:</b> check in on <b>30 successive days</b> to become qualified. Until then, <b>no qualified-invite or Binary Points are credited</b> for that invite. You may still play and earn normal gameplay Points.</span></div>
+      <div class="rule"><i>4️⃣</i><span>Play the games, finish daily tasks, and invite friends with your own link. Daily check-in gives <b>+100 Points</b> for the check-in itself; watching ads is <b>not required</b> to earn it.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home">
+  <div class="sectionhead"><div><h2>Dashboard</h2><p>Tap ☰ Menu (top-left) to open your Profile.</p></div><span class="pill auto" id="modeBadge">⭐ Dashboard</span></div>
+  <div class="card daily-prominent" id="dailyTasks">
+    <div class="row"><div><h3 style="color:var(--deep)">📅 Daily Login / Check-in &amp; Daily Tasks</h3><p class="small"><b>For all users, every day.</b> Check-in itself gives <b>+100 Points</b>. Ads may appear around check-in, passive and frequency-capped — <b>never in the middle of a game</b> and <b>not required</b> to earn your check-in Points.</p></div><span class="pill auto">Today</span></div>
+    <div style="margin-top:8px">
+      <div class="task"><i>📅</i><div style="flex:1"><b>Daily check-in · +100 Points</b><p class="small">For Pi and non-Pi users · no forced ad watching · no Points for ad views or clicks</p></div><button class="follow" data-toast="Daily check-in: +100 Points. Watching or clicking ads is not required and gives no Points.">Check in</button></div>
+      <div class="task"><i>🎮</i><div style="flex:1"><b>Play 3 games · +30 Points</b><p class="small">Gameplay task · daily tasks give 10–50 Points each</p></div><span class="pill">0 / 3</span></div>
+      <div class="task"><i>🏆</i><div style="flex:1"><b>Win 1 level · +20 Points</b><p class="small">Level clear +20 · 3-star bonus +10 · Boss win +50</p></div><span class="pill">0 / 1</span></div>
+    </div>
+    <div class="notice" style="margin-top:13px">🏅 <b>Newly invited users — 30-day qualification:</b> check in on <b>30 successive days</b> to become qualified. Before qualification, the invite earns <b>no qualified-invite Points and no Binary Points</b>. New users may still play and earn normal check-in/gameplay Points; only the qualified-invite credit waits until Day 30 + KYC + fraud review.</div>
+  </div>
+
+  <div class="card" id="featuredOffers">
+    <div class="row"><div><h3 style="color:#0b6b3c;font-size:1.3rem">🎁 Featured Bonus Offers</h3>
+    <p class="small" style="margin-top:4px;line-height:1.55"><b>Optional only — not required.</b> This separate offers page may show up to <b>10 optional offers per day</b>, only where the offer provider&#39;s terms allow rewards and only after <b>verified completion</b>. It is <b>not</b> a forced “watch ads 10× daily” task.</p></div><span class="pill green auto">Optional · Max 10/day</span></div>
+    <div class="offergrid">
+      <div class="offerbox"><b>✅ Your choice</b>Open offers only if you want to. Skipping them does not block check-in, games, qualification or daily tasks.</div>
+      <div class="offerbox"><b>🧾 Verified completion</b>Any bonus is credited only when the provider verifies completion under its terms — never for random ad clicks.</div>
+      <div class="offerbox"><b>📺 Separate from ads</b>Ordinary ads around menus/check-in are passive and capped. No Points are given for viewing or clicking them.</div>
+    </div>
+    <button type="button" class="btn secondary" style="margin-top:13px" data-toast="Featured Bonus Offers are optional — maximum 10 per day, never required.">View Featured Bonus Offers →</button>
+    <p class="hint" style="margin-top:9px">Available offers will appear here when they open.</p>
+  </div>
+
+  <div class="card" id="inviteFriends">
+    <div class="row"><div><h3 style="color:var(--deep)">👥 Invite Friends</h3><p class="small" style="margin-top:4px;line-height:1.55">Optional — invite anytime, not a daily task. No penalty if you cannot invite today.</p></div><span class="pill gold auto">+500 Points</span></div>
+    <div class="notice warn" style="margin-top:13px">📌 <b>Note:</b> Please <b>invite friends to earn more Points</b> — each <b>qualified invite = +500 Invite Points</b> (after KYC + 30 successive check-ins + fraud review). Inviting also helps our community grow: <b>withdrawals will open when we reach 50,000 active users</b> and a funded payout pool is published.</div>
+    <div class="copybox" style="margin-top:13px"><input id="inviteLinkDash" readonly value="https://cheryllcampz1380-tech.github.io/?ref=cheroy13" aria-label="Your invite link"><button type="button" id="copyBtnDash">Copy invite link</button></div>
+  </div>
+
+  <div class="card bonuscard" id="bonusDraw">
+    <div class="row"><div><h3 style="color:var(--deep);font-size:1.3rem">🎁 Bonus Draw (Bunot-Bunot)</h3>
+    <p class="small" style="margin-top:4px;line-height:1.55">From time to time, a <b>bonus draw opens inside the app</b> as a thank-you to our users: <b>10 active users</b> will be drawn as winners.</p></div><span class="pill gold auto">🏆 10 winners</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:11px">
+      <span class="pill gold">⏳ Not open yet — watch for the announcement here</span>
+      <span class="pill green">🎟️ Free for eligible active users</span>
+      <span class="pill green">🛡️ No entry fee — ever</span>
+    </div>
+    <div class="rules">
+      <div class="rule"><i>💰</i><span><b>Prize announced first:</b> a draw opens only after its prize budget is set aside. Only the <b>prize, draw date, eligibility and rules</b> are published here before the draw — never promised before the prize is ready.</span></div>
+      <div class="rule"><i>🟢</i><span><b>Who can win:</b> eligible <b>active users</b> — KYC Verified ✅, active in the app during the published eligibility period, <b>1 user, 1 name, 1 device</b>. Dummy or duplicate accounts are excluded, so all 10 winner places stay for real users.</span></div>
+      <div class="rule"><i>🎲</i><span><b>Fair bunot:</b> the <b>10 winners are drawn at random</b> from the eligible-user snapshot. Winners are <b>announced here in the app</b> with an audit record; prizes are paid through Wallet after verification.</span></div>
+      <div class="rule"><i>📣</i><span><b>Follow to stay updated:</b> follow the official accounts below to see draw announcements. Following is <b>optional</b> — it is not required to join, gives no Points and no extra chance. Eligibility is based on being an <b>active, verified user in the app</b>.</span></div>
+    </div>
+    <div class="notice" style="margin-top:14px;background:#f3fdf7;border-color:#a9e8c6">
+      <b style="color:#0b6b3c">🛡️ Honest Bunot-Bunot promise — no scam, no fake promise</b>
+      <div class="rules" style="margin-top:10px">
+        <div class="rule"><i>🚫</i><span><b>Never pay to join or claim.</b> Entry is free for eligible active users. World Country Battle will <b>never ask you to send money, Pi, a password or an OTP</b> to join a draw or claim a prize — anyone asking is not us.</span></div>
+        <div class="rule"><i>🎯</i><span><b>A milestone alone is not a prize promise.</b> Reaching 1,000 / 3,000 / 5,000 / 7,000 / 10,000 users — or 50,000 active users — does not by itself guarantee a draw or a prize amount. A milestone bunot is <b>confirmed only when its prize is funded, set aside and published here</b> with the prize, date, eligibility and rules.</span></div>
+        <div class="rule"><i>⏳</i><span><b>If the prize is not ready, we say so.</b> The draw stays <b>“Not open yet”</b> or is honestly announced as <b>postponed</b> — no fake countdown, no fake winners, and no prize amount announced before it can really be paid.</span></div>
+        <div class="rule"><i>🧾</i><span><b>Published rules stay fixed for that draw.</b> The eligible-user snapshot, server random draw, <b>10 real winners</b> and audit record are announced here; prizes are paid through Wallet after verification, with <b>no claim fee</b>. If a drawn account fails KYC/fraud review, the replacement rule published before the draw is followed.</span></div>
+      </div>
+    </div>
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:16px 0 2px;font-size:1.05rem">Follow World Country Battle</h4>
+    <div class="socialgrid">
+      <button type="button" class="socialbtn fb" data-toast="Official link coming soon — follow us here when it opens."><span class="sicon" aria-hidden="true">f</span><span>Follow on Facebook<small>Official link coming soon</small></span></button>
+      <button type="button" class="socialbtn tt" data-toast="Official link coming soon — follow us here when it opens."><span class="sicon" aria-hidden="true">♪</span><span>Follow on TikTok<small>Official link coming soon</small></span></button>
+      <button type="button" class="socialbtn yt" data-toast="Official link coming soon — follow us here when it opens."><span class="sicon" aria-hidden="true">▶</span><span>Follow on YouTube<small>Official link coming soon</small></span></button>
+      <button type="button" class="socialbtn tw" data-toast="Official link coming soon — follow us here when it opens."><span class="sicon" aria-hidden="true">𝕏</span><span>Follow on Twitter / X<small>Official link coming soon</small></span></button>
+      <button type="button" class="socialbtn tg" data-toast="Official link coming soon — follow us here when it opens."><span class="sicon" aria-hidden="true">✈</span><span>Join on Telegram<small>Official link coming soon</small></span></button>
+    </div>
+    <div class="queuebox">🏆 <b>No bonus draw yet.</b> When a draw opens, only its funded prize, eligibility period, rules and draw date will be published here — and the <b>10 real winners</b> will be announced here after the draw. No fake winners, no entry fee, no claim fee.</div>
+  </div>
+
+  <div class="refresh-note">🛡️ <b>Your place is saved while you are logged in</b> — an accidental drag-down will not send you back to Welcome Back.</div>
+  <div class="stats" style="margin-bottom:14px">
+    <div class="stat"><div class="v">—<small style="font-size:.9rem">/30</small></div><div class="k">📅 Check-in day</div></div>
+    <div class="stat"><div class="v" style="font-size:1.05rem;padding-top:6px">Qualified?</div><div class="k">🏅 30-day + KYC status</div></div>
+  </div>
+  <div class="card" id="pointsEconomy">
+    <div class="row"><div><h3 style="color:var(--deep);font-size:1.3rem">⭐ Points, 🪙 Game Coins &amp; 💵 Payout Coins — how earning works</h3>
+    <p class="small" style="margin-top:4px;line-height:1.55"><b>No products to buy or sell.</b> World Country Battle is supported by <b>games and ads only</b> — players do not pay money in to earn. Points are a <b>ranking and in-game reward score</b> with <b>no guaranteed cash value</b>.</p></div><span class="pill gold auto">Games + Ads only</span></div>
+    <div class="notice warn" style="margin-top:13px">📺 <b>Policy-safe ads:</b> you do <b>not</b> earn Points for viewing, opening or clicking ads, and nobody should click ads just for rewards. Ads are <b>passive and frequency-capped</b>, shown around <b>check-in, menus, results and level start</b> — never in the middle of gameplay. There is <b>no forced 10× ad-watching requirement</b>. Published payout pools are set aside for users; your Points come from check-in, playing, tasks and qualified invites below.</div>
+    <div class="earngrid">
+      <div class="earnbox">
+        <h4>⭐ Earn Overall Points</h4>
+        <ul class="earnlist">
+          <li><span>📅 Daily check-in (all users)</span><b>+100</b></li>
+          <li><span>📺 Watching/clicking ads</span><b>No Points</b></li>
+          <li><span>🎮 Level clear</span><b>+20</b></li>
+          <li><span>⭐⭐⭐ 3-star clear bonus</span><b>+10</b></li>
+          <li><span>👹 Boss win bonus</span><b>+50</b></li>
+          <li><span>📋 Daily tasks (each)</span><b>+10 to +50</b></li>
+          <li><span>⏱️ Verified playtime, per 10 min</span><b>+10</b></li>
+          <li><span>👥 Qualified invite (Invite Points)</span><b>+500</b></li>
+        </ul>
+        <p class="hint">Playtime Points are capped at <b>+60 per day</b> (60 verified minutes) so idling or bots cannot farm them. Invite Points count inside Overall Points and are credited only after your invite finishes <b>KYC + 30 successive check-in days + fraud review</b> — before that, <b>no invite or Binary Points</b> are credited for the new invite, although the new user may earn normal check-in/gameplay Points.</p>
+      </div>
+      <div class="earnbox bluebox">
+        <h4>🌳 Binary Points (UPS-style pairing)</h4>
+        <ul class="earnlist">
+          <li><span>👥 Qualified invite on Left or Right leg</span><b>+500 Binary Points</b></li>
+          <li><span>⚖️ Pairing (magbangga): 500 Left + 500 Right</span><b>1 pair = 1,000 Paired Binary Points</b></li>
+          <li><span>🛑 Daily pairing cap</span><b>10 pairs / day</b></li>
+        </ul>
+        <p class="hint">Like networking / <b>Unified Products and Services</b>-style left/right pairing — but with <b>no product purchase</b>: Binary Points come only from qualified invites in each leg. Matched Left/Right points are consumed by the pair; excess on the stronger leg carries over with a cap. Each pair earns a <b>share of the published Binary Pairing Pool</b> (Wallet) and sets your <b>binary rank</b> — no guaranteed cash value by itself. Invite bonuses follow the published rules.</p>
+      </div>
+      <div class="earnbox goldbox">
+        <h4>🪙 Convert Points → Game Coins</h4>
+        <ul class="earnlist">
+          <li><span>🔁 Proposed rate</span><b>100 Points = 10 Game Coins</b></li>
+          <li><span>🛑 Daily conversion cap</span><b>1,000 Points → 100 Game Coins</b></li>
+          <li><span>↩️ Convert Game Coins back to Points</span><b>Not allowed</b></li>
+        </ul>
+        <p class="hint">Yes — as users grow, Points can convert to <b>Game Coins for in-game use</b>: heroes, skins, armor and power-ups. Game Coins are <b>not cash, not Pi, not transferable and not withdrawable</b>. They are <b>separate from Payout Coins</b> (Wallet): a Point spent on Game Coins can never also be used for payout — each Point is used only once, checked by the server ledger.</p>
+      </div>
+      <div class="earnbox">
+        <h4>🏆 Season prizes (the payout part)</h4>
+        <ul class="earnlist">
+          <li><span>💰 User payout pools</span><b>Published before each period</b></li>
+          <li><span>🏆 Season prizes / 🌳 Binary share / 💵 Weekly payout</span><b>Separate published pools</b></li>
+          <li><span>🥇 Top 10 boards</span><b>Games · Invites · Points · Binary</b></li>
+        </ul>
+        <p class="hint">The players with the <b>most Overall Points</b> and the <b>most Binary Points</b> each get their own <b>Top 10</b> board. Winners are snapshotted by the server at the season milestone after KYC and anti-dummy review, and any prize lands in <b>Payout Coins / Season Prize Balance</b> — the only withdrawable balance (GCash / PayPal / Pi wallet).</p>
+        <p class="hint" style="margin-top:8px">💵 <b>$5 weekly withdrawal:</b> withdrawals start at <b>50,000 active users</b>, only when a funded pool is published. <b>Minimum USD 5, one request per week</b> (5,000 Payout Points = 500 Payout Coins = USD 5). See <b>Wallet</b> for the published pool, weekly cap, queue and eligibility — never promised to everyone unless the pool can pay everyone.</p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">🎁 <b>Featured Bonus Offers:</b> optional offers page, maximum <b>10 optional offers per day</b>, only where provider terms allow rewards and completion is verified. It is never required for check-in or qualification, and ordinary ad views/clicks never earn Points.</p>
+  </div>
+
   <div class="card">
-    <h4 class="gold">📺 MANDATORY DAILY ADS TASK (<span id="adCnt">0</span> / 20)</h4>
-    <p class="muted">All users must complete 20/20 Ads daily (+150 PTS & 🪙 200 per ad +500 PTS Bonus).</p>
-    <button class="btn" onclick="watchFeaturedAd()">▶ WATCH AD & COMPLETE TASK</button>
+    <h3 style="color:var(--deep)">Season progress</h3>
+    <p class="small" style="margin-top:4px">Season 1 goal: <b>1,000 users</b> · Season prize pool is <b>published before the season snapshot</b> (Wallet)</p>
+    <div class="progress"><span id="seasonBar"></span></div>
+    <p class="tiny">Registered users: &nbsp;·&nbsp; S1 1,000 · S2 3,000 · S3 5,000 · S4 7,000 · S5 10,000</p>
   </div>
+
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="view" id="view-games">
+  <div class="sectionhead"><div><h2 data-t="games">Games</h2><p>6 games · 3,000 levels each · Levels 1–5 open</p></div><span class="pill">🌐 EN</span></div>
+    <div class="games" id="gameGrid"></div>
+  <div class="notice" style="margin-top:14px">🎮 <b>Fair play:</b> ads may appear before or between levels — never during gameplay. Points come from playing, daily check-in and tasks. Test accounts are not counted in prize rankings.</div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="view" id="view-community">
+  <div class="sectionhead"><div><h2 data-t="community">Community</h2><p>Binary tree · Follow · Chat · All users</p></div></div>
+  <nav class="subnav" aria-label="Community sections">
+    <button data-scroll="comm-users">👥 Users</button><button data-scroll="comm-pihub">π Pi Hub</button><button data-scroll="comm-binary">🌳 Binary Tree</button>
+    <button data-scroll="comm-follow">➕ Follow</button><button data-scroll="comm-chat">💬 Global Chat</button>
+  </nav>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
+    <div class="stat"><div class="v">—</div><div class="k">👥 Total users</div></div>
+    <div class="stat"><div class="v">—</div><div class="k">🟢 Active</div></div>
+    <div class="stat"><div class="v">—</div><div class="k">⚪ Inactive</div></div>
+  </div>
+  <div class="card" id="comm-users">
+    <h3 style="color:var(--deep);margin-bottom:11px">👥 All users — active &amp; inactive</h3>
+    <input id="userSearch" type="search" placeholder="🔍 Search by username…">
+    <div class="chips" style="margin-top:12px" id="communityFilters">
+      <button class="chip on" data-filter="all">All</button><button class="chip" data-filter="active">🟢 Active</button>
+      <button class="chip" data-filter="inactive">⚪ Inactive</button><button class="chip" data-filter="qualified">🏅 Qualified</button>
+    </div>
+    <div id="userList">
+      <div class="userrow" data-name="cheroy13" data-status="active qualified">
+        <div class="avatar sm">C</div>
+        <div style="flex:1;min-width:0"><b>@cheroy13 🇵🇭</b>
+          <p class="small"><span class="dot"></span> Active · Philippines · π Pi user</p>
+          <p class="small">🪪 KYC status shows here after verification</p></div>
+        <span class="pill">Head</span>
+      </div>
+      <div class="userrow" data-name="bryllv" data-status="existing">
+        <div class="avatar sm" style="background:linear-gradient(140deg,#a5b4fc,#7c5cff);color:#fff">B</div>
+        <div style="flex:1;min-width:0"><b>@bryllv</b> <span class="pill" style="padding:2px 8px">◀ Left leg of @cheroy13</span>
+          <p class="small">Invited member</p></div>
+        <button class="follow" data-follow>Follow</button>
+      </div>
+      <div class="userrow" data-name="anne09" data-status="existing">
+        <div class="avatar sm" style="background:linear-gradient(140deg,#7dd3fc,#2ea8ff);color:#fff">A</div>
+        <div style="flex:1;min-width:0"><b>@anne09</b> <span class="pill" style="padding:2px 8px">◀ Left leg of @bryllv</span>
+          <p class="small">Invited member</p></div>
+        <button class="follow" data-follow>Follow</button>
+      </div>
+    </div>
+    <div class="empty" id="communityEmpty" style="margin-top:14px">
+      <div class="big">🌍</div><h3>More real registered users will appear here</h3>
+      <p>More members will appear here as they join, with their flag and active status. No fake players.</p>
+    </div>
+  </div>
+  <div class="card" id="comm-pihub">
+    <div class="row"><div><h3 style="color:var(--deep);font-size:1.3rem">π Pi Hub</h3><p class="small">Same account, same binary tree — for Pi and non-Pi users</p></div><span class="pill auto">One tree</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+      <span class="pill gold">🌳 One shared tree</span>
+      <span class="pill">π Pi Browser — linked mode</span>
+      <span class="pill">🔐 Non-Pi (Gmail / username) — linked mode</span>
+    </div>
+    <p class="small" style="margin-top:12px;line-height:1.6">Pi and non-Pi are <b>linked sign-in modes on the same account</b>, not separate accounts. A Pi user who opens World Country Battle in Pi Browser sees the <b>same binary tree</b> as a non-Pi user, with Left and Right branching below. Linking Pi does not create a duplicate account or a second tree, and your position in the tree does not change.</p>
+    <div class="minitree" aria-label="Pi Hub view of the same binary tree">
+      <div class="minihead"><b>@cheroy13 🇵🇭</b><p class="tiny">Head of the tree</p></div>
+      <div class="ministem"></div>
+      <div class="minibranch">
+        <div class="minislot filled"><b>◀ Left · @bryllv</b><p class="tiny">Member</p>
+          <div class="minichain"></div>
+          <div class="minichild"><b>◀ Left · @anne09</b><p class="tiny">Member</p><p class="tiny">Left / Right below: Empty slots</p></div>
+          <p class="tiny" style="margin-top:7px">@bryllv Right: Empty slot</p></div>
+        <div class="minislot"><b>Right ▶</b><p class="tiny">Empty slot — open position</p></div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:10px">Pi Hub view of the <b>one</b> binary tree below — the same tree non-Pi users see.</p>
+    </div>
+    <div class="hubtiles" aria-label="Inside Pi Hub: Pi Rooms, Pi Shop and Pi League">
+      <div class="hubtile"><div class="hic">⚔️</div><b>π Pi Rooms</b><p>Bronze Duel · Silver Clash · Gold Arena</p></div>
+      <div class="hubtile"><div class="hic">🛒</div><b>π Pi Shop</b><p>Dragon · Armor · VIP Pass · Level Skip</p></div>
+      <div class="hubtile"><div class="hic">🏆</div><b>π Pi League</b><p>Top 10 Pi users</p></div>
+      <div class="hubtile"><div class="hic">✈️</div><b>Travel &amp; Tours</b><p>Planned partner service — coming soon</p></div>
+      <div class="hubtile"><div class="hic">🏨</div><b>Hotel Booking</b><p>Planned partner service — coming soon</p></div>
+      <div class="hubtile"><div class="hic">📅</div><b>Daily Reasons</b><p>Check-in · Tasks · Events · Community</p></div>
+    </div>
+    <button type="button" class="btn secondary" data-scroll="comm-binary" style="margin-top:10px">🌳 View the same binary tree ↓</button>
+  </div>
+  <div class="card" id="comm-binary" style="padding:16px 12px">
+  <div class="sectionhead"><div><h2>🌳 Binary Tree</h2><p>Left and Right legs branch below the head</p></div>
+    <div class="zoom"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button></div></div>
+  <div class="modechips" id="treeModeChips">
+    <button type="button" class="chip on" data-treemode="nonpi">🔐 Non-Pi view</button>
+    <button type="button" class="chip" data-treemode="pi">π Pi Hub view</button>
+  </div>
+  <p class="notice" id="treeModeCaption" style="margin-bottom:14px">🔐 <b>Non-Pi view:</b> this is the one binary tree. Switch to Pi Hub view — every position stays exactly the same.</p>
+  <div class="legstats" style="margin-bottom:12px">
+    <div class="stat"><div class="v" style="font-size:1.2rem">◀ Left leg</div>
+      <p class="small" style="margin-top:5px">Members on this leg</p>
+      <div class="k">Members — · Active — · Qualified —</div>
+      <div class="k" style="margin-top:9px">🌳 Left-leg Binary Points: —</div><p class="hint">+500 Binary Points per qualified invite on this leg</p></div>
+    <div class="stat"><div class="v" style="font-size:1.2rem">Right leg ▶</div>
+      <p class="small" style="margin-top:5px">Empty slot — open position</p>
+      <div class="k">Members — · Active — · Qualified —</div>
+      <div class="k" style="margin-top:9px">🌳 Right-leg Binary Points: —</div><p class="hint">+500 Binary Points per qualified invite on this leg</p></div>
+  </div>
+  <div class="notice warn" style="margin-bottom:14px">🌳 <b>Binary Points:</b> each <b>qualified invite</b> adds <b>+500 Binary Points</b> to its leg. <b>500 Left + 500 Right = 1 pair</b>, up to 10 pairs per day. Pairs share in the published Binary Pairing Pool (Wallet). Binary Points have no guaranteed cash value by themselves.</div>
+  <div class="treewrap" id="treeWrap"><div class="tree" id="tree"></div></div>
+  <p class="hint" style="text-align:center;margin:8px 0 14px">Swipe sideways to pan · use − / + to zoom · empty slots are open positions, not fake users</p>
   <div class="card">
-    <h4 class="gold">📅 30-DAY CHECK-IN (NEW INVITE QUALIFICATION)</h4>
-        <p class="muted">Day <span id="uiStreak">0</span> / 30 • Must complete 30 days + ads to qualify upline invite points.</p>
-    <button class="btn" onclick="claimStreak()">✅ CHECK IN & WATCH AD (+200 PTS)</button>
-  </div>
-      <div class="row" style="border:none"><div><b>5. Active Playtime USD Boost</b><div class="muted">Active: <span id="playMins">0</span> mins (+50 PTS / 5m)</div></div><span class="badge">LIVE</span></div>
-  </div>
-  <div class="card">
-    <h4 class="gold">🎮 3D MINI-GAMES (3,000 LEVELS + SKINS)</h4>
-    <p class="muted" style="margin-bottom:8px">Levels 2–3000, Skins, Armor & Extra Life inside each game</p>
-    <div class="row"><div><b>🐉 Dragon Wings 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('dragon-wings.html')">PLAY</button></div>
-    <div class="row"><div><b>⚔️ Arena Brawl 3D (Country vs Country)</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('arena-brawl.html')">PLAY</button></div>
-        <div class="row"><div><b>🫧 Bubble Epic 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('bubble-epic.html')">PLAY</button></div>
-    <div class="row" style="border:none"><div><b>🧱 Block Craft 3D</b></div><button class="btn" style="width:auto;padding:6px 14px;margin:0" onclick="playGame('block-craft.html')">PLAY</button></div>
+    <h3 style="color:var(--deep)">How placement works</h3>
+    <div class="rules">
+      <div class="rule"><i>👑</i><span><b>Sponsor</b> = who invited you. No inviter → sponsor is <b>cheroy13</b>.</span></div>
+      <div class="rule"><i>🌳</i><span><b>Placement</b> = your position in the tree: Left or Right under your sponsor, or deeper if both slots are full (<b>spillover</b>).</span></div>
+      <div class="rule"><i>👥</i><span>Your invites branch under you the same way — your own Left and Right, then their Left and Right.</span></div>
+      <div class="rule"><i>🏅</i><span>Only users who finish <b>30 successive check-in days</b> count as qualified in each leg.</span></div>
+    </div>
   </div>
 </div>
-<div id="tab-community" class="hidden">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
-    <button class="btn" style="margin:0;padding:8px" onclick="commView('tree')">🌳 Binary Tree</button>
-        <button class="btn btn-blue" style="margin:0;padding:8px" onclick="commView('active')">🌍 Active Players</button>
-    <button class="btn btn-green" style="margin:0;padding:8px" onclick="commView('follow')">🤝 Following</button>
-    <button class="btn" style="margin:0;padding:8px;background:#7c3aed" onclick="commView('chat')">💬 Global Chat</button>
+  <div class="card" id="comm-follow">
+    <h3 style="color:var(--deep)">➕ Follow · Followers · Following</h3>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:13px 0">
+      <div class="stat"><div class="v">—</div><div class="k">Followers</div></div>
+      <div class="stat"><div class="v">—</div><div class="k">Following</div></div>
+      <div class="stat"><div class="v">—</div><div class="k">Follow-back</div></div>
+    </div>
+    <div class="empty"><div class="big">🤝</div><h3>No followers yet</h3><p>Tap <b>Follow</b> beside any real user above. When they follow you back, they appear in Follow-back. No fake followers.</p></div>
   </div>
-  <div id="c-tree" class="card">
-    <h4 class="gold">🌳 BINARY TREE STRUCTURE (SANGA-SANGA)</h4>
-    <p class="muted">⬆️ Upline: <b id="uiUpline">Founder/Owner</b> • Tap branch to inspect</p>
-        <div id="treeVisual" class="tree-box" style="margin-top:8px">Loading tree...</div>
+  <div class="card" id="comm-chat">
+    <div class="row"><div><h3 style="color:var(--deep)">💬 Global Chat</h3><p class="small">Follow / follow-back, chats, and a Translate button on messages.</p></div><span class="pill auto">🛡️ Moderated</span></div>
+    <div class="empty" style="margin-top:13px"><div class="big">💬</div><h3>No messages yet</h3><p>Real messages from registered users will appear here. Bad words are filtered; report &amp; block are built in.</p></div>
+    <div class="copybox" style="margin-top:12px"><input placeholder="Write a message…" disabled><button data-toast="Global Chat is coming soon.">Send</button></div>
   </div>
-  <div id="c-active" class="card hidden">
-    <h4 class="gold">🌍 ACTIVE PLAYERS WORLDWIDE</h4>
-    <div id="activeList" style="margin-top:6px">Loading...</div>
+</section>
+
+<!-- ============ LEADERBOARD ============ -->
+<section class="view" id="view-leaderboard">
+  <div class="sectionhead"><div><h2 data-t="leaderboard">Leaderboards</h2><p>By season · Top 10 Overall Points · Top 10 Binary Points · Top 10 in each of the 6 games · Top 10 qualified invites</p></div></div>
+  <div class="chips" id="seasonChips">
+    <button class="chip on" data-season="1">Season 1 · 1,000 users</button><button class="chip" data-season="2">Season 2 · 3,000</button>
+    <button class="chip" data-season="3">Season 3 · 5,000</button><button class="chip" data-season="4">Season 4 · 7,000</button>
+    <button class="chip" data-season="5">Season 5 · 10,000</button>
   </div>
-  <div id="c-follow" class="card hidden">
-        <h4 class="gold">🤝 FOLLOWING & FOLLOWERS</h4>
-    <div id="followList" style="margin-top:6px">Loading...</div>
+  <div class="chips" style="margin-top:10px" id="boardChips">
+    <button class="chip on" data-board="⭐ Overall Points">⭐ Top 10 Overall Points</button><button class="chip" data-board="🌳 Binary Points">🌳 Top 10 Binary Points</button><button class="chip" data-board="🥊 Arena Brawl">🥊 Arena Brawl</button><button class="chip" data-board="🐉 Dragon Wings">🐉 Dragon Wings</button>
+    <button class="chip" data-board="🧱 Block Craft">🧱 Block Craft</button><button class="chip" data-board="🫧 Bubble Epic">🫧 Bubble Epic</button><button class="chip" data-board="🚌 Jam Bus">🚌 Jam Bus</button>
+    <button class="chip" data-board="➗ Math &amp; Algebra">➗ Math &amp; Algebra</button><button class="chip" data-board="👥 Qualified Invites">👥 Qualified Invites</button>
   </div>
-  <div id="c-chat" class="card hidden">
-    <h4 class="gold">💬 GLOBAL BATTLE CHAT (NO BAD WORDS / NO FIGHTING)</h4>
-    <p class="muted" style="color:#f87171;margin-bottom:6px">⚠️ Strict Policy: Bad words or fighting = 2 Warnings, 3rd Offense Auto-Ban!</p>
-    <div id="feedList" style="max-height:220px;overflow-y:auto;margin-bottom:8px"></div>
-        <input id="postInput" type="text" placeholder="Type message (No bad words or fighting)...">
-    <button class="btn btn-blue" onclick="addPost()">📢 SEND MESSAGE</button>
+  <div class="card" style="margin-top:14px">
+    <div class="row"><div><h3 style="color:var(--deep)" id="milestoneTitle">Season 1 milestone: 1,000 users</h3>
+    <p class="small">Registered users so far:</p></div><span class="pill auto" id="milestonePill">S1 · 1,000</span></div>
+    <div class="progress"><span id="milestoneBar"></span></div>
+    <p class="tiny">S1 1,000 · S2 3,000 · S3 5,000 · S4 7,000 · S5 10,000 registered users</p>
+    <div class="notice" style="margin-top:13px">⚖️ <b>Fair, no bias:</b> when a season reaches its milestone (1,000 / 3,000 / 5,000 / 7,000 / 10,000 users), the <b>server</b> takes a snapshot, removes dummy &amp; unqualified accounts, and ranks the real scores and qualified invites by the published rules. Winners are read by the system — nobody picks them by hand. The <b>season prize pool amount is published before the snapshot</b> (Wallet) — users see the prize pool, rules and winners. Test accounts are not counted in prize rankings.</div>
   </div>
-</div>
-<div id="tab-rankings" class="hidden">
   <div class="card">
-    <h4 class="gold">🏆 SEASON ROADMAP (5 SEASONS + MORE SOON)</h4>
-        <p class="muted">Active Qualified Users: <b id="activeUsers">0</b> / 1,000 (Season 1) • S2: 2.5k • S3: 5k • S4: 7.5k • S5: 10k • More Seasons Soon!</p>
-    <p class="muted" style="margin-top:4px;color:#fbbf24">⚠️ DISCLAIMER: Season Top 10 rewards depend 100% on actual Ad Revenue collected and unlock once the Season Active Target is reached.</p>
+    <h3 style="color:var(--deep)">⭐ Most Points wins a place here</h3>
+    <p class="small" style="margin-top:6px;line-height:1.6"><b>Overall Points</b> and <b>Binary Points</b> each have their own <b>Top 10</b> board above. Points have <b>no guaranteed cash value</b>: season prizes come from the published season prize pool, split by rules published before the snapshot. No Points are given for viewing or clicking ads.</p>
   </div>
   <div class="card">
-    <h4 class="gold">🤝 TOP 10 QUALIFIED INVITERS (30-DAY STREAK + ADS)</h4>
-    <div id="topInviters" class="muted" style="margin-top:6px">Loading...</div>
+    <div class="empty"><div class="big">🏆</div><h3 id="boardTitle">Top 10 — Overall Points · Season 1</h3>
+    <p id="boardDesc">No ranked players yet. Overall Points come from daily check-in (+100), level clears, daily tasks, capped verified playtime and qualified invites — never from viewing or clicking ads. Dummy, unqualified and test accounts are not counted in prize rankings.</p></div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>Rank</th><th>Player</th><th>Country</th><th>Score / Points / Invites</th></tr></thead>
+      <tbody id="boardRows"></tbody>
+    </table></div>
+    <p class="hint" style="text-align:center">Ranks 1–10 update as real players qualify. No fake scores, no fake players.</p>
   </div>
-    <div class="card">
-    <h4 class="gold">🎮 TOP 10 PER GAME & COUNTRIES (ADS + GAME POINTS)</h4>
-    <select id="gameRankSel" onchange="renderGameRank()"><option value="dragon">🐉 Game 1: Dragon Wings Top 10</option><option value="brawl">⚔️ Game 2: Arena Brawl Top 10</option><option value="bubble">🫧 Game 3: Bubble Epic Top 10</option><option value="craft">🧱 Game 4: Block Craft Top 10</option><option value="countries">🌍 Top 10 Countries</option></select>
-    <div id="gameRankList" class="muted" style="margin-top:6px">Loading...</div>
+</section>
+
+<!-- ============ WALLET ============ -->
+<section class="view" id="view-wallet">
+  <div class="sectionhead"><div><h2 data-t="wallet">Wallet</h2><p>PayPal International · GCash PHP · Pi Wallet Address · $5 minimum per week from 50,000 active users</p></div></div>
+  <div class="card hero" style="text-align:left">
+    <p class="small">💵 Payout Coins / Season Prize Balance — the only withdrawable balance</p>
+    <h2 style="font-size:2rem;color:var(--deep)">—</h2>
+    <p class="small" style="margin-top:6px;line-height:1.55">Payouts come only from <b>published funded pools set aside for users</b> — season prizes, binary share and weekly payout each have their own published pool. <b>Withdrawals start at 50,000 active users</b> when a funded pool is published: <b>minimum USD 5, one request per week</b>, after KYC, via <b>PayPal International</b>, <b>GCash PHP</b> or <b>Pi Wallet Address</b>. Points, Binary Points and Game Coins are not cash by themselves.</p>
+  </div>
+  <div class="balancegrid" aria-label="Your four separate balances">
+    <div class="stat"><div class="v">—</div><div class="k">⭐ Points</div><p class="hint">Overall Points — Top 10 ranking; convert to Game Coins or reserve as Payout Points below</p></div>
+    <div class="stat"><div class="v">—</div><div class="k">🌳 Binary Points</div><p class="hint">Left/Right pairing — binary rank &amp; Top 10 Binary Points</p></div>
+    <div class="stat"><div class="v">—</div><div class="k">🪙 Game Coins</div><p class="hint">In-game only — heroes, skins, armor, power-ups · never withdrawable</p></div>
+    <div class="stat"><div class="v">—</div><div class="k">💵 Payout Coins / Season Prize</div><p class="hint">Withdraw from USD 5/week once withdrawals open at 50,000 active users + funded pool, after KYC</p></div>
+  </div>
+  <div class="card" id="convertCard">
+    <h3 style="color:var(--deep)">🔁 Convert Points → Game Coins (in-game only)</h3>
+    <p class="small" style="margin-top:5px;line-height:1.6">Points convert to <b>Game Coins</b> at <b>100 Points = 10 Game Coins</b>, capped at <b>1,000 Points → 100 Game Coins per day</b> (minimum 100 Points). Game Coins buy <b>heroes, skins, armor and power-ups</b> inside the games. Game Coins are <b>not cash, not Pi, not transferable and not withdrawable</b>, and cannot convert back to Points. <b>Game Coins are separate from Payout Coins</b> below — a Point spent here can never also be used for the $5 payout. No products, games &amp; ads only.</p>
+    <label for="convertPoints">Points to convert</label>
+    <div class="convertrow"><input id="convertPoints" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 500"><button type="button" id="convertBtn">Convert</button></div>
+    <p class="hint" id="convertHint">500 Points = 50 Game Coins. Your Points balance shows in Wallet.</p>
+    <p class="hint">🎁 <b>Featured Bonus Offers</b> (Dashboard) are optional — maximum <b>10 optional offers per day</b>, only where provider terms allow rewards and completion is verified. Ordinary ads on Wallet/Bonus pages are passive and capped; viewing or clicking them gives no Points.</p>
+  </div>
+
+  <div class="card payout-hero" id="payoutPilot">
+    <div class="row"><div><h3 style="color:#0b6b3c;font-size:1.35rem">💵 $5 Weekly Payout — starts at 50,000 active users, no money spent</h3>
+    <p class="small" style="margin-top:5px;line-height:1.6">This is how non-Pi users can see <b>real money without paying anything in</b>: you play, check in, finish tasks and invite qualified friends; and a <b>published payout pool set aside for users</b> funds the payouts. <b>No products, no entry fee, no purchase needed to earn.</b> Pi users keep the Pi wallet option below — this pilot is designed so non-Pi users are not left out.</p></div><span class="pill green auto">Min. USD 5 / week</span></div>
+
+    <div class="notice" style="margin-top:13px">🚦 <b>When withdrawals start — yes, possible, with this condition:</b> at <b>50,000 active users</b> <b>and</b> only when a <b>funded payout pool is published</b>. “Active” is defined and published before opening (for example: checked in / played within the last 30 days, one real KYC-verified account). <b>50,000 users alone does not open withdrawals</b> — if a funded pool is not ready yet, balances keep accumulating and withdrawals wait for the published pool. Nobody is promised $5 until a funded weekly pool is announced.</div>
+
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:17px 0 2px;font-size:1.08rem">Conversion — only during a funded payout window</h4>
+    <div class="rategrid" aria-label="Payout conversion rate">
+      <div class="ratebox"><div class="big">1,000</div><div class="sub">Payout Points<br>= 100 Payout Coins<br>= <b>USD 1</b></div></div>
+      <div class="ratebox"><div class="big">5,000</div><div class="sub">Payout Points<br>= 500 Payout Coins<br>= <b>USD 5 · minimum withdrawal</b></div></div>
+      <div class="ratebox"><div class="big">1 Payout Coin</div><div class="sub">= 10 Payout Points<br>= <b>USD 0.01</b><br>credited to Payout Coins /<br>Season Prize Balance</div></div>
+    </div>
+    <p class="small" style="line-height:1.6"><b>Payout Points</b> are your eligible <b>Overall Points</b> reserved for a weekly payout window (daily check-in +100, level clears, daily tasks, capped verified playtime, +500 per qualified invite and invite-of-invite override — <b>never</b> for viewing, opening or clicking ads). <b>Binary Points</b> earn through pairing share (next card), not by direct conversion. A Point already spent on <b>Game Coins</b> cannot be reused for payout, and Payout Coins cannot be spent in the shop — the server ledger keeps them completely separate.</p>
+
+    <label for="payoutCalcPoints">Try it — your Payout Points</label>
+    <div class="convertrow"><input id="payoutCalcPoints" type="number" min="0" step="500" inputmode="numeric" placeholder="e.g. 5000"><button type="button" id="payoutCalcBtn">Calculate</button></div>
+    <p class="hint" id="payoutCalcHint">5,000 Payout Points = 500 Payout Coins = USD 5 — exactly the minimum withdrawal, if a funded window is open and you are eligible.</p>
+
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:17px 0 2px;font-size:1.08rem">Published before any conversion opens</h4>
+    <div class="rules">
+      <div class="rule"><i>💰</i><span><b>The funded pool amount</b> — set aside in advance and published here. Any increase is announced before it is used.</span></div>
+      <div class="rule"><i>🔁</i><span><b>The rate</b> — <b>1,000 Payout Points = 100 Payout Coins = USD 1</b> for that window. The rate cannot change mid-window for points already reserved.</span></div>
+      <div class="rule"><i>🛑</i><span><b>Weekly per-user cap</b> — <b>one withdrawal request per week, minimum USD 5, cap USD 5 per user per week</b> for points/binary payout, so more people receive a real payout instead of a few taking the whole pool. Extra balance rolls to next week. The cap can rise when the published pool grows. Season Prize follows its published season payout schedule.</span></div>
+      <div class="rule"><i>✅</i><span><b>Eligibility, queue and dates</b> — who qualifies, how queue order works, and the window open/close and payout dates, all shown here before anyone converts.</span></div>
+    </div>
+
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:17px 0 2px;font-size:1.08rem">Illustrative funded pools — examples only, not promises</h4>
+    <p class="small" style="line-height:1.6">How many USD 5 payouts a pool can pay depends only on the pool size. These examples show the honest maths — the real pool is published when a window opens:</p>
+    <div class="poolgrid">
+      <div class="poolbox">💵 Pool <b>USD 500</b> → <b>100 users</b> × USD 5</div>
+      <div class="poolbox">💵 Pool <b>USD 1,000</b> → <b>200 users</b> × USD 5</div>
+      <div class="poolbox">💵 Pool <b>USD 2,500</b> → <b>500 users</b> × USD 5</div>
+      <div class="poolbox">💵 Pool <b>USD 5,000</b> → <b>1,000 users</b> × USD 5</div>
+    </div>
+    <div class="notice warn" style="margin-top:12px">⚠️ <b>Honest limit:</b> paying <b>all 50,000 active users USD 5 in one week would need a USD 250,000 weekly pool</b>. So $5/week is the <b>minimum per eligible queued user</b>, never a promise that everyone gets $5 every week — eligible users are paid in transparent queue order until the published weekly pool is used, and the rest roll to next week.</div>
+
+    <label for="poolCalc">Try it — funded pool (USD)</label>
+    <div class="convertrow"><input id="poolCalc" type="number" min="0" step="100" inputmode="decimal" placeholder="e.g. 1000"><button type="button" id="poolCalcBtn">Calculate</button></div>
+    <p class="hint" id="poolCalcHint">A USD 1,000 weekly pool pays 200 users × USD 5. To pay all 50,000 active users USD 5 in one week would need USD 250,000.</p>
+
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:17px 0 2px;font-size:1.08rem">Who is eligible</h4>
+    <div class="rules">
+      <div class="rule"><i>🪪</i><span><b>KYC — Know Your Customer · Verified ✅</b> (☰ Menu → Profile → Identity Verification; verified by Pi Network KYC for Pi users or a trusted identity provider for non-Pi users) and the <b>payout account name matches</b> your KYC / registered real name.</span></div>
+      <div class="rule"><i>1️⃣</i><span><b>1 user, 1 name, 1 device</b> — duplicate, dummy or shared-device farm accounts are removed and do not get paid.</span></div>
+      <div class="rule"><i>📅</i><span>Invite Points count only from <b>qualified invites</b>: your invite finished <b>KYC + 30 successive check-in days + fraud review</b>.</span></div>
+      <div class="rule"><i>🎮</i><span><b>Active gameplay</b> in the published activity period — real playing, not only idling or bots; playtime Points stay capped.</span></div>
+      <div class="rule"><i>🛡️</i><span><b>Fraud review passed</b> before approval — points from abuse, fake invites or ad-click schemes are removed. Ads stay passive and capped; nobody earns by clicking ads.</span></div>
+    </div>
+
+    <div class="queuebox">🧾 <b>Transparent queue — if the pool runs out, your points are not lost.</b><br>
+    Queue order is by the time you became eligible <b>and</b> reached 5,000 Payout Points in that window; you see your own <b>queue number, pool remaining, and window dates</b> here. Your Payout Points are only converted to Payout Coins when a <b>funded slot is reserved for you</b> — if the pool is exhausted before your turn, your points <b>stay as Payout Points and roll to the next funded window</b> in queue order. No silent expiry, no converting points into a payout that cannot be paid.</div>
+
+    <p class="small" style="margin-top:13px;line-height:1.6">💸 <b>Getting paid:</b> <b>minimum USD 5, one request per week</b> via <b>PayPal International</b>, <b>GCash PHP</b> (converted to PHP at the rate shown before you confirm) or <b>Pi Wallet Address</b> (Pi amount shown before you confirm). Any <b>fees and the exact net amount you receive are shown before you confirm</b>. Processing target: <b>7 business / working days after approval</b> (KYC + fraud review), with Queued → Pending → Approved → Sent status below.</p>
+  </div>
+
+  <div class="card" id="binaryPairing">
+    <h3 style="color:var(--deep)">🌳 Binary Pairing</h3>
+    <p class="small" style="margin-top:5px;line-height:1.6">Each <b>qualified invite</b> adds <b>+500 Binary Points</b> to the Left or Right leg where they are placed. When both legs reach 500, they pair: <b>500 Left + 500 Right = 1 pair</b>, up to <b>10 pairs per day</b>. Pairs share in the published Binary Pairing Pool for that period, and invite bonuses follow the published rules. Binary Points have no guaranteed cash value by themselves.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--deep)">Payout methods</h3>
+    <div style="margin-top:6px">
+      <div class="task"><i>🌐</i><div style="flex:1"><b>PayPal International</b><p class="small">PayPal email address</p></div><button class="follow" data-toast="PayPal setup opens with withdrawals.">Set up</button></div>
+      <div class="task"><i>📱</i><div style="flex:1"><b>GCash PHP</b><p class="small">GCash mobile number · Philippines</p></div><button class="follow" data-toast="GCash setup opens with withdrawals.">Set up</button></div>
+      <div class="task"><i>π</i><div style="flex:1"><b>Pi Wallet Address</b><p class="small">Your Pi Network wallet address</p></div><button class="follow" data-toast="Pi wallet setup opens with withdrawals.">Set up</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--deep)">💸 Withdrawal</h3>
+    <p class="small" style="margin-top:5px">Withdrawals open at <b>50,000 active users</b> with a published funded pool. Eligible users type the amount — <b>minimum USD 5, one request per week</b> (first-phase weekly cap USD 5 for points/binary payout; Season Prize follows its season schedule).</p>
+    <label>Choose payout method</label>
+    <div class="methodgrid" id="methodGrid">
+      <button type="button" class="on" data-method="GCash PHP" data-acct="GCash mobile number" data-ph="09XX XXX XXXX">📱 GCash PHP<br><small>Philippines</small></button>
+      <button type="button" data-method="PayPal International" data-acct="PayPal email address" data-ph="you@example.com">🌐 PayPal<br><small>International</small></button>
+      <button type="button" data-method="Pi Wallet Address" data-acct="Pi Wallet Address" data-ph="G… your Pi wallet address">π Pi Wallet<br><small>Wallet Address</small></button>
+    </div>
+    <form id="withdrawForm" novalidate>
+      <label for="wdAmount">Withdrawal amount (USD)</label>
+      <input id="wdAmount" type="number" min="5" step="any" inputmode="decimal" placeholder="Minimum 5.00">
+      <p class="hint">Available Payout Coins / Season Prize Balance shows above · <b>Minimum USD 5 per week</b> (= 500 Payout Coins), one request per week. GCash PHP conversion / Pi amount, fees and exact net shown before you confirm. Payout account name must match your KYC name.</p>
+      <label for="wdAccount" id="wdAccountLabel">GCash mobile number</label>
+      <input id="wdAccount" autocomplete="off" placeholder="09XX XXX XXXX">
+      <p class="hint" id="wdError" style="color:var(--red);font-weight:900"></p>
+      <button class="btn" type="submit" style="margin-top:8px">Confirm withdrawal request</button>
+    </form>
+    <div class="notice" style="margin-top:14px">🪪 <b>KYC required to withdraw:</b> complete <b>☰ Menu → Profile → Identity Verification</b> first and show <b>KYC — Know Your Customer · Verified ✅</b> — un-KYC&#39;d accounts do not count as qualified and cannot withdraw.</div>
+    <div class="notice" style="margin-top:10px">🗓️ <b>Processing time:</b> target <b>7 business / working days after approval</b> — approval includes KYC verification, payout-name match and fraud/duplicate-account review. If the funded pool is exhausted, your request keeps its <b>transparent queue number</b> for the next window instead of disappearing. Status updates (Queued → Pending → Approved → Sent) appear in your history below.</div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--deep)">Withdrawal history</h3>
+    <div class="empty" style="margin-top:12px"><div class="big">🧾</div><h3>No withdrawals yet</h3><p>Your real payout requests, queue number and statuses (Queued / Pending / Approved / Sent) will appear here. Withdrawals open at 50,000 active users only when a funded weekly pool is published — minimum USD 5, one request per week.</p></div>
+  </div>
+</section>
+
+<!-- ============ PROFILE / KYC ============ -->
+<section class="view" id="view-profile">
+  <div class="sectionhead"><div><h2>Identity Verification / KYC</h2><p>Opened from ☰ Menu → Profile · KYC — Know Your Customer</p></div></div>
+  <div class="stats" style="margin-bottom:14px">
+    <div class="stat"><div class="v" style="font-size:1.05rem;padding-top:5px">Not verified</div><div class="k">🪪 KYC status</div></div>
+    <div class="stat"><div class="v" style="font-size:1.05rem;padding-top:5px">Not linked yet</div><div class="k">π Pi KYC / identity</div></div>
+  </div>
+  <div class="card" id="profile-kyc">
+    <div class="row"><div><h3 style="color:var(--deep);font-size:1.3rem">🪪 Identity Verification / KYC</h3>
+    <p class="small" style="margin-top:3px">Profile → Identity Verification — this is where KYC lives</p></div><span class="kycbadge auto">Not Verified</span></div>
+    <p class="small" style="margin:10px 0 4px;line-height:1.55">KYC (<b>Know Your Customer</b>) verifies each user is <b>one real person</b> — <b>1 user, 1 name, 1 device</b> — so dummy accounts cannot qualify. It keeps prizes and payouts fair for real users.</p>
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:16px 0 2px;font-size:1.05rem">❓ Who verifies KYC?</h4>
+    <div class="rules">
+      <div class="rule"><i>π</i><span><b>Pi Network users:</b> <b>Pi Network&#39;s own KYC</b> (done inside the Pi app) is linked through the <b>Pi SDK</b> when available. World Country Battle receives only the KYC <b>status/reference</b>.</span></div>
+      <div class="rule"><i>🪪</i><span><b>Non-Pi users:</b> a <b>trusted third-party identity-verification provider</b> checks your ID document + selfie/liveness and duplicate identity, then returns <b>Verified / Pending / Rejected</b>.</span></div>
+      <div class="rule"><i>👑</i><span><b>Nobody verifies by hand in chat.</b> Support sees only your <b>KYC status and reason category</b> for appeals — <b>never raw ID photos or selfies</b>.</span></div>
+      <div class="rule"><i>✅</i><span>When approved, your Profile and username show: <b>KYC — Know Your Customer · Verified ✅</b></span></div>
+    </div>
+    <p class="tiny" style="margin-top:12px;letter-spacing:.06em;text-transform:uppercase">Your KYC status</p>
+    <div class="statuschips" aria-label="KYC status: currently Not Verified">
+      <span class="statuschip current">● Not Verified — you are here</span>
+      <span class="statuschip">⏳ Pending</span>
+      <span class="statuschip verified">Verified ✅</span>
+      <span class="statuschip rejected">✕ Rejected</span>
+    </div>
+    <div class="notice warn">🎮 <b>You may play before KYC</b> — games and check-in stay open. But <b>KYC is required</b> to count as a <b>qualified invite</b>, to <b>win season prizes</b> (Top 10 per game &amp; qualified invites), and to <b>withdraw</b> from Wallet. An un-KYC&#39;d account does <b>not</b> count as qualified, even after 30 successive check-in days.</div>
+    <div class="verifiedbadge">
+      <div class="shield" aria-hidden="true">🛡️</div>
+      <div><b>Example badge after approval</b>
+      <p class="small" style="line-height:1.5;margin-top:2px"><b>KYC — Know Your Customer · Verified ✅</b> appears in your ☰ Menu Profile and beside your username in Community/Leaderboards. Until approval it stays <b>Not Verified</b> — no fake verified badge.</p></div>
+    </div>
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:18px 0 2px;font-size:1.05rem">Accepted IDs</h4>
+    <div class="idgrid">
+      <div class="idbox primary">
+        <h4>✅ Primary IDs</h4>
+        <ul class="idlist">
+          <li>National ID (PhilSys)</li>
+          <li>Passport</li>
+          <li>Driver&#39;s License</li>
+        </ul>
+      </div>
+      <div class="idbox">
+        <h4>🔍 Secondary / manual review</h4>
+        <ul class="idlist">
+          <li>Voter&#39;s ID</li>
+          <li>SSS ID / UMID</li>
+        </ul>
+        <p class="hint">Accepted only if the verification provider supports them for your country — otherwise manual review or a primary ID is requested.</p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">The final accepted-ID list depends on the <b>verification provider and your country</b> and is shown on the provider&#39;s screen before you scan. Your real name at Register must match the name on your ID.</p>
+    <h4 style="font-family:'Baloo 2';color:var(--deep);margin:18px 0 2px;font-size:1.05rem">Secure verification flow</h4>
+    <div class="rules">
+      <div class="rule"><i>1️⃣</i><span>Tap <b>Verify Identity</b> — you are sent to a trusted verification provider (or Pi KYC for Pi users).</span></div>
+      <div class="rule"><i>2️⃣</i><span>The provider does a <b>document scan + selfie / liveness check</b> to confirm the ID is real and matches your face.</span></div>
+      <div class="rule"><i>3️⃣</i><span><b>Never upload your ID in chat</b> — not here, not to any person. ID photos go only inside the provider&#39;s secure flow.</span></div>
+      <div class="rule"><i>4️⃣</i><span>World Country Battle stores <b>only your KYC status and the provider reference</b> — <b>not</b> raw ID images, selfies, or fingerprint/face data.</span></div>
+      <div class="rule"><i>5️⃣</i><span>Status updates here: <b>Not Verified → Pending → Verified ✓</b> (or <b>Rejected</b> with a reason and retry). The same status is checked server-side for qualified invites, prizes and withdrawals.</span></div>
+    </div>
+    <button class="btn" style="margin-top:15px" data-toast="Verify Identity opens a secure document scan + selfie check. Never upload your ID in chat.">🪪 Verify Identity</button>
+    <button class="btn secondary" style="margin-top:10px" data-toast="Link your Pi account inside Pi Browser to connect Pi KYC status.">π Link Pi account &amp; Pi KYC</button>
+  </div>
+  <div class="card" id="profile-pihub">
+    <h3 style="color:var(--deep)">π Pi Hub — linked mode</h3>
+    <p class="small" style="margin-top:6px;line-height:1.6">Your Pi account and non-Pi sign-in (Gmail / username) are <b>linked modes on the same account</b>. In Pi Hub you see the <b>same binary tree</b> as non-Pi users, in the same position — never a separate duplicate tree.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:11px"><span class="pill">π Pi Browser — linked</span><span class="pill">🔐 Non-Pi — linked</span><span class="pill gold">🌳 One tree · same position</span></div>
+    <button type="button" class="btn secondary" data-go="binary" style="margin-top:14px">🌳 View binary tree in Community</button>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--deep)">🫆 Fingerprint / Face unlock</h3>
+    <p class="small" style="margin-top:6px;line-height:1.6">Fingerprint or face unlock is only a <b>local lock on your own phone</b> — like unlocking your device. Your fingerprint/face data stays in your phone's secure hardware; the app never collects, sees, or uploads it. It makes sign-in faster, but it is <b>not</b> a replacement for KYC identity verification.</p>
+    <div class="task" style="margin-top:8px"><i>🫆</i><div style="flex:1"><b>Device unlock</b><p class="small">Off — enable on your phone after login</p></div><button class="follow" data-toast="Device unlock is set up on your phone — nothing is uploaded.">Enable</button></div>
+  </div>
+</section>
+
+<!-- ============ ADMIN (locked; no owner content in this page) ============ -->
+<section class="view" id="view-admin">
+  <div class="lockedcard">
+    <h2 style="font-size:1.5rem">🔒 Admin Panel — Locked</h2>
+    <p style="margin-top:8px">Owner content is <b>not included in this preview page</b> at all, so it cannot be seen or extracted from here. In the live app, the Admin Panel loads only after the server verifies the <b>owner account + 2FA + server owner/admin role + secret code</b>.</p>
+  </div>
+</section>
+</main>
+
+<nav class="bottomnav" aria-label="Main tabs — inside after login">
+  <button data-go="games"><span>🎮</span><em data-t="games" style="font-style:normal">Games</em></button>
+  <button data-go="community"><span>👥</span><em data-t="community" style="font-style:normal">Community</em></button>
+  <button data-go="leaderboard"><span>🏆</span><em data-t="leaderboard" style="font-style:normal">Leaderboards</em></button>
+  <button data-go="wallet"><span>👛</span><em data-t="wallet" style="font-style:normal">Wallet</em></button>
+</nav>
+</div>
+
+<!-- drawer: ☰ Menu opens Profile -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu — Profile">
+  <div class="drawerhead"><h2>☰ Menu · Profile</h2>
+    <button class="iconbtn" id="drawerClose" style="background:var(--lav);color:var(--deep)" aria-label="Close menu">✕</button></div>
+  <div class="profile">
+    <div class="avatar">C</div>
+    <div style="flex:1;min-width:0"><b style="font-size:1.15rem">Cheryll</b><p class="small">🇵🇭 Philippines · π Pi user</p>
+    <span class="pill green" style="margin-top:5px">● Active</span></div>
+  </div>
+  <div class="profilerows" aria-label="Your profile details">
+    <div class="prow static"><i>👤</i><span><span class="plabel">Full Name</span><span class="pval">Cheryll</span></span></div>
+    <div class="prow static"><i>🏷️</i><span style="flex:1;min-width:0"><span class="plabel">Username / Referral Code</span><span class="pval">cheroy13</span></span><button type="button" class="follow" id="copyCodeBtn">Copy</button></div>
+    <div class="prow static"><i>👥</i><span><span class="plabel">Invited by / Sponsor</span><span class="pval">— <small>Head of the tree</small></span></span></div>
+    <div class="prow static" style="align-items:flex-start"><i>🔗</i><span style="flex:1;min-width:0"><span class="plabel">Invite Link — tap Copy to share</span>
+      <span class="copybox" style="margin-top:7px"><input id="inviteLink" readonly value="https://cheryllcampz1380-tech.github.io/?ref=cheroy13" aria-label="Your invite link"><button type="button" id="copyBtn">Copy</button></span></span></div>
+    <button type="button" class="prow" data-go="profile"><i>🪪</i><span><span class="plabel">KYC — Know Your Customer</span><span class="pval">Not Verified <small>· Identity Verification</small></span></span><span class="chev">›</span></button>
+    <button type="button" class="prow" data-go="wallet"><i>⭐</i><span><span class="plabel">Points</span><span class="pval">— <small>Balance</small></span></span><span class="chev">›</span></button>
+    <button type="button" class="prow" data-go="wallet"><i>🎮</i><span><span class="plabel">Game Points / Game Coins</span><span class="pval">— <small>In-game only</small></span></span><span class="chev">›</span></button>
+    <button type="button" class="prow" data-go="binary"><i>🌳</i><span><span class="plabel">Binary Points</span><span class="pval">— <small>Left/Right pairing</small></span></span><span class="chev">›</span></button>
+    <button type="button" class="prow" data-go="wallet"><i>💵</i><span><span class="plabel">Payout / Season Prize</span><span class="pval">— <small>$5/week from 50,000 active users</small></span></span><span class="chev">›</span></button>
+  </div>
+  <div class="kyc-mini">
+    <b style="color:var(--deep)">🪪 Identity Verification / KYC</b>
+    <p class="small" style="margin-top:5px;line-height:1.55"><b>Who verifies?</b> Pi users: <b>Pi Network KYC</b> linked via Pi SDK. Non-Pi users: a <b>trusted identity-verification provider</b> (ID + selfie/liveness). Support sees only your status — never your ID photos.</p>
+    <div class="kyc-verified-example"><span aria-hidden="true">🛡️</span><span>When approved:<br>KYC — Know Your Customer · Verified ✅</span></div>
+    <button type="button" class="btn secondary" data-go="profile" style="margin-top:12px">🪪 Verify Identity / KYC details</button>
+  </div>
+  <h3 class="menu-section">Go to</h3>
+  <div id="menuList"></div>
+  <h3 class="menu-section">Account</h3>
+  <button type="button" class="menuitem" id="logoutBtn"><i>🚪</i><span>Log out<small>Back to the Welcome Back screen</small></span><span class="chev">›</span></button>
+  <button type="button" class="menuitem dangerbtn" id="deleteAccountBtn"><i>🗑️</i><span>Delete account<small>Permanent — read first</small></span><span class="chev">›</span></button>
+</aside>
+
+<!-- translation modal -->
+<div class="modal" id="langModal" role="dialog" aria-label="Choose language">
+  <div class="sheet">
+    <div class="row"><div><h2 style="color:var(--deep)">🌐 Translation</h2><p class="small">Default: English.</p></div>
+    <button class="iconbtn auto" id="langClose" style="background:var(--lav);color:var(--deep)" aria-label="Close">✕</button></div>
+    <div class="langgrid" id="langGrid"></div>
   </div>
 </div>
-<div id="tab-wallet" class="hidden">
-    <div class="card">
-    <h4 class="gold">👤 MY PROFILE & PAYOUT SETTINGS</h4>
-    <p class="muted" style="margin-top:6px">Full Name: <b id="pFullName">-</b></p>
-    <p class="muted">Username: <b id="pUserName">-</b> • Country: <b id="pCountry">-</b></p>
-    <p class="muted">Invited By (Sponsor): <b id="pSponsor">Founder/Owner</b></p>
-    <div style="display:flex;gap:6px;margin-top:8px"><input id="refLink" readonly style="margin:0"><button class="btn btn-blue" style="width:auto;padding:0 14px;margin:0" onclick="copyRef()">COPY</button></div>
-    <select id="payMethod" style="margin-top:8px"><option value="GCash (PHP)">📱 GCash (Philippines)</option><option value="PayPal (USD)">💳 PayPal (International USD)</option><option value="Pi Wallet">🥧 Pi Network Wallet</option></select>
-          <input id="payDetails" type="text" placeholder="Enter GCash Number / PayPal Email / Pi Address">
-    <button class="btn btn-green" onclick="savePayout()">💾 SAVE PAYOUT METHOD</button>
-    <p class="muted" style="margin-top:8px;line-height:1.4">📜 <b>RULES:</b> 1) Complete 20/20 Daily Ads + Login Ad. 2) New invites must finish 30d Check-In + Ads to qualify points. 3) 1 Device/IP per user. 4) Season rewards depend 100% on actual Ad Revenue.</p>
-    <button class="btn" style="background:#dc2626;margin-top:10px" onclick="logoutUser()">🚪 LOG OUT</button>
-  </div>
-  <div id="founderAdminCard" class="card hidden" style="border-color:#fbbf24">
-    <h4 class="gold">👑 FOUNDER ADMIN PANEL (VIP IP + DEVICE LOCKED)</h4><div id="adminUserList" class="muted" style="margin-top:6px">Loading users...</div>
+
+<!-- how to play modal -->
+<div class="modal" id="gameModal" role="dialog" aria-label="Game details">
+  <div class="sheet">
+    <div class="row"><div><h2 id="gameTitle" style="color:var(--deep)">Game</h2><p class="small" id="gameSub"></p></div>
+    <button class="iconbtn auto" id="gameClose" style="background:var(--lav);color:var(--deep)" aria-label="Close">✕</button></div>
+    <p id="gameDesc" style="font-weight:800;line-height:1.6;margin:14px 0"></p>
+    <div class="notice">🎯 <b>3,000 levels</b> · Levels 1–5 open, the rest unlock as you win. Heroes, skins, armor &amp; power-ups in the shop. An ad may appear at level start — never mid-game.</div>
+    <div class="notice" style="margin-top:10px;background:#e5f8ee;border-color:#a9e8c6">🛡️ <b>Your progress is saved as you play</b> — an accidental drag-down will not lose your game.</div>
+    <button class="btn" id="playGameBtn" style="margin-top:16px">▶ Play Level 1</button>
   </div>
 </div>
-  
-<script>(function(s){s.dataset.zone='12339774',s.src='https://vemtoutcheeg.com'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<!-- owner secret admin entry: eye icon opens ONLY this prompt.
+     Admin content is held unrendered and appears only after unlock. -->
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Panel — owner secret code">
+  <div class="sheet" style="background:linear-gradient(140deg,#2b1b63,#4b2fb3);color:#fff">
+    <div class="row"><div><h2 style="font-size:1.35rem">🔒 Admin Panel — Owner only</h2>
+    <p class="small" style="color:#ddd3ff;margin-top:4px">👁 The eye opens <b>only this prompt</b>. No code or wrong code = <b>no Admin content</b>. No Admin entry in menu/Profile or Community.</p></div>
+    <button class="iconbtn auto" id="adminClose" style="background:rgba(255,255,255,.18);color:#fff" aria-label="Close">✕</button></div>
+    <p style="margin-top:11px;font-weight:800;line-height:1.5">🔑 Your secret code is <b>separate</b> — not username, email or password. Only you know it; never send it in chat. You set your <b>real code later</b>, when everything is okay, through the secure server flow.</p>
+    <p style="margin-top:9px;font-weight:800;line-height:1.5">This preview has <b>no real code to check yet</b>, so it <b>cannot unlock here — for you or anyone</b>. The panel opens only in the live app after you set your real code.</p>
+    <div id="adminUnlockWrap">
+      <label for="adminPin" style="color:#fff">Secret code</label>
+      <input id="adminPin" type="password" autocomplete="off" placeholder="Enter your secret code" aria-label="Owner secret code, separate from username, email and password">
+      <button type="button" class="btn" id="adminUnlockBtn" style="margin-top:12px;background:#ffb703;color:#4a3200;box-shadow:none">🔐 Unlock Admin Panel</button>
+      <p class="tiny" style="color:#e6deff;margin-top:10px;line-height:1.5"><b>5 wrong codes lock this prompt for 60 seconds</b> — closing/reopening the eye does not reset it. No code is shown or saved. Live unlock: owner login + 2FA + server owner role + secret-code hash + rate limit + audit log.</p>
+    </div>
+    <p id="adminError" role="alert" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- delete account -->
+<div class="modal" id="deleteModal" role="dialog" aria-label="Delete account">
+  <div class="sheet">
+    <div class="row"><div><h2 style="color:#b42318">🗑️ Delete account</h2><p class="small" style="margin-top:4px">Please read first — this cannot be undone.</p></div>
+    <button class="iconbtn auto" id="deleteClose" style="background:var(--lav);color:var(--deep)" aria-label="Close">✕</button></div>
+    <div class="rules" style="margin-top:14px">
+      <div class="rule"><i>⚠️</i><span>Deleting is <b>permanent</b>: profile, Points, Game Coins, Binary Points and unpaid Payout/Season Prize balance are lost, and your binary position is closed by server rules.</span></div>
+      <div class="rule"><i>🔐</i><span>Deleting requires <b>password re-entry + identity confirmation</b> — never one accidental tap.</span></div>
+    </div>
+    <button type="button" class="btn secondary" id="deleteCancelBtn" style="margin-top:16px">Cancel — keep my account</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  const SB_URL = 'https://' + 'sruxmkbwlgrpfxcpztud.supabase.co';
-const SB_KEY = 'sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx';
-const sb = supabase.createClient(SB_URL, SB_KEY);
-const MONETAG_URL = atob('aHR0cHM6Ly9vdGlldS5jb20vNC85MDk5Mjgy');
-const CPAGRIP_URL = atob('aHR0cHM6Ly90cmlhbmdsZXJvY2tlcnMuY29tLzE3ODUzMjc=');
-
-
-
-let curUser = null, playMins = 0, userIP = '', allCache = [];
-const devId = localStorage.getItem('wcb_dev') || ('DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase());
-localStorage.setItem('wcb_dev', devId);
-fetch('https://ipify.org').then(r => r.json()).then(d => { userIP = d.ip; }).catch(() => {});
-try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
-function toggleEye(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
-function setLang(l) { const m = { en: ['⚔️ WORLD COUNTRY BATTLE', 'WELCOME!', 'LOG IN'], tl: ['⚔️ LABANAN NG BANSA', 'MALIGAYANG PAGDATING!', 'MAG-LOG IN'], ar: ['⚔️ معركة دول العالم', 'مرحباً بك!', 'تسجيل الدخول'], es: ['⚔️ BATALLA MUNDIAL', '¡BIENVENIDO!', 'INICIAR SESIÓN'], hi: ['⚔️ विश्व देश युद्ध', 'स्वागत है!', 'लॉग इन'], id: ['⚔️ PERTEMPURAN NEGARA', 'SELAMAT DATANG!', 'MASUK'] }[l] || []; if (m[0]) document.querySelector('.logo').innerText = m[0]; if (m[1]) document.getElementById('tWelcome').innerText = m[1]; if (m[2]) document.getElementById('tLoginBtn').innerText = '🔐 ' + m[2]; }
-  const COUNTRIES = ["🇵🇭 Philippines","🇴🇲 Oman","🇦🇪 United Arab Emirates","🇸🇦 Saudi Arabia","🇶🇦 Qatar","🇰🇼 Kuwait","🇧🇭 Bahrain","🇺🇸 United States","🇬🇧 United Kingdom","🇨🇦 Canada","🇦🇺 Australia","🇸🇬 Singapore","🇲🇾 Malaysia","🇮🇩 Indonesia","🇮🇳 India","🇯🇵 Japan","🇰🇷 South Korea","🇪🇸 Spain","🇫🇷 France","🇩🇪 Germany","🇮🇹 Italy","🇧🇷 Brazil","🇲🇽 Mexico","🇳🇬 Nigeria","🇿🇦 South Africa","🇪🇬 Egypt","🇹🇷 Turkey","🇹🇭 Thailand","🇻🇳 Vietnam","🌍 Other Nation"];
-const cs = document.getElementById('regCountry'); if (cs) COUNTRIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cs.appendChild(o); });
-function flagOf(c) { return (c || '🌍').split(' ')[0]; }
-function toggleDrawer() { document.getElementById('drawer').classList.toggle('open'); }
-function toggleAuth(reg) { document.getElementById('loginBox').classList.toggle('hidden', reg); document.getElementById('regBox').classList.toggle('hidden', !reg); }
-function nav(t) { ['games', 'community', 'rankings', 'wallet'].forEach(x => document.getElementById('tab-' + x).classList.toggle('hidden', x !== t)); document.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('active', ['games', 'community', 'rankings', 'wallet'][i] === t)); }
-function commView(v) { ['tree', 'active', 'follow', 'chat'].forEach(x => document.getElementById('c-' + x).classList.toggle('hidden', x !== v)); }
-                     function triggerMonetagAd() { window.open(MONETAG_URL, '_blank'); }
-function showRewardedVideoAd(cb) { triggerMonetagAd(); if (cb) setTimeout(cb, 1500); }
-async function registerUser() {
-  const fn = document.getElementById('regName').value.trim(), u = document.getElementById('regUser').value.trim().replace(/^@/, '').toLowerCase();
-  const em = document.getElementById('regEmail').value.trim().toLowerCase(), p = document.getElementById('regPass').value, p2 = document.getElementById('regPass2').value;
-  const c = document.getElementById('regCountry').value, ref = (document.getElementById('regRef').value.trim().replace(/^@/, '').toLowerCase()) || 'cheroy13';
-  if (!fn || !u || !em || !p || !c) return alert('Please fill in all fields including Country!');
-    if (p !== p2) return alert('Passwords do not match!');
-  const { data: dup } = await sb.from('players').select('id').or(`name.eq.@${u},device_id.eq.${devId}`);
-  if (dup && dup.length > 0 && u !== 'cheroy13') return alert('Username or Device already registered!');
-  const { data: dl } = await sb.from('players').select('leg').eq('referred_by', '@' + ref);
-  const lC = (dl || []).filter(x => x.leg === 'LEFT').length, rC = (dl || []).filter(x => x.leg === 'RIGHT').length;
-  const row = { full_name: fn, name: '@' + u, country: c, device_id: devId, ref_code: u, referred_by: '@' + ref, leg: lC <= rC ? 'LEFT' : 'RIGHT', binary_leg: lC <= rC ? 'LEFT' : 'RIGHT', points: 250, coins: 500, payout_account: `${em}|${p}|${userIP}` };
-  const { data, error } = await sb.from('players').insert([row]).select().single();
-    if (error) return alert('Error: ' + error.message); enterApp(data);
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var toastTimer;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},3400)}
+/* watchdog: if anything hiccups, tell the user to tap again instead of freezing silently */
+var lastErrorToast=0;
+window.addEventListener("error",function(){var now=Date.now();if(now-lastErrorToast>8000){lastErrorToast=now;try{toast("Something hiccuped — please tap again.")}catch(e){}}});
+/* navigation + drag-down/refresh-safe session.
+   While logged in, accidental drag-down (pull-to-refresh) must never return to
+   Welcome Back or lose the game face: overscroll is blocked in CSS + the touch
+   guard below, and the current tab/page, open game face, scroll spot and Back
+   stack are kept in the page address (#inside/games/pi/game-2) and in
+   sessionStorage, then restored after any reload. Only Log out (exitApp) or an
+   expired session clears this and shows Welcome Back again. */
+var inside=false,currentView="auth",viewStack=[],currentMode="non-pi",openGameIndex=-1;
+var adminUnlocked=false; /* in-memory only; refresh/logout/leaving Admin re-locks */
+var VALID_VIEWS=["home","games","community","leaderboard","wallet","profile","admin"];
+var MODE_LABELS={owner:"⭐ Dashboard",pi:"π Pi Browser mode — same dashboard","non-pi":"🔐 Non-Pi mode — same dashboard"};
+function setMode(mode){
+  currentMode=MODE_LABELS[mode]?mode:"owner";
+  var b=$("#modeBadge");if(b)b.textContent=MODE_LABELS[currentMode];
+  $$("[data-owner-only]").forEach(function(el){el.style.setProperty("display",currentMode==="owner"?(el.classList.contains("menuitem")?"flex":"block"):"none","important")});
 }
-async function loginUser() {
-  const inp = document.getElementById('loginEmail').value.trim().toLowerCase(), pw = document.getElementById('loginPass').value;
-  if (!inp || !pw) return alert('Enter Username/Email and Password!');
-  const uname = inp.startsWith('@') ? inp : '@' + inp;
-  const { data: list } = await sb.from('players').select('*');
-    const found = (list || []).find(x => (x.name || '').toLowerCase() === uname || (x.payout_account || '').toLowerCase().startsWith(inp + '|'));
-  if (!found) return alert('Account not found! Please Register first.');
-  if (found.payout_account && found.payout_account.includes('|') && found.payout_account.split('|')[1] !== pw) return alert('Wrong password!');
-  enterApp(found);
+function saveSession(){
+  try{
+    if(inside){
+      sessionStorage.setItem("wcb-preview-session",JSON.stringify({
+        view:currentView==="admin"?"home":currentView,
+        mode:currentView==="admin"?"non-pi":currentMode,game:openGameIndex,
+        scroll:Math.round(window.scrollY||0),
+        stack:viewStack.filter(function(v){return v!=="admin"}).slice(-12)
+      }));
+    }else{
+      sessionStorage.removeItem("wcb-preview-session");
+    }
+  }catch(e){}
 }
-async function loginGoogle() { const em = prompt('Enter your Gmail address:'); if (!em || !em.includes('@')) return; const u = '@' + em.split('@')[0].replace(/[^a-z0-9]/gi, '').toLowerCase(); const { data: ex } = await sb.from('players').select('*').eq('name', u).maybeSingle(); if (ex) return enterApp(ex); alert('Gmail verified! Complete your Country & Password in Register.'); toggleAuth(true); document.getElementById('regEmail').value = em; document.getElementById('regUser').value = u.slice(1); }
-async function loginPi() { try { const a = await Pi.authenticate(['username']); const { data } = await sb.from('players').select('*').eq('name', '@' + a.user.username.toLowerCase()).maybeSingle(); if (data) enterApp(data); else { alert('Pi connected! Finish registration.'); toggleAuth(true); document.getElementById('regUser').value = a.user.username; } } catch (e) { alert('Open inside Pi Browser for Pi Login.'); } }
-  async function forgotPassword() { const inp = prompt('Enter your Username or Gmail:'); if (!inp) return; const { data: list } = await sb.from('players').select('*'); const f = (list || []).find(x => (x.name || '').toLowerCase() === (inp.startsWith('@') ? inp : '@' + inp).toLowerCase() || (x.payout_account || '').toLowerCase().startsWith(inp.toLowerCase() + '|')); alert(f && f.payout_account && f.payout_account.includes('|') ? 'Your password is: ' + f.payout_account.split('|')[1] : 'Account not found.'); }
-function checkPiStatus() { alert(typeof Pi !== 'undefined' ? 'Pi SDK v2.0 Connected ✅' : 'Open inside Pi Browser.'); }
-function enterApp(u) {
-  curUser = u; localStorage.setItem('wcb_user', JSON.stringify(u));
-  document.getElementById('authSection').classList.add('hidden');
-  document.getElementById('appSection').classList.remove('hidden');
-  document.querySelectorAll('.menu-btn,.tabs').forEach(el => el.classList.remove('hidden'));
-    const dispUser = (u.name && !u.name.includes('@gmail')) ? u.name : ('@' + (u.ref_code || 'cheroy13'));
-  document.getElementById('uiUser').innerText = flagOf(u.country) + ' ' + dispUser;
-  document.getElementById('uiPts').innerText = u.points || 0;
-  document.getElementById('uiCoins').innerText = u.coins || 0;
-  document.getElementById('uiStreak').innerText = u.daily_streak || 0;
-  document.getElementById('uiUpline').innerText = u.referred_by || 'Founder/Owner';
-  document.getElementById('pFullName').innerText = u.full_name || dispUser;
-    document.getElementById('pUserName').innerText = dispUser;
-  document.getElementById('pCountry').innerText = u.country || '🌍 Global';
-  document.getElementById('pSponsor').innerText = u.referred_by || 'Founder/Owner';
-  document.getElementById('refLink').value = location.origin + '/?ref=' + (u.ref_code || 'cheroy13');
-  if (u.payout_method) document.getElementById('payMethod').value = u.payout_method;
-  loadLiveData();
+function persistState(){
+  try{
+    if(inside){
+      var hash="#inside/"+(currentView==="admin"?"home":currentView)+"/"+(currentView==="admin"?"non-pi":currentMode);
+      if(currentView==="games"&&openGameIndex>=0)hash+="/game-"+openGameIndex;
+      history.replaceState(null,"",hash);
+    }else{
+      history.replaceState(null,"","#welcome");
+    }
+  }catch(e){}
+  saveSession();
+}
+/* keep the saved scroll spot fresh so a refresh lands where the user was */
+var scrollSaveTimer=null,lastSavedScroll=-999;
+window.addEventListener("scroll",function(){
+  if(!inside||scrollSaveTimer)return;
+  if(Math.abs((window.scrollY||0)-lastSavedScroll)<60)return;
+  scrollSaveTimer=setTimeout(function(){scrollSaveTimer=null;lastSavedScroll=window.scrollY||0;saveSession()},500);
+},{passive:true});
+window.addEventListener("pagehide",saveSession);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveSession()});
+/* Touch guard for browsers/webviews that ignore overscroll-behavior: while
+   logged in, a downward drag that starts at the very top (page, game sheet,
+   drawer or other inner scroller) is pull-to-refresh, not scrolling — stop it
+   so the page/game face stays. Dragging anywhere else scrolls normally. */
+/* Decide ONCE per touch (not on every touchmove) whether this drag could be
+   pull-to-refresh, so scrolling stays smooth and never hangs the phone. */
+var touchStartY=null,touchGuardAtTop=false;
+document.addEventListener("touchstart",function(e){
+  if(!inside||e.touches.length!==1){touchStartY=null;touchGuardAtTop=false;return}
+  touchStartY=e.touches[0].clientY;
+  var scroller=e.target&&e.target.closest?e.target.closest(".sheet,.drawer,.treewrap,.tablewrap"):null;
+  touchGuardAtTop=scroller?scroller.scrollTop<=0:((window.scrollY||0)<=0||!!document.querySelector(".modal.on"));
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(touchStartY===null||!touchGuardAtTop||e.touches.length!==1)return;
+  if(e.touches[0].clientY-touchStartY>0&&e.cancelable)e.preventDefault();
+},{passive:false});
+document.addEventListener("touchend",function(){touchStartY=null;touchGuardAtTop=false},{passive:true});
+document.addEventListener("touchcancel",function(){touchStartY=null;touchGuardAtTop=false},{passive:true});
+var viewEls=$$(".view"),navBtns=$$(".bottomnav button");
+var built={};
+function lockAdmin(){
+  adminUnlocked=false;built.admin=false;
+}
+function ensureAdmin(){
+  /* No Admin content is shipped in this page. Live Admin content is served
+     by the server only after owner authentication/authorization, 2FA and
+     secret-code verification, so there is nothing to render here. */
+  return;
+}
+function ensureBuilt(view){
+  if(view==="admin")ensureAdmin();
+  else if(view==="games"&&window.__ensureGames)window.__ensureGames();
+  else if(view==="community"&&window.__ensureTree)window.__ensureTree();
+  else if(view==="leaderboard"&&window.__ensureBoard)window.__ensureBoard();
+}
+function enterApp(view,mode){
+  inside=true;viewStack=[];setMode(mode||currentMode);
+  document.body.classList.remove("locked");
+  $("#menuBtn").classList.remove("hidden");
+  go(view||"home",{replace:true});
+}
+function exitApp(){
+  lockAdmin();$("#adminModal").classList.remove("on");
+  inside=false;viewStack=[];currentView="auth";openGameIndex=-1;
+  $("#gameModal").classList.remove("on");
+  document.body.classList.add("locked");
+  $("#menuBtn").classList.add("hidden");$("#backBtn").classList.add("hidden");
+  viewEls.forEach(function(v){v.classList.toggle("on",v.id==="view-auth")});
+  setPublicFace(true);$("#piCard").hidden=true;$("#piGate").hidden=true;
+  $("#loginCard").hidden=true;$("#registerCard").hidden=true;
+  navBtns.forEach(function(b){b.classList.remove("on")});
+  closeDrawer();window.scrollTo({top:0,behavior:"instant"});persistState();
+  toast("Logged out — Welcome Back screen is first again.");
+}
+function go(view,opts){
+  opts=opts||{};
+  if(view==="admin"&&!adminUnlocked){
+    toast("🔒 Admin Panel is locked — enter the secret code first.");
+    openAdminGate();
+    view=inside?(currentView!=="admin"?currentView:"home"):"auth";
   }
-  function copyRef() { const r = document.getElementById('refLink'); r.select(); navigator.clipboard?.writeText(r.value); alert('Invite Link Copied: ' + r.value); }
-function playGame(pg) { triggerMonetagAd(); location.href = `${pg}?u=${encodeURIComponent(curUser.name)}&c=${encodeURIComponent(curUser.country || '🌍 Global')}&pts=${curUser.points || 0}&coins=${curUser.coins || 0}`; }
-async function watchFeaturedAd() {
-  if (!curUser) return; triggerMonetagAd();
-  const today = new Date().toISOString().slice(0, 10), k = 'ads_' + today, cnt = +(localStorage.getItem(k) || 0);
-  if (cnt >= 20) return alert('20 / 20 Daily Ads completed today! Come back tomorrow.');
-  const nCnt = cnt + 1; localStorage.setItem(k, nCnt); document.getElementById('adCnt').innerText = nCnt;
-    const bonus = nCnt === 20 ? 650 : 150, np = (curUser.points || 0) + bonus, nc = (curUser.coins || 0) + 200;
-  await sb.from('players').update({ points: np, coins: nc }).eq('id', curUser.id);
-  curUser.points = np; curUser.coins = nc; enterApp(curUser);
-  if (nCnt === 20) alert('🎉 20/20 Daily Ads Task Complete! +500 Bonus PTS awarded!');
+  if(currentView==="admin"&&view!=="admin")lockAdmin();
+  if(!inside&&view!=="auth"){toast("Login first — the dashboard, menu and tabs are inside.");view="auth"}
+  var scrollTo=null;
+  if(view==="binary"){view="community";scrollTo="comm-binary"}
+  if(inside&&!opts.replace&&!opts.fromBack&&currentView!=="auth"&&currentView!==view)viewStack.push(currentView);
+  if(view!=="games"&&openGameIndex>=0){openGameIndex=-1;$("#gameModal").classList.remove("on")}
+  currentView=view;
+  ensureBuilt(view); /* heavy tabs build only when first opened */
+  viewEls.forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
+  navBtns.forEach(function(b){b.classList.toggle("on",b.dataset.go===view)});
+  var shown=document.getElementById("view-"+view);
+  if(shown&&!shown.classList.contains("on"))shown.classList.add("on"); /* watchdog recovery */
+  var bb=$("#backBtn");
+  if(inside&&view!=="home"&&view!=="auth")bb.classList.remove("hidden");else bb.classList.add("hidden");
+  closeDrawer();window.scrollTo({top:0,behavior:"instant"});persistState();
+  if(view==="community")setTimeout(fitTree,30);
+  if(scrollTo)setTimeout(function(){var el=document.getElementById(scrollTo);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},80);
 }
-async function claimStreak() {
-  if (!curUser) return; triggerMonetagAd();
-    const today = new Date().toISOString().slice(0, 10);
-  if (curUser.last_kyc_ad_date === today) return alert('30-Day Check-In already claimed today!');
-  const ns = Math.min(30, (curUser.daily_streak || 0) + 1), np = (curUser.points || 0) + 200;
-  await sb.from('players').update({ daily_streak: ns, kyc_ad_days: ns, last_kyc_ad_date: today, is_kyc_qualified: ns >= 30, points: np }).eq('id', curUser.id);
-  curUser.daily_streak = ns; curUser.is_kyc_qualified = ns >= 30; curUser.points = np; enterApp(curUser);
+$("#backBtn").onclick=function(){
+  if(!inside)return;
+  var prev=viewStack.pop()||"home";
+  if(prev==="auth")prev="home";
+  go(prev,{fromBack:true});
+};
+document.addEventListener("click",function(e){
+  var sc=e.target.closest("[data-scroll]");if(!sc)return;
+  var el=document.getElementById(sc.dataset.scroll);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  var t=e.target.closest("[data-toast]");if(t){toast(t.dataset.toast)}
+});
+/* welcome-back entry: public face = non-Pi Register/Log In + Continue with Pi Browser.
+   Pi Register/Log In live only inside Pi Browser (private simulation here hides the public face). */
+function setPublicFace(show){
+  $("#authHero").hidden=!show;$("#entryCard").hidden=!show;
+  $("#howJoining").hidden=!show;$("#secretAccessWrap").hidden=!show;
 }
-async function claimDaily() { if (!curUser) return; triggerMonetagAd(); const t = new Date().toISOString().slice(0, 10); if (curUser.last_daily_date === t) return alert('Daily Login already claimed today!'); const np = (curUser.points || 0) + 100; await sb.from('players').update({ last_daily_date: t, points: np }).eq('id', curUser.id); curUser.last_daily_date = t; curUser.points = np; enterApp(curUser); }
-  function openOfferwall() { triggerMonetagAd(); window.open(CPAGRIP_URL, '_blank'); }
-async function savePayout() { if (!curUser) return; const m = document.getElementById('payMethod').value, a = document.getElementById('payDetails').value.trim(); if (!a) return alert('Enter payout account!'); const em = (curUser.payout_account || '').split('|')[0] || '', pw = (curUser.payout_account || '').split('|')[1] || ''; const fullAcc = `${em}|${pw}|${userIP}|${m}:${a}`; await sb.from('players').update({ payout_method: m, payout_account: fullAcc }).eq('id', curUser.id); curUser.payout_method = m; curUser.payout_account = fullAcc; alert('Payout Method Saved! ✅'); }
-function toggleFollow(u) { const f = JSON.parse(localStorage.getItem('wcb_fol') || '[]'), i = f.indexOf(u); if (i > -1) f.splice(i, 1); else f.push(u); localStorage.setItem('wcb_fol', JSON.stringify(f)); loadLiveData(); }
-function addPost() {
-  if (localStorage.getItem('wcb_chat_ban') === '1') return alert('🚫 You are BANNED from Global Chat due to bad words / fighting.');
-  const inp = document.getElementById('postInput'), txt = inp.value.trim(); if (!txt) return;
-  const bad = /(fuck|shit|bitch|asshole|putang|gago|tanga|bobo|ulol|piste|yawa|buang|kill|idiot|stupid|scam)/i;
-    if (bad.test(txt)) { const w = +(localStorage.getItem('wcb_warn') || 0) + 1; localStorage.setItem('wcb_warn', w); if (w >= 3) { localStorage.setItem('wcb_chat_ban', '1'); return alert('🚫 3rd Strike! You are now BANNED from Global Chat.'); } return alert(`⚠️ Warning ${w}/3: Bad words and fighting are strictly prohibited!`); }
-  const feed = JSON.parse(localStorage.getItem('wcb_chat') || '[]');
-  feed.unshift({ u: document.getElementById('uiUser').innerText, t: txt, d: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-  localStorage.setItem('wcb_chat', JSON.stringify(feed.slice(0, 40))); inp.value = ''; loadLiveData();
+function showAuth(which){
+  setPublicFace(true);
+  $("#piCard").hidden=true;$("#piGate").hidden=true;$("#entryPi").setAttribute("aria-expanded","false");
+  $("#loginCard").hidden=which!=="login";
+  $("#registerCard").hidden=which!=="register";
+  $("#entryLogin").setAttribute("aria-expanded",which==="login"?"true":"false");
+  $("#entryRegister").setAttribute("aria-expanded",which==="register"?"true":"false");
+  var card=which==="login"?$("#loginCard"):$("#registerCard");
+  setTimeout(function(){
+    card.scrollIntoView({behavior:"smooth",block:"start"});
+    var first=card.querySelector("input");if(first)first.focus({preventScroll:true});
+  },60);
 }
-async function loadLiveData() {
-  const { data } = await sb.from('players').select('*').order('points', { ascending: false });
-    allCache = data || [];
-  document.getElementById('activeUsers').innerText = allCache.filter(x => x.is_kyc_qualified).length;
-  const kids = allCache.filter(x => (x.referred_by || '').toLowerCase() === (curUser.name || '').toLowerCase());
-  const L = kids.filter(x => x.leg === 'LEFT').map(x => `<div style="margin-top:4px">👤 ${x.name} (${x.ref_code || ''})</div>`).join('') || '<div class="muted">Open Slot</div>';
-  const R = kids.filter(x => x.leg === 'RIGHT').map(x => `<div style="margin-top:4px">👤 ${x.name} (${x.ref_code || ''})</div>`).join('') || '<div class="muted">Open Slot</div>';
-  document.getElementById('treeVisual').innerHTML = `<div class="gold">👑 HEAD: ${curUser.name} (${curUser.ref_code || 'cheroy13'})</div><div class="tree-grid"><div class="branch">⬅️ LEFT (${kids.filter(x=>x.leg==='LEFT').length})${L}</div><div class="branch">➡️ RIGHT (${kids.filter(x=>x.leg==='RIGHT').length})${R}</div></div>`;
-  const fol = JSON.parse(localStorage.getItem('wcb_fol') || '[]');
-    document.getElementById('activeList').innerHTML = allCache.map(x => `<div class="row"><span>${flagOf(x.country)} ${x.name}</span><button class="btn btn-blue" style="width:auto;padding:4px 10px;margin:0;font-size:12px" onclick="toggleFollow('${x.name}')">${fol.includes(x.name) ? '✓ Following' : '+ Follow'}</button></div>`).join('');
-  document.getElementById('followList').innerHTML = fol.length ? fol.map(u => `<div class="row"><span>🤝 ${u}</span><button class="btn" style="width:auto;padding:4px 10px;margin:0;font-size:12px;background:#dc2626" onclick="toggleFollow('${u}')">Unfollow</button></div>`).join('') : '<div class="muted">No following yet. Tap + Follow in Active Players!</div>';
-  const feed = JSON.parse(localStorage.getItem('wcb_chat') || '[]');
-  document.getElementById('feedList').innerHTML = feed.length ? feed.map(p => `<div class="row" style="flex-direction:column;align-items:flex-start"><div><b class="gold">${p.u}</b> <span class="muted">${p.d}</span></div><div style="margin-top:3px">${p.t}</div></div>`).join('') : '<div class="muted">No chat messages yet. Say hello!</div>';
-  const invCnt = {}; allCache.forEach(x => { if (x.is_kyc_qualified && x.referred_by) invCnt[x.referred_by] = (invCnt[x.referred_by] || 0) + 1; });
-  const topInv = Object.entries(invCnt).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  document.getElementById('topInviters').innerHTML = topInv.length ? topInv.map((x, i) => `<div class="row"><span>#${i + 1} ${x[0]}</span><b class="gold">${x[1]} Qualified</b></div>`).join('') : '<div class="muted">No qualified invites yet (30-Day Streak required).</div>';
-    renderGameRank();
-  if ((curUser.name || '').toLowerCase() === '@cheroy13') {
-    document.getElementById('founderAdminCard').classList.remove('hidden');
-    document.getElementById('adminUserList').innerHTML = allCache.map(x => `<div class="row" style="flex-direction:column;align-items:flex-start"><div><b>${x.full_name || x.name}</b> (${x.name}) • ${x.country || ''}</div><div class="muted">Sponsor: ${x.referred_by || '-'} | Pts: ${x.points || 0} | Info: ${(x.payout_account || '').split('|')[2] || x.device_id || ''}</div></div>`).join('');
+$("#entryRegister").onclick=function(){showAuth("register")};
+$("#entryLogin").onclick=function(){showAuth("login")};
+$("#goRegister").onclick=function(){showAuth("register")};
+$("#goLogin").onclick=function(){showAuth("login")};
+$("#entryGmail").onclick=function(){
+  toast("Continue with Gmail is for already registered/linked accounts only — existing users do not register again. New users must register first.");
+  var b=$("#entryRegister");b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse");
+};
+function showPiGate(){
+  setPublicFace(true);
+  $("#loginCard").hidden=true;$("#registerCard").hidden=true;$("#piCard").hidden=true;
+  $("#entryLogin").setAttribute("aria-expanded","false");
+  $("#entryRegister").setAttribute("aria-expanded","false");
+  $("#piGate").hidden=false;$("#entryPi").setAttribute("aria-expanded","true");
+  setTimeout(function(){$("#piGate").scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+function showPi(){
+  /* Private simulation of INSIDE Pi Browser: hide the whole public Welcome Back face
+     so the Pi Register/Log In portion is never presented as part of it. */
+  setPublicFace(false);
+  $("#loginCard").hidden=true;$("#registerCard").hidden=true;$("#piGate").hidden=true;
+  $("#entryLogin").setAttribute("aria-expanded","false");
+  $("#entryRegister").setAttribute("aria-expanded","false");
+  $("#piCard").hidden=false;$("#entryPi").setAttribute("aria-expanded","true");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function showPublicFace(){
+  setPublicFace(true);
+  $("#piCard").hidden=true;$("#piGate").hidden=true;
+  $("#loginCard").hidden=true;$("#registerCard").hidden=true;
+  $("#entryPi").setAttribute("aria-expanded","false");
+  $("#entryLogin").setAttribute("aria-expanded","false");
+  $("#entryRegister").setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+$("#entryPi").onclick=showPiGate;
+$("#piBackBtn").onclick=showPublicFace;
+function piFocusRegister(){
+  $("#piRegisterHeading").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){$("#piFullName").focus({preventScroll:true})},350);
+}
+function piFocusLogin(){
+  $("#piLoginHeading").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){$("#piLoginId").focus({preventScroll:true})},350);
+}
+$("#piGoRegister").onclick=piFocusRegister;
+$("#piGoRegister2").onclick=piFocusRegister;
+$("#piChoiceRegister").onclick=piFocusRegister;
+$("#piChoiceLogin").onclick=piFocusLogin;
+$("#piLinkedBtn").onclick=function(){enterApp("home","pi");toast("π Pi Browser mode — already linked, straight to the same dashboard. No new account.")};
+$("#piRegisterForm").addEventListener("submit",function(e){
+  e.preventDefault();var err=$("#piFormError");err.textContent="";
+  if(!$("#piFullName").value.trim()||!$("#piEmail").value.trim()){err.textContent="Please fill in your Full Name and Email Address.";return}
+  if($("#piEmail").value.indexOf("@")<1){err.textContent="Please enter a valid Email Address.";return}
+  if($("#piPass").value.length<8){err.textContent="Password must be at least 8 characters.";return}
+  if($("#piPass").value!==$("#piPass2").value){err.textContent="Passwords do not match.";return}
+  var sponsor=$("#piInviter").value.trim()||"cheroy13";$("#piInviter").value=sponsor;
+  enterApp("home","pi");
+  toast("π Pi account preview inside — same dashboard as non-Pi users. Real Pi registration saves via Pi authentication + secure database in the rebuild. Referral Code: "+sponsor);
+});
+$("#piLoginForm").addEventListener("submit",function(e){
+  e.preventDefault();enterApp("home","pi");
+  toast("Welcome back! π Pi Browser mode — same dashboard, no new account. Real Pi log-in connects through the Pi SDK in the rebuild.");
+});
+function piPassMatchHint(){
+  var a=$("#piPass").value,b=$("#piPass2").value;
+  $("#piPassHint").textContent=!b?"Rewrite the same password to confirm it.":(a!==b?"⚠️ Passwords do not match yet.":"✓ Passwords match.");
+  $("#piPassHint").style.color=b&&a===b?"var(--green)":"";
+}
+$("#piPass").addEventListener("input",piPassMatchHint);
+$("#piPass2").addEventListener("input",piPassMatchHint);
+/* show / hide password eye toggles */
+$$(".eye").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var input=document.getElementById(btn.dataset.eye);if(!input)return;
+    var show=input.type==="password";
+    input.type=show?"text":"password";
+    btn.setAttribute("aria-pressed",show?"true":"false");
+    btn.setAttribute("aria-label",show?"Hide password":"Show password");
+    input.focus({preventScroll:true});
+  });
+});
+$("#registerForm").addEventListener("submit",function(e){
+  e.preventDefault();var err=$("#formError");err.textContent="";
+  if(!$("#fullName").value.trim()||!$("#username").value.trim()||!$("#email").value.trim()){err.textContent="Please fill in your real name, create a username, and add your Email Address.";return}
+  if($("#pass").value.length<8){err.textContent="Password must be at least 8 characters.";return}
+  if($("#pass").value!==$("#pass2").value){err.textContent="Passwords do not match.";return}
+  if(!$("#terms").checked){err.textContent="Please agree to the Terms & Rules (1 user, 1 name, 1 device).";return}
+  enterApp("home","non-pi");var sponsor=$("#inviter").value.trim()||"cheroy13";$("#inviter").value=sponsor;toast("Preview inside — real registration saves to the secure database in the rebuild. Referral Code: "+sponsor);
+});
+$("#loginForm").addEventListener("submit",function(e){e.preventDefault();enterApp("home","non-pi");toast("Welcome back! Existing accounts log in — no need to register again. Real login connects to the database in the rebuild.")});
+function passMatchHint(){
+  var a=$("#pass").value,b=$("#pass2").value;
+  $("#passHint").textContent=!b?"Rewrite the same password to confirm it.":(a!==b?"⚠️ Passwords do not match yet.":"✓ Passwords match.");
+  $("#passHint").style.color=b&&a===b?"var(--green)":"";
+}
+$("#pass").addEventListener("input",passMatchHint);
+$("#pass2").addEventListener("input",passMatchHint);
+/* copy invite */
+$("#copyBtn").onclick=function(){
+  var input=$("#inviteLink");input.select();
+  function done(){toast("Invite link copied! Share it with your friends.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done,function(){document.execCommand("copy");done()})}
+  else{document.execCommand("copy");done()}
+};
+$("#copyBtnDash").onclick=function(){
+  var input=$("#inviteLinkDash");input.select();
+  function done(){toast("Invite link copied! Share it with your friends.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done,function(){document.execCommand("copy");done()})}
+  else{document.execCommand("copy");done()}
+};
+$("#copyCodeBtn").onclick=function(){
+  function done(){toast("Referral Code copied: cheroy13")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("cheroy13").then(done,function(){done()})}
+  else done();
+};
+/* games */
+var games=[
+ {e:"🥊",n:"Arena Brawl 3D",c:"g1",u:"games/arena-brawl.html",d:"Country-hero anime fighters in the arena. Punch, kick, block, dash and unleash your special — landscape thumb buttons.",h:"How to Play: move with the left pad, attack with PUNCH / KICK / SPECIAL. Win rounds to unlock the next levels."},
+ {e:"🐉",n:"Dragon Wings 3D",c:"g2",u:"games/dragon-wings.html",d:"Ride Ember the dragon: flap, boost, dive and breathe fireballs against enemy dragons and bosses.",h:"How to Play: steer with the joystick, tap FIRE for fireballs, BOOST to speed up, SHIELD to block."},
+ {e:"🧱",n:"Block Craft 3D",c:"g3",u:"games/block-craft.html",d:"Chibi voxel-anime builders: mine, craft tools, place blocks, finish quests and battle slimes & golems.",h:"How to Play: move and jump, MINE blocks, PLACE to build, craft better tools, complete each level quest."},
+ {e:"🫧",n:"Bubble Epic 3D",c:"g4",u:"games/bubble-epic.html",d:"Cute sea heroes shoot magical bubbles: match 3, chain reactions, special bubbles and Bubble Monster bosses.",h:"How to Play: aim, SHOOT to match 3+ bubbles, SWAP for the next bubble, POWER for specials."},
+ {e:"🚌",n:"Jam Bus: Sandfall 3D",c:"g5",u:"games/jam-bus-sandfall.html",d:"Untangle the traffic jam: slide buses, match passengers by color and clear the sandfall before time runs out.",h:"How to Play: tap a bus to move it out, match passenger colors, and free every bus to win."},
+ {e:"➗",n:"Math & Algebra 3D",c:"g6",u:"games/math-algebra.html",d:"Race through math worlds: addition to algebra, timed challenges and boss quizzes that sharpen your brain.",h:"How to Play: answer correctly to move forward — faster answers earn more stars and coins."},
+ {e:"🍬",n:"Match-3 Candy Kingdom",c:"g1",u:"games/candy-kingdom.html",d:"Swap candies, clear jelly and frosting, Spark Equals and boosters.",h:"How to Play: swap candies to match 3 or more and finish the objective before moves run out."},
+ {e:"🌍",n:"Country Legends MOBA",c:"g2",u:"games/country-legends-moba.html",d:"Country-vs-country 5v5 MOBA with heroes, lanes, towers and Crystal.",h:"How to Play: move with the joystick, attack and use skills, destroy towers and the enemy Crystal."},
+ {e:"🦸",n:"Hero Rescue: Battle Arena",c:"g3",u:"games/hero-rescue.html",d:"Escape upward from deep underground through cage, pin and tower battles.",h:"How to Play: move, punch, kick and use your sword to defeat enemies and escape."},
+ {e:"🐍",n:"Snake Arena.io",c:"g4",u:"games/snake-arena.html",d:"Grow very long, find the gold next-level gate, skins, upgrades and FM Radio while playing.",h:"How to Play: steer with the joystick, eat and grow, BOOST carefully, then enter the gold gate."}
+];
+window.__ensureGames=function(){
+  if(built.games)return;built.games=true;
+  $("#gameGrid").innerHTML=games.map(function(g,i){
+    return '<article class="game '+g.c+'"><span class="lvl">3,000 levels</span><div class="emoji">'+g.e+'</div><h3>'+g.n+'</h3><p>'+g.d+'</p><button class="play" data-game="'+i+'">▶ Play · Lv 1–5 open</button></article>';
+  }).join("");
+};
+function openGame(i){
+  var g=games[i];if(!g)return;
+  openGameIndex=i;
+  $("#gameTitle").textContent=g.e+" "+g.n;$("#gameSub").textContent="3,000 levels · Levels 1–5 open";
+  $("#gameDesc").textContent=g.h;$("#gameModal").classList.add("on");
+  persistState(); /* refresh/drag-down now restores this same game face */
+}
+function closeGame(){
+  openGameIndex=-1;$("#gameModal").classList.remove("on");persistState();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-game]");if(!b)return;openGame(+b.dataset.game);
+});
+$("#gameClose").onclick=closeGame;
+$("#playGameBtn").onclick=function(){var g=games[openGameIndex];if(g&&g.u){if(window.WCB_ADS)WCB_ADS.maybeShow("games");location.href=g.u;}};
+$("#gameModal").addEventListener("click",function(e){if(e.target===this)closeGame()});
+/* community filter/search */
+function filterUsers(){
+  var q=$("#userSearch").value.trim().toLowerCase();
+  var f=$("#communityFilters .chip.on").dataset.filter,visible=0;
+  $$("#userList .userrow").forEach(function(r){
+    var ok=(!q||r.dataset.name.indexOf(q)>-1)&&(f==="all"||r.dataset.status.indexOf(f)>-1);
+    r.style.display=ok?"flex":"none";if(ok)visible++;
+  });
+  $("#communityEmpty").style.display=visible?"block":"block";
+  $("#communityEmpty h3").textContent=visible?"More real registered users will appear here":"No user matches that search yet";
+}
+$("#userSearch").addEventListener("input",filterUsers);
+$$("[data-follow]").forEach(function(b){b.addEventListener("click",function(){
+  var on=b.classList.toggle("on");b.textContent=on?"Following":"Follow";
+  toast(on?"Following ✓":"Unfollowed.");
+})});
+$("#communityFilters").addEventListener("click",function(e){
+  var c=e.target.closest(".chip");if(!c)return;
+  $$("#communityFilters .chip").forEach(function(x){x.classList.toggle("on",x===c)});filterUsers();
+});
+/* leaderboard chips */
+var seasonGoals={1:"1,000",2:"3,000",3:"5,000",4:"7,000",5:"10,000"},curSeason="1",curBoard="⭐ Overall Points";
+function renderBoard(){
+  $("#boardTitle").textContent="Top 10 — "+curBoard.replace(/^\S+\s/,"")+" · Season "+curSeason;
+  $("#boardDesc").textContent=curBoard.indexOf("Invites")>-1
+    ?"No qualified inviters yet. Only invites who finish KYC + 30 successive check-in days and pass fraud review count — dummy accounts never count, and no invite/Binary Points are credited before qualification. Each qualified invite earns the inviter +500 Invite Points. Test accounts are not counted in prize Top 10 places."
+    :curBoard.indexOf("Overall Points")>-1
+    ?"No ranked players yet. Overall Points come from daily check-in (+100 for all users), level clears (+20, 3-star +10, boss +50), daily tasks (+10 to +50), capped verified playtime and qualified invites (+500). No Points for viewing or clicking ads, and no forced 10x ad watching. Dummy, unqualified and test accounts are not counted in prize rankings."
+    :curBoard.indexOf("Binary Points")>-1
+    ?"No ranked players yet. Binary Points come from UPS-style left/right pairing: +500 volume per qualified invite on its leg, 500 Left + 500 Right = 1 pair = 1,000 Paired Binary Points, capped at 10 pairs per day, Invite bonuses follow the published rules. No Binary Points before an invite qualifies. Dummy, unqualified and test accounts are not counted in prize rankings."
+    :"No ranked players yet. Rankings come only from real registered users and real gameplay scores in this game. Dummy, unqualified and test accounts are not counted in prize rankings.";
+  var rows="";for(var i=1;i<=10;i++){rows+="<tr><td><b>"+i+"</b></td><td>—</td><td>—</td><td>—</td></tr>"}
+  $("#boardRows").innerHTML=rows;
+  $("#milestoneTitle").textContent="Season "+curSeason+" milestone: "+seasonGoals[curSeason]+" users";
+  $("#milestonePill").textContent="S"+curSeason+" · "+seasonGoals[curSeason];
+}
+$("#seasonChips").addEventListener("click",function(e){
+  var c=e.target.closest(".chip");if(!c)return;
+  $$("#seasonChips .chip").forEach(function(x){x.classList.toggle("on",x===c)});
+  curSeason=c.dataset.season;renderBoard();
+});
+$("#boardChips").addEventListener("click",function(e){
+  var c=e.target.closest(".chip");if(!c)return;
+  $$("#boardChips .chip").forEach(function(x){x.classList.toggle("on",x===c)});
+  curBoard=c.dataset.board;renderBoard();
+});
+window.__ensureBoard=function(){if(built.board)return;built.board=true;renderBoard()};
+/* binary tree */
+function slot(label){return '<div class="nodecard empty-slot"><div class="slotplus">+</div><b>Empty slot</b><span class="tiny">'+label+' position open</span></div>'}
+function node(inner,left,right){
+  var kids="";
+  if(left!==null)kids='<div class="tchildren"><div class="tchild"><span class="leg">◀ Left</span>'+left+'</div><div class="tchild"><span class="leg">Right ▶</span>'+right+'</div></div>';
+  return '<div class="tnode">'+inner+kids+'</div>';
+}
+function leaf(label){return node(slot(label||""),null,null)}
+function member(name,initial,placement,bg){
+  return '<div class="nodecard member"><div class="avatar" style="background:'+bg+';color:#fff">'+initial+'</div><b>@'+name+'</b>'
+    +'<span class="pill" style="margin-top:5px;padding:3px 8px">Member</span>'
+    +'<p class="tiny" style="margin-top:6px">'+placement+'</p>'
+    +'<p class="tiny" style="margin-top:5px">🌍 Flag · Status</p></div>';
+}
+/* Existing Supabase invitees placed in advance on cheroy13's left leg:
+   cheroy13 -> Left bryllv -> Left anne09. All other slots stay empty. */
+var anne09=node(member("anne09","A","◀ Left leg of @bryllv","linear-gradient(140deg,#7dd3fc,#2ea8ff)"),leaf("Left"),leaf("Right"));
+var bryllv=node(member("bryllv","B","◀ Left leg of @cheroy13","linear-gradient(140deg,#a5b4fc,#7c5cff)"),anne09,leaf("Right"));
+var root='<div class="nodecard root"><div class="avatar">C</div><b>@cheroy13 🇵🇭</b><span class="pill gold" style="margin-top:5px">Head of the tree</span><p class="tiny" id="rootMode" style="margin-top:5px">🔐 Non-Pi view · same position</p></div>';
+window.__ensureTree=function(){
+  if(built.tree)return;built.tree=true;
+  $("#tree").innerHTML=node(root,bryllv,leaf("Right"));
+};
+var zoom=1,userZoomed=false;
+function setZoom(z){zoom=Math.max(.4,Math.min(1.3,z));$("#tree").style.zoom=zoom}
+function fitTree(){if(userZoomed)return;var w=$("#treeWrap").clientWidth-20;if(w>0)setZoom(Math.min(1,w/660))}
+$("#treeModeChips").addEventListener("click",function(e){
+  var c=e.target.closest("[data-treemode]");if(!c)return;
+  $$("#treeModeChips .chip").forEach(function(x){x.classList.toggle("on",x===c)});
+  var pi=c.dataset.treemode==="pi";
+  $("#treeModeCaption").innerHTML=pi
+    ?"π <b>Pi Hub view:</b> the same account and the same binary tree — every position stays exactly the same. Pi is a linked sign-in mode, not a separate duplicate tree."
+    :"🔐 <b>Non-Pi view:</b> this is the one binary tree. Switch to Pi Hub view — every position stays exactly the same.";
+  var rm=$("#rootMode");if(rm)rm.textContent=pi?"π Pi Hub view · linked mode · same position":"🔐 Non-Pi view · same position";
+});
+$("#zoomIn").onclick=function(){userZoomed=true;setZoom(zoom+.12)};
+$("#zoomOut").onclick=function(){userZoomed=true;setZoom(zoom-.12)};
+/* drawer menu */
+var menu=[
+ ["🏠","Dashboard","Daily Tasks · check-in · season progress","home"],
+ ["🎮","Games","6 games · 3,000 levels each","games"],
+ ["👥","Community","Users, flags, follow, chat","community"],
+ ["🌳","Binary Tree","In Community · Left/Right pairing","binary"],
+ ["🏆","Leaderboards","Top 10 per game & qualified invites","leaderboard"],
+ ["👛","Wallet","PayPal Int'l · GCash PHP · Pi Wallet Address · $5/week","wallet"],
+ ["🎁","Bonus Draw & Follow","Bunot-bunot · Facebook · TikTok · YouTube · Twitter / X · Telegram","bonus"],
+ ["🌐","Translation","English (default) · 9 languages","lang"],
+ ["📜","Rules","1 user · 1 name · 1 device","rules"]
+];
+$("#menuList").innerHTML=menu.map(function(m){
+  return '<button class="menuitem" data-menu="'+m[3]+'"><i>'+m[0]+'</i><span>'+m[1]+'<small>'+m[2]+'</small></span><span class="chev">›</span></button>';
+}).join("");
+function openDrawer(){$("#drawer").classList.add("on");$("#scrim").classList.add("on")}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+$("#menuBtn").onclick=openDrawer;$("#drawerClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
+setMode(currentMode);
+$("#menuList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-menu]");if(!b)return;var a=b.dataset.menu;
+  if(a==="lang"){closeDrawer();$("#langModal").classList.add("on")}
+  else if(a==="rules"){go("home");toast("Rules: 1 user · 1 name · 1 device · 30 successive check-in days + KYC to qualify.")}
+  else if(a==="bonus"){closeDrawer();go("home");setTimeout(function(){var el=$("#bonusDraw");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+  else go(a);
+});
+$("#logoutBtn").onclick=function(){closeDrawer();exitApp()};
+$("#deleteAccountBtn").onclick=function(){$("#deleteModal").classList.add("on")};
+$("#deleteClose").onclick=function(){$("#deleteModal").classList.remove("on")};
+$("#deleteCancelBtn").onclick=function(){$("#deleteModal").classList.remove("on")};
+$("#deleteModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+/* Admin gate: the eye opens ONLY this locked prompt. No bypass link and no
+   self-service code creation: anyone who could invent a code could open it,
+   so this preview prompt never unlocks. Admin content is held unrendered
+   (ensureAdmin refuses while adminUnlocked is false, and nothing in this
+   preview sets it true). Empty/wrong codes stay locked; 5 wrong attempts
+   lock the prompt for 60 seconds and closing it does not reset attempts.
+   Live unlock replaces this with server owner role + 2FA + secret-code
+   hash check + rate limiting + audit log. No code is shown or saved. */
+var adminAttempts=0,adminLockUntil=0,adminLockTimer=null;
+function adminGateError(msg){$("#adminError").textContent=msg||""}
+function updateAdminLockout(){
+  var left=Math.ceil((adminLockUntil-Date.now())/1000);
+  var locked=left>0;
+  $("#adminPin").disabled=locked;
+  $("#adminUnlockBtn").disabled=locked;
+  if(locked){
+    adminGateError("🔒 Too many wrong codes. Locked — try again in "+left+" second"+(left===1?"":"s")+".");
+    if(!adminLockTimer)adminLockTimer=setInterval(function(){
+      if(Date.now()>=adminLockUntil){
+        clearInterval(adminLockTimer);adminLockTimer=null;adminAttempts=0;
+        adminGateError("You may try again — Admin still opens only in the live app with your real secret code.");
+      }
+      updateAdminLockout();
+    },500);
+  }
+  return locked;
+}
+function refreshAdminGate(){
+  $("#adminPin").value="";
+  updateAdminLockout();
+}
+function openAdminGate(){
+  refreshAdminGate();
+  if(Date.now()>=adminLockUntil)adminGateError("");
+  $("#adminModal").classList.add("on");
+  setTimeout(function(){
+    var f=$("#adminPin");
+    if(f&&!f.disabled)f.focus({preventScroll:true});
+  },60);
+}
+$("#secretAccessBtn").onclick=openAdminGate;
+$("#adminClose").onclick=function(){$("#adminModal").classList.remove("on");refreshAdminGate()};
+$("#adminModal").addEventListener("click",function(e){if(e.target===this){this.classList.remove("on");refreshAdminGate()}});
+function tryAdminUnlock(){
+  if(updateAdminLockout())return;
+  var code=$("#adminPin").value;$("#adminPin").value="";
+  if(!code){adminGateError("Enter the secret code first — no code, no Admin Panel.");return}
+  code="";adminAttempts++;
+  if(adminAttempts>=5){
+    adminLockUntil=Date.now()+60000;updateAdminLockout();
+  }else{
+    adminGateError("❌ Locked — this preview cannot verify a secret code, so the Admin Panel does not open here. "+(5-adminAttempts)+" attempt"+(5-adminAttempts===1?"":"s")+" left before a 60-second lock.");
   }
 }
-function renderGameRank() {
-    const g = document.getElementById('gameRankSel').value, el = document.getElementById('gameRankList');
-  if (g === 'countries') { const cm = {}; allCache.forEach(x => { const c = x.country || '🌍 Global'; cm[c] = (cm[c] || 0) + (x.points || 0); }); const tc = Object.entries(cm).sort((a, b) => b[1] - a[1]).slice(0, 10); el.innerHTML = tc.map((x, i) => `<div class="row"><span>#${i + 1} ${x[0]}</span><b class="gold">${x[1]} PTS</b></div>`).join(''); return; }
-  const top10 = [...allCache].sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 10);
-  el.innerHTML = top10.map((x, i) => `<div class="row"><span>#${i + 1} ${flagOf(x.country)} ${x.name}</span><b class="gold">${x[g + '_pts'] || x.points || 0} PTS</b></div>`).join('');
+$("#adminUnlockBtn").onclick=tryAdminUnlock;
+$("#adminPin").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();tryAdminUnlock()}
+});
+function scrollToId(id){setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},90)}
+/* wallet withdrawal */
+var wdMethod="GCash PHP";
+$("#methodGrid").addEventListener("click",function(e){
+  var b=e.target.closest("[data-method]");if(!b)return;
+  $$("#methodGrid button").forEach(function(x){x.classList.toggle("on",x===b)});
+  wdMethod=b.dataset.method;$("#wdAccountLabel").textContent=b.dataset.acct;$("#wdAccount").placeholder=b.dataset.ph;$("#wdError").textContent="";
+});
+$("#withdrawForm").addEventListener("submit",function(e){
+  e.preventDefault();var err=$("#wdError");err.textContent="";
+  var amt=parseFloat($("#wdAmount").value);
+  if(!amt||amt<=0){err.textContent="Please type the withdrawal amount in USD.";return}
+  if(amt<5){err.textContent="Minimum withdrawal is USD 5 per week (= 500 Payout Coins). Please enter 5.00.";return}
+  if(amt>5){err.textContent="First-phase weekly cap is USD 5 per user per week for points/binary payout — extra balance rolls to next week. Season Prize follows its season schedule.";return}
+  if(!$("#wdAccount").value.trim()){err.textContent="Please enter your "+$("#wdAccountLabel").textContent.toLowerCase()+".";return}
+  toast("Withdrawal requests open at 50,000 active users with a funded pool: USD "+amt.toFixed(2)+" via "+wdMethod+", one request per week, fees/net shown before confirm, KYC Verified ✅ required, target 7 business days after approval.");
+});
+/* points -> coins converter (preview math only; real balances from database) */
+function convertPreview(){
+  var v=parseFloat($("#convertPoints").value),hint=$("#convertHint");
+  if(!v||v<=0){hint.textContent="Type Points in multiples of 100 — 100 Points = 10 Game Coins, capped at 1,000 Points (100 Game Coins) per day.";return null}
+  if(v<100){hint.textContent="Minimum conversion is 100 Points = 10 Game Coins.";return null}
+  if(v%100!==0){hint.textContent="Please use multiples of 100 Points (100 Points = 10 Game Coins).";return null}
+  if(v>1000){hint.textContent="Daily cap: maximum 1,000 Points → 100 Game Coins per day.";return null}
+  hint.textContent=v+" Points = "+(v/10)+" Game Coins (in-game only — not cash, not Pi, not withdrawable; separate from Payout Coins).";
+  return v;
 }
-function logoutUser() { localStorage.removeItem('wcb_user'); localStorage.removeItem('wcb_founder_vip'); location.href = location.pathname; }
-setInterval(() => { if (!curUser) return; playMins++; document.getElementById('playMins').innerText = playMins; if (playMins % 5 === 0) { curUser.points = (curUser.points || 0) + 50; sb.from('players').update({ points: curUser.points }).eq('id', curUser.id); document.getElementById('uiPts').innerText = curUser.points; } }, 60000);
-  (async () => {
-  const p = new URLSearchParams(location.search), ref = p.get('ref'), f = p.get('founder'), saved = localStorage.getItem('wcb_user');
-  if (ref) { toggleAuth(true); document.getElementById('regRef').value = ref; }
-  if (saved) return enterApp(JSON.parse(saved));
-  if (f === 'cheroy13' || localStorage.getItem('wcb_founder_vip') === '1') { localStorage.setItem('wcb_founder_vip', '1'); const { data } = await sb.from('players').select('*').eq('name', '@cheroy13').maybeSingle(); if (data) enterApp(data); }
+$("#convertPoints").addEventListener("input",convertPreview);
+$("#convertBtn").onclick=function(){
+  var v=convertPreview();if(!v)return;
+  toast(v+" Points → "+(v/10)+" Game Coins, checked against your balance and the daily cap.");
+};
+
+/* $5 payout pilot calculators (preview math only; real pool/balances from server) */
+function fmt(n){return n.toLocaleString("en-US")}
+function payoutCalc(){
+  var v=parseFloat($("#payoutCalcPoints").value),hint=$("#payoutCalcHint");
+  if(!v||v<=0){hint.textContent="Type your Payout Points — 1,000 Payout Points = 100 Payout Coins = USD 1; 5,000 = 500 Payout Coins = USD 5 minimum withdrawal.";return}
+  var coins=Math.floor(v/10),usd=coins/100;
+  hint.textContent=fmt(v)+" Payout Points = "+fmt(coins)+" Payout Coins = USD "+usd.toFixed(2)+(usd>=5?" — reaches the USD 5 weekly minimum, once withdrawals open at 50,000 active users with a funded pool, you are eligible, and your queue slot is reserved. First-phase cap: USD 5 per user per week.":" — below the USD 5 weekly minimum; you need "+fmt(5000-v)+" more Payout Points to reach 5,000.");
+}
+$("#payoutCalcPoints").addEventListener("input",payoutCalc);
+$("#payoutCalcBtn").onclick=payoutCalc;
+function poolCalc(){
+  var v=parseFloat($("#poolCalc").value),hint=$("#poolCalcHint");
+  if(!v||v<=0){hint.textContent="Type a funded weekly pool in USD — for example USD 1,000 pays 200 users × USD 5. Paying all 50,000 active users USD 5 in one week would need USD 250,000.";return}
+  var users=Math.floor(v/5);
+  hint.textContent="A funded weekly pool of USD "+fmt(v)+" pays "+fmt(users)+" user"+(users===1?"":"s")+" × USD 5"+(users>=50000?" — enough for all 50,000 active users that week.":" — not all 50,000 active users (that would need USD 250,000/week), so eligible users are paid in transparent queue order and the rest roll to next week.");
+}
+$("#poolCalc").addEventListener("input",poolCalc);
+$("#poolCalcBtn").onclick=poolCalc;
+/* translation */
+var langs=[
+ ["en","🇬🇧 English","ltr",{welcome:"Welcome back!",login:"Log In",register:"Register / Create Account",create:"Confirm",translate:"Translate",home:"Home",games:"Games",community:"Community",leaderboard:"Leaderboards",wallet:"Wallet",usernameEmail:"Username or email",password:"Password"}],
+ ["fil","🇵🇭 Filipino","ltr",{welcome:"Maligayang Pagbabalik!",login:"Mag-login",register:"Magrehistro",create:"Gumawa ng Account",translate:"Isalin",home:"Home",games:"Mga Laro",community:"Komunidad",leaderboard:"Leaderboard",wallet:"Wallet",usernameEmail:"Username o email",password:"Password"}],
+ ["ceb","🇵🇭 Bisaya","ltr",{welcome:"Maayong Pagbalik!",login:"Login",register:"Register",create:"Himo og Account",translate:"Hubad",home:"Home",games:"Mga Duwa",community:"Komunidad",leaderboard:"Leaderboard",wallet:"Wallet",usernameEmail:"Username o email",password:"Password"}],
+ ["es","🇪🇸 Español","ltr",{welcome:"¡Bienvenido de nuevo!",login:"Iniciar sesión",register:"Registrarse",create:"Crear cuenta",translate:"Traducir",home:"Inicio",games:"Juegos",community:"Comunidad",leaderboard:"Clasificación",wallet:"Cartera",usernameEmail:"Usuario o correo",password:"Contraseña"}],
+ ["fr","🇫🇷 Français","ltr",{welcome:"Bon retour !",login:"Se connecter",register:"S'inscrire",create:"Créer un compte",translate:"Traduire",home:"Accueil",games:"Jeux",community:"Communauté",leaderboard:"Classement",wallet:"Portefeuille",usernameEmail:"Nom d'utilisateur ou e-mail",password:"Mot de passe"}],
+ ["ar","🇸🇦 العربية","rtl",{welcome:"مرحبًا بعودتك!",login:"تسجيل الدخول",register:"إنشاء حساب",create:"إنشاء الحساب",translate:"ترجمة",home:"الرئيسية",games:"الألعاب",community:"المجتمع",leaderboard:"المتصدرون",wallet:"المحفظة",usernameEmail:"اسم المستخدم أو البريد",password:"كلمة المرور"}],
+ ["hi","🇮🇳 हिन्दी","ltr",{welcome:"वापसी पर स्वागत है!",login:"लॉगिन",register:"रजिस्टर करें",create:"खाता बनाएं",translate:"अनुवाद",home:"होम",games:"गेम्स",community:"समुदाय",leaderboard:"लीडरबोर्ड",wallet:"वॉलेट",usernameEmail:"यूज़रनेम या ईमेल",password:"पासवर्ड"}],
+ ["id","🇮🇩 Indonesia","ltr",{welcome:"Selamat Datang Kembali!",login:"Masuk",register:"Daftar",create:"Buat Akun",translate:"Terjemahkan",home:"Beranda",games:"Permainan",community:"Komunitas",leaderboard:"Papan Peringkat",wallet:"Dompet",usernameEmail:"Nama pengguna atau email",password:"Kata sandi"}],
+ ["pt","🇵🇹 Português","ltr",{welcome:"Bem-vindo de volta!",login:"Entrar",register:"Registar",create:"Criar conta",translate:"Traduzir",home:"Início",games:"Jogos",community:"Comunidade",leaderboard:"Classificação",wallet:"Carteira",usernameEmail:"Utilizador ou e-mail",password:"Palavra-passe"}]
+];
+$("#translateBtn").onclick=function(){
+  if(!built.lang){built.lang=true;$("#langGrid").innerHTML=langs.map(function(l,i){return '<button data-lang="'+i+'" class="'+(i===0?"on":"")+'">'+l[1]+'</button>'}).join("")}
+  $("#langModal").classList.add("on");
+};
+$("#langClose").onclick=function(){$("#langModal").classList.remove("on")};
+$("#langModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+$("#langGrid").addEventListener("click",function(e){
+  var b=e.target.closest("[data-lang]");if(!b)return;var l=langs[+b.dataset.lang];
+  $$("#langGrid button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.documentElement.lang=l[0];document.documentElement.dir=l[2];
+  $$("[data-t]").forEach(function(el){var k=el.dataset.t;if(l[3][k])el.textContent=l[3][k]});
+  $("#langModal").classList.remove("on");
+  toast("Language: "+l[1].replace(/^\S+\s/,""));
+});
+/* Drag-down / refresh restore: if we were inside (logged in), come back to the
+   same tab/page, same open game face, same scroll spot and same Back stack —
+   never Welcome Back. The address hash survives even where sessionStorage is
+   cleared by an in-app browser; sessionStorage adds scroll + Back history.
+   Nothing saved (fresh visit, after Log out, expired session) = Welcome Back. */
+(function restoreSession(){
+  var saved=null;
+  try{
+    var raw=sessionStorage.getItem("wcb-preview-session")||"";
+    if(raw.charAt(0)==="{")saved=JSON.parse(raw);
+    else{
+      var old=/^(home|games|community|leaderboard|wallet|profile|admin)\/(owner|pi|non-pi)$/.exec(raw);
+      if(old)saved={view:old[1],mode:old[2]};
+    }
+  }catch(e){}
+  var m=/^#inside\/(home|games|community|leaderboard|wallet|profile|admin)\/(owner|pi|non-pi)(?:\/game-(\d+))?$/.exec(location.hash||"");
+  var view=m?m[1]:(saved&&saved.view),mode=m?m[2]:(saved&&saved.mode);
+  if(!view||VALID_VIEWS.indexOf(view)<0)return;
+  /* Admin/owner are never restored: refresh always re-locks Admin, and the
+     secret code must be entered again through the eye icon. */
+  if(view==="admin")view="home";
+  if(mode==="owner")mode="non-pi";
+  if(saved&&saved.view!==view)saved=null; /* stale extras from another page */
+  var game=(m&&m[3]!==undefined)?+m[3]:((saved&&typeof saved.game==="number")?saved.game:-1);
+  if(view!=="games")game=-1;
+  enterApp(view,mode);
+  if(saved&&Array.isArray(saved.stack)){
+    viewStack=saved.stack.filter(function(v){return VALID_VIEWS.indexOf(v)>=0&&v!==view&&v!=="admin"});
+    /* Back button visibility follows the restored stack too */
+    if(view!=="home")$("#backBtn").classList.remove("hidden");
+    saveSession();
+  }
+  if(game>=0&&games[game])openGame(game);
+  var y=(saved&&typeof saved.scroll==="number")?saved.scroll:0;
+  if(y>0)setTimeout(function(){window.scrollTo({top:y,behavior:"instant"})},60);
+  toast(game>=0
+    ?"🛡️ Drag-down / refresh kept your game open — same game face, still logged in. Only Log out returns to Welcome Back."
+    :"🛡️ Drag-down / refresh kept you on the same page, still logged in. Only Log out returns to Welcome Back.");
 })();
-  
-</script></body></html>
-<script src="wcb-fix.js"></script>
-<script src="pi-hub.js"></script>
-<script src="community-social.js"></script>
-<script src="real-supabase-sync.js"></script>
-<script src="monetag-real.js"></script>
-<script src="ads-master.js"></script>
-<script src="new-2games-3d.js"></script>
-<script src="wcb-utilities.js"></script>
+</script>
+<script src="wcb-config.js"></script><script src="wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="wcb-supabase.js"></script></body>
+</html>
