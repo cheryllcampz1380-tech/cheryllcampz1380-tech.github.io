@@ -33,3 +33,7 @@
 4. Owner phone test of branch preview: Welcome, login, all 10 game links,
    landscape, result screens, FM Radio, ads not mid-gameplay.
 5. Only then merge PR to `main`; keep backup branch for rollback.
+
+
+## Update 2026-12-19
+Supabase resumed by owner; players=3, auth.users=0, duplicates=0. Backup players_backup_20261219 (3 rows, RLS). Created game_scores, points_ledger, daily_checkins (RLS on) + unique lower(name) index. players RLS on, 'Allow all access' ALL/public policy still present until secure cutover. Candidate updated to 17 games; do not merge before owner phone test.
