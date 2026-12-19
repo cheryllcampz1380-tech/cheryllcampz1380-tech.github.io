@@ -535,10 +535,10 @@ details.card summary::after{content:"  ▾";color:var(--purple)}
     <button type="button" class="linkbtn" id="piBackBtn" style="padding-left:0">← Back to public Welcome Back face (private preview only)</button>
     <div style="margin-top:6px">
     <span class="pill" style="background:#5b35d6;color:#fff;border-color:#5b35d6">π Inside Pi Browser only · For Pi Network Users</span>
-    <span class="pill gold">Simulation — not live yet</span>
+    <span class="pill gold">Pi SDK connected</span>
     </div>
     <p class="hint" style="margin-top:9px">This Pi Register / Log In portion is <b>not part of the public Welcome Back face</b>. Pi users see it only after opening World Country Battle inside Pi Browser.</p>
-    <div class="notice warn" style="margin-top:12px">⚠️ <b>Simulation only — not live yet.</b> In the live app, this Pi Welcome Back / register portion is seen <b>only inside Pi Browser</b>, after <b>Pi Developer Portal registration</b> + <b>Pi SDK authentication</b>. Because that registration is not done yet, Pi users cannot see this portion yet.</div>
+    <div class="notice warn" style="margin-top:12px">π <b>Pi SDK authentication is live.</b> Tap <b>Continue with Pi Browser</b> and approve in Pi Browser — your Pi username is filled automatically. Server verification of your Pi identity completes the secure account linking.</div>
     <h2 style="margin-top:14px">Welcome Back to World Country Battle</h2>
     <p class="small" style="margin-top:6px;line-height:1.55">This portion is seen <b>only in Pi Browser, for Pi Network users</b>. After log-in, Pi users see the <b>same Dashboard</b> as non-Pi users — Daily Tasks, Games, Community, Leaderboards and Wallet.</p>
     <div class="pichoice">
@@ -683,7 +683,7 @@ details.card summary::after{content:"  ▾";color:var(--purple)}
       <div class="offerbox"><b>🧾 Verified completion</b>Any bonus is credited only when the provider verifies completion under its terms — never for random ad clicks.</div>
       <div class="offerbox"><b>📺 Separate from ads</b>Ordinary ads around menus/check-in are passive and capped. No Points are given for viewing or clicking them.</div>
     </div>
-    <button type="button" class="btn secondary" style="margin-top:13px" data-toast="Featured Bonus Offers are optional — maximum 10 per day, never required.">View Featured Bonus Offers →</button>
+    <button type="button" class="btn secondary" id="featuredOffersBtn" style="margin-top:13px">View Featured Bonus Offers →</button>
     <p class="hint" style="margin-top:9px">Available offers will appear here when they open.</p>
   </div>
 
@@ -1567,7 +1567,36 @@ function showPublicFace(){
   $("#entryRegister").setAttribute("aria-expanded","false");
   window.scrollTo({top:0,behavior:"instant"});
 }
-$("#entryPi").onclick=showPiGate;
+$("#entryPi").onclick=function(){
+  if(!window.WCB_PI||!WCB_PI.isPiBrowser()){showPiGate();return}
+  var btn=$("#entryPi");btn.disabled=true;
+  toast("π Opening Pi authentication… approve in Pi Browser.");
+  WCB_PI.authenticate().then(function(user){
+    btn.disabled=false;
+    var u=$("#piUsername");if(u)u.value=user.username;
+    enterApp("home","pi");
+    toast("Welcome, π "+user.username+"! Pi Browser mode — same dashboard, no new account.");
+  }).catch(function(err){
+    btn.disabled=false;
+    toast("π Pi log-in did not complete ("+((err&&err.message)||"unavailable")+"). Please try again inside Pi Browser — no fake log-in was made.");
+    showPiGate();
+  });
+};
+var featuredBtn=$("#featuredOffersBtn");
+if(featuredBtn)featuredBtn.onclick=function(){
+  if(window.WCB_PI&&WCB_PI.isPiBrowser()){
+    featuredBtn.disabled=true;
+    WCB_PI.showRewarded().then(function(r){
+      featuredBtn.disabled=false;
+      if(r&&r.result==="AD_REWARDED")toast("π Pi rewarded ad completed. Any bonus credits only after server verification — never for random ad clicks.");
+      else toast("π No Pi ad available right now — please try again later. Nothing was credited.");
+    });
+  }else if(window.WCB_ADS&&WCB_ADS.openBonusOffers()){
+    toast("🎁 Featured Bonus Offers opened — optional, maximum 10 per day, verified completion only.");
+  }else{
+    toast("🎁 Featured Bonus Offers are not available right now — please try again later.");
+  }
+};
 $("#piBackBtn").onclick=showPublicFace;
 function piFocusRegister(){
   $("#piRegisterHeading").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1590,11 +1619,11 @@ $("#piRegisterForm").addEventListener("submit",function(e){
   if($("#piPass").value!==$("#piPass2").value){err.textContent="Passwords do not match.";return}
   var sponsor=$("#piInviter").value.trim()||"cheroy13";$("#piInviter").value=sponsor;
   enterApp("home","pi");
-  toast("π Pi account preview inside — same dashboard as non-Pi users. Real Pi registration saves via Pi authentication + secure database in the rebuild. Referral Code: "+sponsor);
+  toast("π Pi account details noted — same dashboard as non-Pi users. Secure server saving/linking completes in the secure phase. Referral Code: "+sponsor);
 });
 $("#piLoginForm").addEventListener("submit",function(e){
   e.preventDefault();enterApp("home","pi");
-  toast("Welcome back! π Pi Browser mode — same dashboard, no new account. Real Pi log-in connects through the Pi SDK in the rebuild.");
+  toast("Welcome back! π Pi Browser mode — same dashboard, no new account. Use Continue with Pi Browser for Pi SDK authentication.");
 });
 function piPassMatchHint(){
   var a=$("#piPass").value,b=$("#piPass2").value;
@@ -2026,5 +2055,5 @@ $("#langGrid").addEventListener("click",function(e){
     :"🛡️ Drag-down / refresh kept you on the same page, still logged in. Only Log out returns to Welcome Back.");
 })();
 </script>
-<script src="wcb-config.js"></script><script src="wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="wcb-supabase.js"></script></body>
+<script src="wcb-config.js"></script><script src="https://sdk.minepi.com/pi-sdk.js"></script><script src="wcb-pi.js"></script><script src="wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="wcb-supabase.js"></script></body>
 </html>
