@@ -37,7 +37,7 @@ button:active{transform:scale(.97)}
 .tool-btn{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;
   padding:8px 16px;font-weight:900;font-size:14px;box-shadow:var(--shadow)}
 .tool-btn.on{background:var(--violet);color:#fff;border-color:var(--violet)}
-.hero-banner{background:linear-gradient(180deg,rgba(11,16,48,0) 42%,rgba(11,16,48,.55) 68%,rgba(11,16,48,.96) 92%),linear-gradient(135deg,#312e81,#0ea5e9) center 32%/cover;
+.hero-banner{background:linear-gradient(180deg,rgba(11,16,48,0) 42%,rgba(11,16,48,.55) 68%,rgba(11,16,48,.96) 92%),url(assets/splash.webp) center 32%/cover;
   border-radius:22px;color:var(--ink);border:2px solid rgba(245,185,66,.75);
   min-height:min(430px,62vw);display:flex;flex-direction:column;justify-content:flex-end;
   padding:20px 22px;box-shadow:0 18px 44px rgba(2,6,30,.65),0 0 32px rgba(34,211,238,.18);position:relative;overflow:hidden;margin-bottom:16px}
@@ -145,9 +145,9 @@ button:active{transform:scale(.97)}
 /* ---------- GAME ---------- */
 #gameWrap{position:fixed;inset:0;z-index:60;background:#155e75;display:none;overflow:hidden;overscroll-behavior:none;touch-action:none}
 #gameWrap.show{display:block}
-#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#155e75;touch-action:none;user-select:none;-webkit-user-select:none}
-#gl{position:absolute;inset:0}
-#gl canvas{display:block}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#155e75;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gl{position:absolute;inset:0;touch-action:none}
+#gl canvas{display:block;touch-action:none}
 .hud{position:absolute;z-index:5;color:#fff;font-weight:900}
 #hudTop{top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;max-width:62%;
   background:rgba(11,16,48,.88);color:#eef2ff;border:1.5px solid rgba(93,168,126,.5);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;
@@ -161,7 +161,7 @@ button:active{transform:scale(.97)}
 .port.me{border-color:#ffd54f;box-shadow:0 0 8px rgba(255,213,79,.9)}
 #hudTop .blue-k{color:#a5f3fc}#hudTop .red-k{color:#fda4af}
 #minimap{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(24px + env(safe-area-inset-left,0px));z-index:5;border-radius:10px;border:2px solid rgba(255,255,255,.85);
-  background:rgba(217,243,200,.95);width:84px;height:58px;box-shadow:0 5px 14px rgba(60,70,60,.3);touch-action:none;cursor:pointer}
+  background:rgba(217,243,200,.95);width:112px;height:77px;box-shadow:0 5px 14px rgba(60,70,60,.3);touch-action:none;cursor:pointer}
 #hudBtns{top:calc(14px + env(safe-area-inset-top,0px));right:calc(22px + env(safe-area-inset-right,0px));display:flex;gap:6px}
 .hud-btn{width:44px;height:44px;padding:0!important;font-size:20px!important;display:flex;align-items:center;justify-content:center;background:rgba(11,16,48,.88);border:2px solid rgba(93,168,126,.55);color:#eef2ff;border-radius:12px;
   font-weight:900;font-size:12.5px;padding:7px 10px;min-height:38px;white-space:nowrap}
@@ -205,16 +205,9 @@ button:active{transform:scale(.97)}
 #bigAnnounce.kind-green #bigAnnounceMain{color:#6ee7b7}
 #bigAnnounceSub{display:none;margin-left:7px;font-size:12.5px;font-weight:800;color:#a9b6e8}
 #bigAnnounceSub.show{display:inline}
-/* Camera controls: zoom +/- under the minimap, return-to-hero on the right */
-#zoomBtns{position:absolute;top:calc(58px + env(safe-area-inset-top,0px));right:calc(22px + env(safe-area-inset-right,0px));
-  z-index:6;display:flex;flex-direction:row;align-items:center;gap:4px}
-#zoomBtns button{width:34px;height:34px;min-height:34px;border-radius:50%;background:rgba(11,16,48,.88);
-  border:2px solid rgba(93,168,126,.55);color:#eef2ff;font-family:"Baloo 2";font-size:20px;line-height:1;
-  box-shadow:0 4px 12px rgba(60,70,60,.28);padding:0}
-#zoomLabel{font-size:10.5px;font-weight:900;color:#eef2ff;background:rgba(255,255,255,.85);
-  border-radius:999px;padding:1px 7px}
-#camBtn{position:absolute;right:calc(26px + env(safe-area-inset-right,0px));top:36%;z-index:6;display:none;
-  flex-direction:column;align-items:center;gap:0;width:58px;height:58px;min-height:58px;border-radius:50%;
+/* Fixed far camera: no zoom control. Drag/minimap pans; this button returns to hero. */
+#camBtn{position:absolute;right:calc(26px + env(safe-area-inset-right,0px));top:34%;z-index:7;display:none;
+  flex-direction:column;align-items:center;gap:0;width:66px;height:66px;min-height:66px;border-radius:50%;touch-action:none;
   background:rgba(11,16,48,.88);border:2.5px solid #f5b942;color:#fde68a;font-weight:900;font-size:10.5px;
   box-shadow:0 6px 16px rgba(60,70,60,.35);padding:2px 0 0}
 #camBtn .cam-icon{font-size:22px;line-height:1.05;color:#fbbf24}
@@ -321,13 +314,12 @@ button:active{transform:scale(.97)}
 #stage.narrow #objective{top:40px;font-size:10.5px;max-width:52%}
 #stage.narrow #towerWarn{top:74px;font-size:11.5px}
 #stage.narrow #tutorial{top:64px;max-width:74%;font-size:11px}
-#stage.narrow #zoomBtns{top:156px}
 #stage.narrow #playerBars{left:calc(32px + env(safe-area-inset-left,0px));bottom:calc(180px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:186px}
 #stage.narrow #hudBtns{flex-direction:column;align-items:flex-end}
 #stage.narrow .hud-btn{font-size:11.5px;padding:6px 8px;min-height:34px}
 #stage.narrow #playerName{font-size:11.5px}
 #stage.narrow #hudTop{font-size:12px;padding:4px 10px;gap:5px}
-#stage.narrow #minimap{width:84px;height:58px}
+#stage.narrow #minimap{width:104px;height:72px}
 #stage.narrow .hud-btn{font-size:12px;padding:7px 9px}
 .ad-slot{border:2px dashed #33407a;background:linear-gradient(160deg,#171e42,#232452);color:#a9b6e8;border-radius:16px;
   padding:12px 16px;text-align:center;font-weight:800;font-size:13px;margin:14px 0}
@@ -339,6 +331,17 @@ button:active{transform:scale(.97)}
 .look-btn .skin-cost{font-size:11.5px;color:var(--muted);font-weight:900}
 .bonus-btn{background:linear-gradient(120deg,#7c3aed,#f5b942);color:#fff;font-weight:900;border-radius:14px;padding:12px 18px;font-size:15px}
 .bonus-btn:disabled{opacity:.5}
+.leaderboard-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.leaderboard-tab{background:var(--chip);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 8px;font-weight:900;font-size:14px}
+.leaderboard-tab.on{background:linear-gradient(120deg,#3f9e63,#2e7d4f);border-color:#2e7d4f;color:#fff}
+.leaderboard-head,.leaderboard-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center}
+.leaderboard-head{padding:0 10px 7px;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.leaderboard-row{padding:8px 10px;border-top:1px solid var(--line);font-weight:800;font-size:14px}
+.leaderboard-row .rank{font-family:"Baloo 2";font-size:17px;color:#2e7d4f}
+.leaderboard-row .empty-player{color:var(--muted)}
+.leaderboard-row .empty-score{color:var(--muted);font-weight:900}
+.session-score{margin-top:12px;background:#eaf7e3;border:2px solid #b9d8ae;border-radius:14px;padding:10px 12px;font-weight:800;font-size:13.5px;line-height:1.45}
+.session-score b{color:#1e5631}
 /* Skill loadout */
 .loadout-panel{margin-top:14px}
 .loadout-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -374,7 +377,7 @@ button:active{transform:scale(.97)}
   .hero-banner h1{padding-right:0}
   .banner-flags{position:static;margin-bottom:10px}
   .hero-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
-  #minimap{width:88px;height:60px}
+  #minimap{width:108px;height:74px}
   #joyBase{width:112px;height:112px;left:calc(38px + env(safe-area-inset-left,0px));bottom:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #skillCluster{transform:scale(.88);transform-origin:bottom right;right:calc(36px + env(safe-area-inset-right,0px));bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #playerBars{width:186px}
@@ -421,8 +424,7 @@ body{color:var(--ink)}
 #hudTop .blue-k{color:#22d3ee}#hudTop .red-k{color:#fb7185}
 .port{border-color:#22d3ee;background:#141b3d}.port.red{border-color:#fb7185}.port.me{border-color:#f5b942;box-shadow:0 0 10px rgba(245,185,66,.95)}
 #minimap{background:rgba(11,16,48,.92);border-color:rgba(34,211,238,.7)}
-.hud-btn,#zoomBtns button,#camBtn{background:rgba(11,16,48,.88);border-color:rgba(34,211,238,.6);color:#eef2ff}
-#zoomLabel{background:rgba(11,16,48,.85);color:#a5f3fc}
+.hud-btn,#camBtn{background:rgba(11,16,48,.88);border-color:rgba(34,211,238,.6);color:#eef2ff}
 #announce,#bigAnnounce,#tutorial,#respawnBox{background:rgba(11,16,48,.9);color:#eef2ff;border:1.5px solid rgba(245,185,66,.7)}
 #bigAnnounceMain{color:#fbbf24}#bigAnnounceSub{color:#a9b6e8}
 #bigAnnounce.kind-blue #bigAnnounceMain{color:#22d3ee}#bigAnnounce.kind-red #bigAnnounceMain{color:#fda4af}
@@ -502,8 +504,7 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
 #hudTop .blue-k{color:#2e7d4f}#hudTop .red-k{color:#d9534a}
 .port{border-color:#7fbb8a;background:#eef7e4}.port.red{border-color:#e0655a}.port.me{border-color:#e0a93e;box-shadow:0 0 0 2px rgba(224,169,62,.5)}
 #minimap{background:rgba(255,253,244,.92);border-color:#7fbb8a}
-.hud-btn,#zoomBtns button,#camBtn{background:rgba(255,253,244,.94);border-color:#7fbb8a;color:#23402c}
-#zoomLabel{background:rgba(255,253,244,.94);color:#1e5631}
+.hud-btn,#camBtn{background:rgba(255,253,244,.94);border-color:#7fbb8a;color:#23402c}
 #announce,#bigAnnounce,#tutorial,#respawnBox{background:rgba(255,253,244,.95);color:#23402c;border:1.5px solid #e0a93e}
 #bigAnnounceMain{color:#b97d10}#bigAnnounceSub{color:#5c7a63}
 #bigAnnounce.kind-blue #bigAnnounceMain{color:#2e7d4f}#bigAnnounce.kind-red #bigAnnounceMain{color:#d9534a}
@@ -533,6 +534,29 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
 .voice-row select{background:#fffdf4;color:var(--ink);border-color:var(--line)}
 .voice-row button{background:linear-gradient(120deg,#3f9e63,#2e7d4f)}
 #playerPortrait{border-color:#e0a93e;background:#eef7e4}
+
+/* ===== v22 Modern MOBA: fixed follow camera, isolated controls, vivid heroes ===== */
+#stage button:active{transform:none!important}
+#stage,#gl,#gl canvas,#joyBase,#skillCluster,.skill-btn,#minimap,#hudBtns{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hudTop{background:rgba(10,18,38,.88);color:#f1f5ff;border:1.5px solid rgba(245,185,66,.75);box-shadow:0 8px 22px rgba(10,25,20,.35);backdrop-filter:blur(3px)}
+#hudTop .blue-k{color:#38e1ff}#hudTop .red-k{color:#ff7a8a}
+#minimap{border:2.5px solid rgba(245,185,66,.9);border-radius:12px;box-shadow:0 8px 22px rgba(10,25,20,.4);background:#0b2a3a}
+.hud-btn{background:rgba(10,18,38,.88);border:1.5px solid rgba(245,185,66,.7);color:#fff;box-shadow:0 6px 16px rgba(10,25,20,.35)}
+#playerBars{background:rgba(10,18,38,.86);color:#f1f5ff;border:1.5px solid rgba(56,225,255,.65);box-shadow:0 8px 22px rgba(10,25,20,.35)}
+#playerName{color:#fff}
+#joyBase{background:radial-gradient(circle,rgba(255,255,255,.16) 38%,rgba(10,18,38,.42));border:2.5px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(10,25,20,.35),inset 0 0 26px rgba(10,18,38,.45)}
+#joyKnob{background:radial-gradient(circle at 35% 30%,#a7f3d0,#059669 68%,#065f46);border:2.5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.skill-btn{border:3px solid rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(10,25,20,.45),inset 0 0 0 3px rgba(245,185,66,.85),inset 0 -10px 16px rgba(0,0,0,.3)}
+.skill-btn.pressed{outline:4px solid #ffd54f;filter:brightness(1.3)}
+#btnAtk{background:radial-gradient(circle at 35% 30%,#fde68a,#f97316 62%,#c2410c)}
+#btnS1{background:radial-gradient(circle at 35% 30%,#a5f3fc,#0284c7 68%,#075985)}
+#btnS2{background:radial-gradient(circle at 35% 30%,#d8b4fe,#7c3aed 68%,#4c1d95)}
+#btnS3{background:radial-gradient(circle at 35% 30%,#a7f3d0,#059669 68%,#065f46)}
+#btnUlt{background:radial-gradient(circle at 35% 30%,#fef3c7,#f59e0b 55%,#b45309)}
+#camBtn{background:rgba(10,18,38,.92);border:2.5px solid #f5b942;color:#fde68a}
+.hero-card{border-radius:20px}
+.avatar{height:196px}
+.hero-card.selected{box-shadow:0 0 0 3px rgba(245,185,66,.55),0 16px 34px rgba(30,86,49,.35)}
 </style>
 </head>
 <body>
@@ -540,7 +564,7 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
   <div class="topbar">
     <span class="pill"><span class="coin-dot">C</span><span id="coinBalance">500</span>&nbsp;<span data-t="testCoins">Test Coins</span></span>
     <span class="pill" id="piBadge">Non-Pi User</span>
-    <span class="pill" id="versionBadge" style="border-color:#5da87a;color:#1e5631;background:#eaf7e3">🌿 NEW v19 · Start Formation · Quiet Attack</span>
+    <span class="pill" id="versionBadge" style="border-color:#5da87a;color:#1e5631;background:#eaf7e3">✨ NEW v22 · No Drag · Camera Follows Hero · New Hero Costumes</span>
     <span class="spacer"></span>
     <button class="tool-btn" id="piToggle" type="button">π Pi / Non-Pi</button>
     <button class="tool-btn" id="langToggle" type="button">🌐 Translation</button>
@@ -553,7 +577,7 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
     <p data-t="bannerSub">Pick your country's hero, lead your CPU team down 3 lanes, break the towers and destroy the enemy Crystal!</p>
   </div>
 
-  <div class="ad-slot" aria-label="Sponsored, menu placement"><b>📢 Sponsored · Menu</b>
+  <div class="ad-slot" aria-label="Advertisement placeholder, menu placement"><b>📢 Ad placeholder · Menu</b>
     Passive ad slot — never during battle.<small>Real ad link connects in the live app.</small></div>
 
   <h2 class="section-title" data-t="chooseHero">1. Choose Your Hero</h2>
@@ -577,14 +601,28 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
       <button type="button" class="mode-btn" data-mode="hard"><div class="m-name" data-t="hard">Hard</div><div class="m-desc" data-t="hardDesc">Strong CPU, bigger rewards</div></button>
     </div>
     <p class="note" id="levelInfo"></p>
-    <div class="ad-slot" aria-label="Sponsored, level start placement"><b>📢 Sponsored · Level start</b>
+    <div class="ad-slot" aria-label="Advertisement placeholder, level start placement"><b>📢 Ad placeholder · Level start</b>
       Frequency-capped, shown before battle only — never mid-fight.<small>Real ad link connects in the live app.</small></div>
+  </div>
+
+  <h2 class="section-title">🏆 Season Top 10 Leaderboards</h2>
+  <p class="section-sub">Pi Network Users and Non-Pi Users are ranked separately. Only verified season results will appear here — no fake names or scores.</p>
+  <div class="panel" id="leaderboardPanel">
+    <div class="leaderboard-tabs" role="tablist" aria-label="Leaderboard track">
+      <button type="button" class="leaderboard-tab" data-lb-track="pi" role="tab">π Pi Network Users</button>
+      <button type="button" class="leaderboard-tab on" data-lb-track="nonpi" role="tab">Non-Pi Users</button>
+    </div>
+    <div class="leaderboard-head"><span>Rank</span><span>Player</span><span>Score</span></div>
+    <div id="leaderboardRows"></div>
+    <div class="session-score" id="sessionScore"></div>
+    <div class="ad-slot" aria-label="Advertisement placeholder, leaderboard placement"><b>📢 Ad placeholder · Leaderboards</b>
+      Passive ad slot outside battle.<small>Real ad link connects in the live app.</small></div>
   </div>
 
   <h2 class="section-title">🎁 Bonus Offers (Optional)</h2>
   <p class="section-sub">Optional rewarded offers only — up to 10 per day. Completing one gives +1 Skin Progress toward locked hero skins. No points for ad clicks, and ads never appear during battle.</p>
   <div class="panel">
-    <div class="ad-slot" aria-label="Sponsored, bonus offers placement" style="margin-top:0"><b>📢 Sponsored · Bonus Offers</b>
+    <div class="ad-slot" aria-label="Advertisement placeholder, bonus offers placement" style="margin-top:0"><b>📢 Ad placeholder · Bonus Offers</b>
       Optional offer slot.<small>Real offer link connects in the live app.</small></div>
     <button type="button" class="bonus-btn" id="bonusOfferBtn">▶ Optional Bonus Offer (test) · +1 Skin Progress</button>
     <p class="note" id="bonusInfo"></p>
@@ -643,8 +681,7 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
     </div>
     <div class="hud" id="announce"></div>
     <div id="bigAnnounce"><div id="bigAnnounceMain"></div><span id="bigAnnounceSub"></span></div>
-    <div id="zoomBtns"><button type="button" id="zoomOutBtn" aria-label="Zoom camera out to see far">−</button><span id="zoomLabel">28%</span><button type="button" id="zoomInBtn" aria-label="Return camera to default wide view">+</button></div>
-    <button type="button" id="camBtn" aria-label="Return camera to your hero"><span class="cam-icon">◎</span></button>
+    <button type="button" id="camBtn" aria-label="Return camera to your hero"><span class="cam-icon">◎</span><span>Hero</span></button>
     <div class="hud" id="respawnBox"></div>
     <div id="startCount" aria-hidden="true">2</div>
     <div id="shopPanel">
@@ -699,7 +736,7 @@ body{background:linear-gradient(165deg,#eef8e6,#d9f0d2 55%,#e6f4dc) fixed;color:
           <div><b id="endA">0</b><span>ASSISTS</span></div>
           <div><b id="endCoins">+0</b><span>TEST COINS</span></div>
         </div>
-        <div class="ad-slot in-result" aria-label="Sponsored, result placement"><b>📢 Sponsored · Result</b>
+        <div class="ad-slot in-result" aria-label="Advertisement placeholder, result placement"><b>📢 Ad placeholder · Result</b>
           Between battles only.<small>Real ad link connects in the live app.</small></div>
         <button class="big-btn btn-green" id="nextBtn" type="button">▶ Next Level</button>
         <button class="big-btn btn-violet" id="rematchBtn" type="button">↻ Play Again</button>
@@ -743,20 +780,28 @@ HEROES.forEach(function(h){ h.s3=S3_NAMES[h.id]; });
    weapon, accessory, country colors). Skins recolor the outfit but never change
    who the hero is — same hair style, weapon and accessory in battle. */
 var HERO_IDENTITY={
- tala:  {hair:"#17122b",style:"long",    main:0x6d28d9,accent:"#f5b942",trim:0xe8c86a,cape:"#4c1d95",     weapon:"starStaff",    accessory:"starPin",  robe:true, female:true, eye:0x8b5cf6,emblem:"star",  country:[0x7fc48f,0xe07878,0xffd54f]},
+ tala:  {hair:"#17122b",style:"long",    main:0x4338ca,accent:"#f5b942",trim:0xe8c86a,cape:"#4c1d95",     weapon:"starStaff",    accessory:"starPin",  robe:true, female:true, eye:0x8b5cf6,emblem:"star",  country:[0x7fc48f,0xe07878,0xffd54f]},
  bayan: {hair:"#14100c",style:"short",   main:0xea7a28,accent:"#2563eb",trim:0xffd54f,cape:null,     weapon:"sunSword",     accessory:"redBand",  robe:false,female:false,eye:0x3b1d0a,emblem:"sun",   country:[0x7fc48f,0xe07878,0xffd54f]},
  kenji: {hair:"#1f2430",style:"spiky",   main:0xb91c1c,accent:"#1e3a8a",trim:0xe8c86a,cape:"#7f1d1d",weapon:"katana",       accessory:"scarf",    robe:false,female:false,eye:0x334155,emblem:"blade", country:[0xffffff,0xd94f63,0x33523f]},
- sakura:{hair:"#f9a8d4",style:"long",    main:0xfdf2f8,accent:"#ec4899",trim:0xe8c86a,cape:null,     weapon:"bloomStaff",   accessory:"flower",   robe:true, female:true, eye:0xdb2777,emblem:"flower",country:[0xffffff,0xd94f63,0xe88bb0]},
+ sakura:{hair:"#f9a8d4",style:"long",    main:0xec4899,accent:"#ec4899",trim:0xe8c86a,cape:null,     weapon:"bloomStaff",   accessory:"flower",   robe:true, female:true, eye:0xdb2777,emblem:"flower",country:[0xffffff,0xd94f63,0xe88bb0]},
  rafa:  {hair:"#1c1410",style:"short",   main:0x16a34a,accent:"#facc15",trim:0xffd54f,cape:null,     weapon:"bow",          accessory:"quiver",   robe:false,female:false,eye:0x166534,emblem:"leaf",  country:[0x6fbf7f,0xffd54f,0x8fc7a8]},
- luna:  {hair:"#0f2e3d",style:"ponytail",main:0xe7490,accent:"#a5f3fc",trim:0xf2e7c6,cape:"#581c87",     weapon:"moonStaff",    accessory:"moonPin",  robe:true, female:true, eye:0x2f9e63,emblem:"moon",  country:[0x6fbf7f,0xffd54f,0x8fc7a8]},
+ luna:  {hair:"#0f2e3d",style:"ponytail",main:0x2563eb,accent:"#a5f3fc",trim:0xf2e7c6,cape:"#581c87",     weapon:"moonStaff",    accessory:"moonPin",  robe:true, female:true, eye:0x2f9e63,emblem:"moon",  country:[0x6fbf7f,0xffd54f,0x8fc7a8]},
  amara: {hair:"#17110c",style:"braids",  main:0x1d4ed8,accent:"#f97316",trim:0xe8c86a,cape:null,     weapon:"roundShield",  accessory:"braidBand",robe:false,female:true, eye:0x2a1608,emblem:"shield",country:[0x2b2b2b,0xd94f63,0x3f9e5f]},
  zuri:  {hair:"#3b2412",style:"dreads",  main:0xd97706,accent:"#0f766e",trim:0xffd54f,cape:null,     weapon:"spear",        accessory:"feather",  robe:false,female:true, eye:0x451a03,emblem:"sun",   country:[0x2b2b2b,0xd94f63,0x3f9e5f]},
- arjun: {hair:"#1c1410",style:"topknot", main:0xea580c,accent:"#16a34a",trim:0xffd54f,cape:null,     weapon:"flameBow",     accessory:"quiver",   robe:false,female:false,eye:0x3b1d0a,emblem:"peacock",country:[0xe88a3d,0xffffff,0x3f9e5f]},
+ arjun: {hair:"#1c1410",style:"topknot", main:0xdc2626,accent:"#16a34a",trim:0xffd54f,cape:null,     weapon:"flameBow",     accessory:"quiver",   robe:false,female:false,eye:0x3b1d0a,emblem:"peacock",country:[0xe88a3d,0xffffff,0x3f9e5f]},
  priya: {hair:"#1f1030",style:"long",    main:0xdb2777,accent:"#f5b942",trim:0xffd54f,cape:null,     weapon:"lotusWand",    accessory:"lotusPin", robe:true, female:true, eye:0x831843,emblem:"lotus", country:[0xe88a3d,0xffffff,0x3f9e5f]},
- nile:  {hair:"#17130a",style:"nemes",   main:0x1e40af,accent:"#f5b942",trim:0xffd54f,cape:null,     weapon:"pharaohShield",accessory:"nemes",    robe:false,female:false,eye:0x451a03,emblem:"sun",   country:[0xd94f63,0xffffff,0x2b2b2b]},
- cleo:  {hair:"#17122b",style:"long",    main:0x7e22ce,accent:"#f5b942",trim:0xffd54f,cape:"#581c87",weapon:"royalSword",   accessory:"crown",    robe:true, female:true, eye:0x7e22ce,emblem:"cobra", country:[0xd94f63,0xffffff,0x2b2b2b]}
+ nile:  {hair:"#17130a",style:"nemes",   main:0x0e7490,accent:"#f5b942",trim:0xffd54f,cape:null,     weapon:"pharaohShield",accessory:"nemes",    robe:false,female:false,eye:0x451a03,emblem:"sun",   country:[0xd94f63,0xffffff,0x2b2b2b]},
+ cleo:  {hair:"#17122b",style:"long",    main:0x9333ea,accent:"#f5b942",trim:0xffd54f,cape:"#581c87",weapon:"royalSword",   accessory:"crown",    robe:true, female:true, eye:0x7e22ce,emblem:"cobra", country:[0xd94f63,0xffffff,0x2b2b2b]}
 };
 HEROES.forEach(function(h){ var idn=HERO_IDENTITY[h.id]; h.hairStyle=idn.style; h.hair=idn.hair; });
+/* v22: every hero wears their OWN named costume — distinct armor, weapon,
+   hair and ornament in selection AND battle (original designs). */
+var HERO_COSTUME={tala:"⭐ Starlight Robe + Star Staff",bayan:"☀️ Sun Warrior Armor + Sun Sword",
+ kenji:"🥷 Shadow Ninja Gi + Katana",sakura:"🌸 Sakura Petal Dress + Bloom Staff",
+ rafa:"🦜 Carnival Archer Gear + Leaf Bow",luna:"🌙 Moon Priestess Robe + Moon Staff",
+ amara:"🦁 Savanna Guardian Armor + Round Shield",zuri:"🪶 Cheetah Hunter Gear + Spear",
+ arjun:"🦚 Peacock Archer Armor + Flame Bow",priya:"🪷 Lotus Healer Dress + Lotus Wand",
+ nile:"🔺 Pharaoh Nemes Armor + Pharaoh Shield",cleo:"🐍 Royal Cobra Gown + Royal Sword"};
 var LOOK_NAMES=["Classic","Royal Gold","Starlight","Ocean Breeze","Sunset Carnival"];
 var SKIN_META=[{cost:0,offers:0},{cost:0,offers:0},{cost:0,offers:0},{cost:300,offers:3},{cost:600,offers:5}];
 var STAR_COLORS=[0x7c3aed,0xdb2777,0x0891b2,0xd97706,0x2563eb,0x0e7490,0xb45309,0x6d28d9,0xc026d3,0x1d4ed8,0x0f766e,0x9333ea];
@@ -909,24 +954,24 @@ var I18N = {
 };
 var HOW = {
  en:["🎮 <b>Move</b> with the round joystick (bottom-left). On computer: WASD or arrow keys.",
-     "⚔️ Tap <b>ATTACK</b>: your hero locks onto the nearest enemy/minion/tower, runs into range and hits it — the gold ring marks your target, the orange ring your range. Push the joystick away from the enemy to cancel.",
+     "⚔️ Move close with the joystick, then tap <b>ATTACK</b>: your hero hits the nearest enemy in range and stays where you put them — buttons never move your hero or the camera. The gold ring marks your target, the orange ring your range.",
      "⚔️ <b>Before battle, choose your skills:</b> in the Skill Loadout you pick any <b>3 skills + 1 Ultimate</b> for your hero — damage, dash, shield/heal, stun/slow or AoE. They become the round buttons in battle. The <b>ULTIMATE</b> unlocks at Hero Level 4.",
      "🗼 Follow your <b>minions</b> down a lane. Towers hurt a lot — let minions take tower shots first!",
      "💎 Destroy both towers in one lane, then the enemy <b>Crystal</b> becomes vulnerable. Break it to win!",
      "🪙 Earn <b>gold</b> from minions and heroes. Tap <b>Shop</b> to buy items that make your hero stronger.",
      "🏠 Your whole team starts together in formation at your green Crystal — wait for the 2 · 1 countdown, then everyone marches to their lanes. The Crystal heals you when you stand near it, and if you fall, you respawn back in your formation spot after a few seconds.",
      "🎙️ A <b>male announcer voice</b> calls the battle — First Blood, Double Kill, Killing Spree, You have been slain, Tower destroyed, Victory! Voice only, no text prompts on screen. Turn it on/off, choose a male voice, or tap <b>▶ Test</b> in <b>Pause → Announcer</b>.",
-     "🔍 <b>Camera:</b> battle starts zoomed out far (28%) so heroes look small and you see a big space. Pinch or tap <b>−</b> to zoom out farther; <b>+</b> only returns to the wide default — no close zoom. Drag the battlefield or minimap to look far; tap <b>◎</b> or push the joystick to return to your hero.",
+     "🔍 <b>Camera:</b> fixed far view like a modern MOBA — it smoothly follows your hero by itself, no zoom and no battlefield dragging. Only tap/drag the <b>minimap</b> (top-left) to peek at another part of the map; the camera returns to your hero by itself after a moment.",
      "🤖 Teammates and enemies are <b>CPU (computer)</b> heroes for now, clearly labeled CPU. Real user-vs-user battles come later with the secure server."],
  bi:["🎮 <b>Lihok</b> gamit ang lingin nga joystick (ubos-wala). Sa computer: WASD o arrow keys.",
-     "⚔️ I-tap ang <b>ATTACK</b>: mo-lock ang hero sa pinakaduol nga kontra, modagan moduol, ug moigo gyud. Ang gold ring mao ang target, orange ring ang range.",
+     "⚔️ Duol una gamit ang joystick, dayon i-tap ang <b>ATTACK</b>: moigo ang hero sa pinakaduol nga kontra nga naa sa range ug dili molihok sa iyang pwesto — ang buttons dili mopalihok sa hero o camera. Ang gold ring mao ang target, orange ring ang range.",
      "⚔️ <b>Sa dili pa mag-away, pilia ang imong skills:</b> sa Skill Loadout mopili ka og <b>3 ka skills + 1 Ultimate</b> para sa imong hero — damage, dash, shield/heal, stun/slow o AoE. Mao na ang lingin nga buttons sa battle. Ang <b>ULTIMATE</b> maabli sa Hero Level 4.",
      "🗼 Sundan ang imong <b>minions</b> sa lane. Sakit kaayo ang towers — pasagdi una ang minions maigo!",
      "💎 Gub-a ang duha ka tower sa usa ka lane, dayon maigo na ang <b>Crystal</b> sa kontra. Gub-a kini aron modaog!",
      "🪙 Makakuha kag <b>gold</b> sa minions ug heroes. Pindota ang <b>Shop</b> aron mopalit og items.",
      "🏠 Ang tibuok team magsugod mag-uban sa formation sa imong green Crystal — hulata ang 2 · 1 countdown, dayon molakaw ang tanan padulong sa ilang lanes. Mo-heal ang Crystal kung moduol ka, ug kung mapildi ka, mobalik ka sa imong formation spot human sa pipila ka segundo.",
      "🎙️ <b>Lalaki nga announcer voice</b> mo-storya sa duwa — First Blood, Double Kill, Killing Spree, You have been slain, Tower destroyed, Victory! Tingog ra, walay text prompt sa screen. I-on/off, pilia ang lalaki nga tingog, o pindota <b>▶ Test</b> sa <b>Pause → Announcer</b>.",
-     "🔍 <b>Camera:</b> sugod ang duwa zoomed out (28%) — gamay tan-awon ang heroes, dako ang space makita. I-pinch o pindota <b>−</b> aron mas layo; ang <b>+</b> mobalik ra sa wide default, walay close zoom. I-drag ang battlefield/minimap aron motan-aw sa layo; pindota <b>◎</b> o iduso ang joystick aron mobalik sa hero.",
+     "🔍 <b>Camera:</b> fixed nga layo sama sa modern MOBA — mosunod ra siya sa imong hero, walay zoom ug walay drag sa battlefield. I-tap/drag lang ang <b>minimap</b> (taas-wala) aron molili sa ubang parte sa map; mobalik ra ang camera sa imong hero human sa kadiyot.",
      "🤖 Ang kauban ug kontra <b>CPU (computer)</b> heroes pa karon, klaro nga naay label CPU. Ang tinuod user-vs-user moabot ra sa secure server."]
 };
 
@@ -935,7 +980,8 @@ var state = {
   coins: 500, unlocked: {}, selectedHero: "tala", roleFilter: "All",
   mode: "easy", selectedLevel: 1, looks: {}, highestUnlocked: 5, completed: {},
   levelPage: 0, piMode: false, lang: "en", sound: true, announcerVoice: true, announcerVoiceName: "", skinUnlocked: {}, skinProgress: 0, offersToday: 0,
-  loadouts: {}, loadoutSlot: 0
+  loadouts: {}, loadoutSlot: 0, leaderboardTrack: "nonpi",
+  sessionScores: {pi:null, nonpi:null}
 };
 HEROES.forEach(function(h){ if(h.cost===0) state.unlocked[h.id]=true; });
 var PAGE_SIZE = 60;
@@ -1018,7 +1064,7 @@ function renderHeroes(){
       +'<div class="stat-row"><span>ATK</span><div class="stat-bar"><i style="width:'+statPct(h.atk,80)+'%;background:#e89a4e"></i></div></div>'
       +'<div class="stat-row"><span>HP</span><div class="stat-bar"><i style="width:'+statPct(h.hp,920)+'%;background:#6fbf7f"></i></div></div>'
       +'<div class="stat-row"><span>SPD</span><div class="stat-bar"><i style="width:'+statPct(h.speed,13)+'%;background:#8fc7a8"></i></div></div>'
-      +'<div class="hero-meta" style="margin-top:8px">👗 Skin: '+lk.name+'<br>'
+      +'<div class="hero-meta" style="margin-top:8px">'+HERO_COSTUME[h.id]+'<br>👗 Skin: '+lk.name+'<br>'
       +chosenSkills(h).map(function(d){return d.icon+' '+d.name;}).join('<br>')
       +'<br>🌟 '+chosenUlt(h).name+'</div>'
       +foot+'</div>';
@@ -1159,6 +1205,25 @@ function renderLoadout(){
   });
 }
 function updateCoins(){ $("coinBalance").textContent=state.coins.toLocaleString(); }
+function renderLeaderboard(){
+  var track=state.leaderboardTrack==="pi"?"pi":"nonpi";
+  document.querySelectorAll("[data-lb-track]").forEach(function(b){
+    var on=b.getAttribute("data-lb-track")===track;
+    b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+  });
+  var html="";
+  for(var rank=1;rank<=10;rank++){
+    html+='<div class="leaderboard-row"><span class="rank">#'+rank+'</span>'
+      +'<span class="empty-player">Waiting for verified season results</span>'
+      +'<span class="empty-score">—</span></div>';
+  }
+  $("leaderboardRows").innerHTML=html;
+  var label=track==="pi"?"π Pi Network":"Non-Pi";
+  var score=state.sessionScores[track];
+  $("sessionScore").innerHTML=score
+    ? '<b>Your '+label+' session score:</b> latest '+score.latest.toLocaleString()+' · best '+score.best.toLocaleString()+' · '+score.matches+' match'+(score.matches===1?"":"es")+' played. This preview score is not ranked until the secure server verifies real season results.'
+    : '<b>Your '+label+' session score:</b> finish a battle and your real match score will show here. It will not be ranked until the secure server verifies real season results.';
+}
 function isOpen(n){ return n<=state.highestUnlocked; }
 function renderLevels(){
   var start=state.levelPage*PAGE_SIZE+1, end=Math.min(3000,start+PAGE_SIZE-1);
@@ -1250,27 +1315,29 @@ var TOWERS = [
 var match=null, entitySeq=1;
 var input={joyX:0,joyY:0,attackHeld:false,keys:{},autoTarget:null,autoAttack:false,pendingSkill:null,lastWhiffAt:-9,joyHoldT:0,lastAtkPress:0};
 function resetInput(){ input.joyX=0; input.joyY=0; input.attackHeld=false; input.autoAttack=false; input.autoTarget=null; input.pendingSkill=null; input.joyHoldT=0; input.keys={}; }
-/* Camera: pinch/button zoom + drag/minimap look-around; joystick returns to hero */
-var CAM_DEFAULT_ZOOM=0.28, CAM_MIN_ZOOM=0.22; /* far view only: + / pinch-in can never go closer (paduol) than 28% */
-var cam={zoom:CAM_DEFAULT_ZOOM,targetZoom:CAM_DEFAULT_ZOOM,follow:true,panX:0,panZ:0,smoothX:-104,smoothZ:0};
+/* v22 modern MOBA camera (Vivo V40 Lite fix): ONE fixed far distance, no
+   zoom, NO battlefield dragging at all. The camera smoothly follows the
+   hero by itself. Only a minimap tap/drag peeks elsewhere, then the camera
+   auto-returns. Attack/skill buttons never touch the camera. */
+var CAM_HEIGHT=128, CAM_BACK=158, CAM_LOOK_AHEAD=-7.5;
+var cam={follow:true,panX:0,panZ:0,smoothX:-115,smoothZ:0,peeking:false,peekUntil:0,leadX:0,leadZ:0};
 function syncCamUi(){
   var b=$("camBtn"); if(b) b.classList.toggle("show",!cam.follow);
-  var l=$("zoomLabel"); if(l) l.textContent=Math.round(cam.targetZoom*100)+"%";
 }
 function resetCamera(x,z){
-  cam.zoom=CAM_DEFAULT_ZOOM; cam.targetZoom=CAM_DEFAULT_ZOOM; cam.follow=true;
-  cam.panX=x; cam.panZ=z; cam.smoothX=x; cam.smoothZ=z;
-  syncCamUi();
-}
-function setZoom(z){
-  cam.targetZoom=clamp(z,CAM_MIN_ZOOM,CAM_DEFAULT_ZOOM); /* zoom out only: never closer than wide default */
+  cam.follow=true; cam.peeking=false; cam.peekUntil=0; cam.leadX=0; cam.leadZ=0;
+  cam.panX=clamp(x,-140,140); cam.panZ=clamp(z,-84,84);
+  cam.smoothX=clamp(x,-128,128); cam.smoothZ=clamp(z,-72,72);
   syncCamUi();
 }
 function resumeFollow(){
+  cam.peeking=false; cam.peekUntil=0;
   if(!cam.follow){ cam.follow=true; syncCamUi(); }
 }
+/* Minimap peek only — never called by battlefield touches or buttons. */
 function startPan(){
   if(cam.follow){ cam.follow=false; cam.panX=cam.smoothX; cam.panZ=cam.smoothZ; syncCamUi(); }
+  cam.peekUntil=Date.now()+1800;
 }
 /* Generous real hit range: melee heroes reach as far as they look, ranged a bit further. */
 function effRange(e){ return e.range+(e.range>4.5?2.8:3.4); }
@@ -1384,8 +1451,9 @@ function damage(src,tgt,amt){
 }
 function killEntity(src,tgt){
   tgt.hp=0; tgt.alive=false; tgt.deaths++; tgt.deathT=0.95;
-  spawnRing(tgt.x,tgt.z,tgt.team===0?0x7fc48f:0xe07878,tgt.kind==="tower"?7:4);
-  if(tgt.barGroup) tgt.barGroup.visible=false;
+  spawnRing(tgt.x,tgt.z,tgt.team===0?0x7fc48f:0xe07878,tgt.kind==="tower"?9.5:tgt.kind==="crystal"?11:4);
+  /* v21: tower/base HP plate stays (shows 0) and the ruin stays standing */
+  if(tgt.barGroup&&tgt.kind!=="tower"&&tgt.kind!=="crystal") tgt.barGroup.visible=false;
   var player=match.player;
   if(tgt.kind==="hero"){
     match.teamKills[src?src.team:1-tgt.team]++;
@@ -1570,7 +1638,7 @@ function basicAttack(e,explicitTarget){
       beep(340,0.05,"triangle",0.03);
       if(match.time-input.lastWhiffAt>2.5){
         input.lastWhiffAt=match.time;
-        showTutorial("⚔️ No enemy on screen yet — follow your blue minions, then tap ATTACK and your hero will run to the enemy and hit it.",true);
+        showTutorial("⚔️ No enemy in range yet — move closer with the joystick, then tap ATTACK.",true);
       }
     }
     return false;
@@ -1638,24 +1706,13 @@ function castSkill(e,slot){
   if(needsTarget){
     tgt=acquireTarget(e,effRange(e)+(type==="pierce"?13:9));
     if(!tgt){
-      var far=e.isPlayer?acquireTarget(e,46):null;
-      if(far){ input.pendingSkill=slot; input.autoTarget=far; input.autoAttack=false;
-        showTutorial(d.icon+" Moving into range, then "+d.name+" will fire by itself!",true); return true; }
-      if(e.isPlayer){ e.swing=1; spawnRing(e.x,e.z,0xffd54f,2.6); toast(d.icon+" No enemy near — move closer, then tap "+d.name); }
+      /* v22: a skill button NEVER walks the hero to a far target. */
+      if(e.isPlayer){ e.swing=1; spawnRing(e.x,e.z,0xffd54f,2.6); toast(d.icon+" No enemy in range — move closer, then tap "+d.name); }
       return false;
     }
     e.facing=Math.atan2(tgt.x-e.x,tgt.z-e.z);
   }
-  /* Area skills with nobody inside yet: walk to the nearest enemy, then cast by itself */
-  var aoeTypes={whirl:8,frost:9,stun:8.5,taunt:7.5,burst:8.5};
-  if(e.isPlayer&&aoeTypes[type]&&!(type==="burst"&&e.hero&&e.hero.role==="Support")){
-    var nearAoe=acquireTarget(e,aoeTypes[type]);
-    if(!nearAoe){
-      var farAoe=acquireTarget(e,36);
-      if(farAoe){ input.pendingSkill=slot; input.autoTarget=farAoe; input.autoAttack=false;
-        showTutorial(d.icon+" Moving into range, then "+d.name+" will fire by itself!",true); return true; }
-    }
-  }
+  /* v22: area skills cast where the hero stands — no auto-walk. */
   e.slotCd[slot]=d.cd; e.mana-=d.mana; e.swing=1; e.castT=1; e.castKind=type; heroSkillMove(e,type,false);
   var col=parseInt(d.color.slice(1),16); var fx=fxFor(e);
   fxBurst(e.x,4.6,e.z,fx,6,0.55);
@@ -1738,7 +1795,7 @@ function useUlt(e){
     a.shield+=420+e.level*35; heal(a,160+e.level*18); spawnRing(a.x,a.z,0xcdeedd,4); fxBurst(a.x,5,a.z,{shape:"shield",c1:0xcdeedd,c2:0xffffff},10,0.6); fxColumn(a.x,a.z,{c1:0xcdeedd,c2:0xffffff},2.6,10); } }); }
   else if(d.type==="sanctuary"){ match.entities.forEach(function(a){ if(a.kind==="hero"&&a.team===e.team&&a.alive){
     heal(a,a.maxHp*0.45); spawnRing(a.x,a.z,0x7be382,4.4); fxRising(a.x,a.z,ufx,12); fxColumn(a.x,a.z,{c1:0x7be382,c2:0xffffff},2.6,10); } }); }
-  match.shake=0.45;
+  match.shake=0; /* v22: ult never shakes/moves the camera */
   announce(d.icon+" "+e.name+": "+d.name+"!");
   /* v19: soft ult chime, and only for the player's own ult or one nearby —
      five CPU ults at a base no longer stack into noise */
@@ -2133,7 +2190,7 @@ function applySeparation(dt){
     /* keep units out of towers / crystals */
     match.entities.forEach(function(t){
       if(!t.alive||(t.kind!=="tower"&&t.kind!=="crystal")) return;
-      var rr=t.kind==="tower"?3.9:4.6;
+      var rr=t.kind==="tower"?4.9:5.6; /* v21: match bigger tower/base footprint */
       var dx=a.x-t.x,dz=a.z-t.z,d=Math.sqrt(dx*dx+dz*dz);
       if(d<rr){
         if(d<0.01){ dx=teamSign(a.team); dz=0; d=1; }
@@ -2257,22 +2314,16 @@ function stepGame(dt){
       player.x=clamp(player.x+mx/mag*sp*dt,-140,140);
       player.z=clamp(player.z+mz/mag*sp*dt,-82,82);
       player.facing=Math.atan2(mx,mz); player.moving=true;
-    } else if(input.autoAttack||(input.pendingSkill!==null&&input.pendingSkill!==undefined)){
-      var tgt=(input.autoTarget&&input.autoTarget.alive)?input.autoTarget:acquireTarget(player,46);
-      input.autoTarget=tgt;
-      if(!tgt){ input.autoAttack=false; input.pendingSkill=null; player.moving=false; }
-      else if(dist(player,tgt)>effRange(player)*0.85){
-        /* chase boost: a running enemy can always be caught and reached */
-        moveToward(player,tgt.x,tgt.z,dt,Math.max(2.0,effRange(player)*0.8),1.42);
-      } else {
-        player.moving=false;
-        player.facing=Math.atan2(tgt.x-player.x,tgt.z-player.z);
-        if(input.pendingSkill!==null&&input.pendingSkill!==undefined){ var _slot=input.pendingSkill; input.pendingSkill=null; castSkill(player,_slot); }
-      }
-    } else player.moving=false;
+    } else {
+      /* v22: ATTACK/skills never chase — hero moves ONLY by joystick/keys
+         (or a dash skill, whose whole job is to dash). */
+      player.moving=false;
+      if(input.autoTarget&&input.autoTarget.alive&&dist(player,input.autoTarget)<=effRange(player))
+        player.facing=Math.atan2(input.autoTarget.x-player.x,input.autoTarget.z-player.z);
+    }
     if(input.autoAttack&&input.autoTarget&&input.autoTarget.alive){
       if(dist(player,input.autoTarget)<=effRange(player)) basicAttack(player,input.autoTarget);
-      if(!input.autoTarget.alive){ input.autoTarget=acquireTarget(player,26); if(!input.autoTarget) input.autoAttack=false; }
+      if(!input.autoTarget.alive){ input.autoTarget=acquireTarget(player,effRange(player)); if(!input.autoTarget) input.autoAttack=false; }
     } else if(input.attackHeld){
       var near=acquireTarget(player,effRange(player));
       if(near){ input.autoTarget=near; basicAttack(player,near); }
@@ -2562,6 +2613,7 @@ function startMatch(levelNum){
   var rnd=seeded(cfg.seed);
   entitySeq=1;
   match={ level:levelNum, cfg:cfg, time:0, startHoldT:2.0, over:false, paused:false, entities:[], projectiles:[], rings:[],
+    leaderboardTrack:state.piMode?"pi":"nonpi",
     teamKills:[0,0], waveT:1.2, stats:{heroHits:0,towerHits:0,minionHits:0}, towerWarnT:0, tutorialStep:0, tutorialDone:false, dmgNumbers:[], hudT:0, pruneT:5, shake:0, firstBlood:false, playerBot:false, player:null };
   /* pick CPU heroes: distinct, not player's hero */
   var pool=HEROES.filter(function(h){return h.id!==hero.id;});
@@ -2635,13 +2687,19 @@ function startMatch(levelNum){
   $("shopPanel").classList.remove("show");
   updateSkillButtons(); updateHud(true); drawMinimap(); renderShop(); renderTeamList();
   announcer("Welcome to Country Legends!",hero.country+" vs "+cfg.enemyCountry+" · Level "+levelNum+" ("+mode.label+")","gold",{dur:2400});
-  showTutorial("🎮 <b>Step 1:</b> Drag the <b>joystick</b> to move "+hero.name+". Pinch to zoom!",false);
+  showTutorial("🎮 <b>Step 1:</b> Drag the <b>joystick</b> to move "+hero.name+". The camera follows you — tap the minimap only to peek at the map!",false);
 }
 function endMatch(won){
   if(match.over) return;
   match.over=true;
   var reward=Math.round(match.cfg.reward*MODES[state.mode].reward*(won?1:0.35));
   state.coins+=reward; updateCoins();
+  var track=match.leaderboardTrack==="pi"?"pi":"nonpi";
+  var matchScore=Math.max(0,(won?1000:250)+match.player.kills*100+match.player.assists*50+match.level*10-match.player.deaths*25);
+  var previous=state.sessionScores[track];
+  state.sessionScores[track]={latest:matchScore,best:Math.max(matchScore,previous?previous.best:0),
+    matches:(previous?previous.matches:0)+1};
+  state.leaderboardTrack=track; renderLeaderboard();
   var unlockMsg="";
   if(won){
     state.completed[match.level]=true;
@@ -2654,7 +2712,8 @@ function endMatch(won){
   renderLevels();
   $("endTitle").textContent=won?"🏆 VICTORY!":"💔 DEFEAT";
   $("endSub").textContent=(won?"Your country wins Level ":"The CPU team wins Level ")+match.level
-    +" in "+fmtTime(match.time)+"."+unlockMsg+" Test Coins earned: +"+reward;
+    +" in "+fmtTime(match.time)+"."+unlockMsg+" Test Coins earned: +"+reward
+    +" · "+(track==="pi"?"π Pi":"Non-Pi")+" session score: "+matchScore.toLocaleString();
   $("endK").textContent=match.player.kills;
   $("endD").textContent=match.player.deaths;
   $("endA").textContent=match.player.assists;
@@ -2670,8 +2729,8 @@ function endMatch(won){
 
 /* ================= TUTORIAL ================= */
 var TUTORIAL_STEPS=[
- "🎮 <b>Step 1:</b> Drag the <b>joystick</b> to move. Pinch to zoom, drag the minimap to look far!",
- "⚔️ <b>Step 2:</b> <b>Tap the orange ATTACK button</b> — your hero locks onto the nearest enemy (gold ring), runs into range by itself and hits it. The orange ring shows your attack range.",
+ "🎮 <b>Step 1:</b> Drag the <b>joystick</b> to move. The camera follows your hero by itself — tap the minimap only to peek at the map!",
+ "⚔️ <b>Step 2:</b> Move close, then <b>tap the orange ATTACK button</b> — your hero hits the nearest enemy in range (gold ring) without running away. The orange ring shows your attack range.",
  "⚡ <b>Step 3:</b> Tap your <b>chosen skill buttons</b> (the round buttons you picked in the Skill Loadout) when enemies are near.",
  "🗼 <b>Step 4:</b> Stay behind your minions near towers — towers shoot minions first. Break 2 towers in one lane, then destroy the Crystal! 💎"
 ];
@@ -2830,19 +2889,30 @@ function drawMinimap(){
     ctx.fillStyle="#f5b942"; ctx.strokeStyle="#5da87a"; ctx.lineWidth=1.2;
     ctx.fillRect(-3.4,-3.4,6.8,6.8); ctx.strokeRect(-3.4,-3.4,6.8,6.8); ctx.restore();
   });
-  /* camera view rectangle: where you are looking right now */
-  ctx.strokeStyle="rgba(46,94,62,.8)"; ctx.lineWidth=2;
-  var vw=64/cam.zoom, vh=40/cam.zoom;
-  ctx.strokeRect(mx(cam.smoothX-vw/2),mz(cam.smoothZ-vh/2),mx(cam.smoothX+vw/2)-mx(cam.smoothX-vw/2),mz(cam.smoothZ+vh/2)-mz(cam.smoothZ-vh/2));
+  /* gold marker = centre of the fixed far camera view */
+  ctx.strokeStyle="rgba(185,125,16,.95)"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(mx(cam.smoothX),mz(cam.smoothZ),7,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(mx(cam.smoothX)-10,mz(cam.smoothZ)); ctx.lineTo(mx(cam.smoothX)+10,mz(cam.smoothZ));
+  ctx.moveTo(mx(cam.smoothX),mz(cam.smoothZ)-10); ctx.lineTo(mx(cam.smoothX),mz(cam.smoothZ)+10);
+  ctx.stroke();
   match.entities.forEach(function(e){
-    if(!e.alive) return;
     if(e.kind==="tower"||e.kind==="crystal"){
-      var r=e.kind==="crystal"?7:5;
-      ctx.fillStyle=e.team===0?"#22d3ee":"#fb7185";
-      ctx.strokeStyle="#fff"; ctx.lineWidth=1.4;
+      /* v21: big markers; destroyed tower stays as a gray ruin mark */
+      var r=e.kind==="crystal"?12:9;
+      ctx.fillStyle=!e.alive?"#94a3b8":(e.team===0?"#22d3ee":"#fb7185");
+      ctx.strokeStyle="#fff"; ctx.lineWidth=1.8;
       ctx.beginPath(); ctx.rect(mx(e.x)-r/2,mz(e.z)-r/2,r,r); ctx.fill(); ctx.stroke();
+      if(!e.alive){
+        ctx.strokeStyle="#334155"; ctx.lineWidth=1.8;
+        ctx.beginPath();
+        ctx.moveTo(mx(e.x)-r/2+1.5,mz(e.z)-r/2+1.5); ctx.lineTo(mx(e.x)+r/2-1.5,mz(e.z)+r/2-1.5);
+        ctx.moveTo(mx(e.x)+r/2-1.5,mz(e.z)-r/2+1.5); ctx.lineTo(mx(e.x)-r/2+1.5,mz(e.z)+r/2-1.5);
+        ctx.stroke();
+      }
       return;
     }
+    if(!e.alive) return;
     var rr=e.kind==="hero"?4.6:2;
     ctx.beginPath(); ctx.arc(mx(e.x),mz(e.z),rr,0,Math.PI*2);
     ctx.fillStyle=e.isPlayer?"#ffffff":(e.team===0?"#38bdf8":"#fb7185");
@@ -2878,12 +2948,11 @@ function initRenderer(){
       if(match&&$("gameWrap").classList.contains("show")) recoverView();
     });
     scene=new THREE.Scene();
-    scene.background=new THREE.Color(0xdff3dc);
-    scene.fog=new THREE.Fog(0xdff3dc,300,620);
-    /* v18: near 12 / far 460 (was 0.1/700). At the far 28% view the camera
-       sits ~145 units away; the old near plane destroyed depth precision
-       so overlapping ground/lane/river planes z-fought and flickered. */
-    camera=new THREE.PerspectiveCamera(40,1.6,12,460);
+    scene.background=new THREE.Color(0xcdeed2);
+    scene.fog=new THREE.Fog(0xcdeed2,430,780);
+    /* v20 fixed far camera sits about 203 units away. Near/far planes keep
+       depth precision so ground/lane/river planes do not flicker. */
+    camera=new THREE.PerspectiveCamera(40,1.6,20,720);
     var hemi=new THREE.HemisphereLight(0xffffff,0x8fbf82,0.72); scene.add(hemi);
     var rim=new THREE.DirectionalLight(0xfff6dd,0.25); rim.position.set(-40,30,-35); scene.add(rim);
     var sun=new THREE.DirectionalLight(0xffe2a8,0.62); sun.position.set(35,65,25);
@@ -3047,13 +3116,13 @@ function buildArena(force){
   if(!force&&arenaGroup&&arenaGroup.parent===scene) return; /* v17: reuse static arena */
   if(arenaGroup){ scene.remove(arenaGroup); disposeGroup(arenaGroup); }
   arenaGroup=new THREE.Group(); scene.add(arenaGroup);
-  var border=new THREE.Mesh(new THREE.PlaneGeometry(332,218),flat(0x7fbf8a));
+  var border=new THREE.Mesh(new THREE.PlaneGeometry(332,218),flat(0x6db57e));
   border.rotation.x=-Math.PI/2; border.position.y=-0.14; arenaGroup.add(border);
-  var ground=new THREE.Mesh(new THREE.PlaneGeometry(314,202),flat(0x93d3a0));
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(314,202),flat(0x8bcf9b));
   ground.rotation.x=-Math.PI/2; ground.position.y=-0.05; arenaGroup.add(ground);
   /* jungle zones between lanes */
   [[-62,-37],[62,-37],[-62,37],[62,37],[0,-41],[0,41]].forEach(function(pt){
-    var patch=new THREE.Mesh(new THREE.CircleGeometry(32,26),flat(0x7fbe8c));
+    var patch=new THREE.Mesh(new THREE.CircleGeometry(32,26),flat(0x74b986));
     patch.rotation.x=-Math.PI/2; patch.position.set(pt[0],-0.01,pt[1]); patch.scale.y=0.72;
     arenaGroup.add(patch);
   });
@@ -3061,7 +3130,7 @@ function buildArena(force){
   var bank=new THREE.Mesh(new THREE.PlaneGeometry(27,252),flat(0xe8d9ac));
   bank.rotation.x=-Math.PI/2; bank.rotation.z=0.62; bank.position.y=0.0; arenaGroup.add(bank);
   /* soft plain river: one solid colour, no bands, no flowing offset */
-  var river=new THREE.Mesh(new THREE.PlaneGeometry(21,244),flat(0x7fbcd6));
+  var river=new THREE.Mesh(new THREE.PlaneGeometry(21,244),flat(0x5db9dd));
   river.rotation.x=-Math.PI/2; river.rotation.z=0.62; river.position.y=0.04; arenaGroup.add(river);
   /* stone lanes with edge trim */
   Object.keys(LANES).forEach(function(lane){
@@ -3126,7 +3195,7 @@ function buildArena(force){
     }
     tree.add(shadowBlob(2.0,0.15));
     tree.position.set(x,0,z);
-    tree.scale.setScalar(0.58+rnd()*0.3);
+    tree.scale.setScalar(0.82+rnd()*0.38);
     arenaGroup.add(tree);
   }
   /* bushes (hiding grass clumps) */
@@ -3355,19 +3424,51 @@ function textSprite(text,scale,color){
   sp.scale.set(5.4*(scale||1),1.02*(scale||1),1);
   return sp;
 }
-function makeBar(e,width,y,label){
+/* v21: tower/base HP plate — big bar + readable life numbers, redrawn
+   only when the shown HP value changes. */
+function drawBarText(e){
+  if(!e.barCanvas) return;
+  var hp=Math.max(0,Math.ceil(e.hp)), key=hp+"/"+e.maxHp;
+  if(e.barTextKey===key) return;
+  e.barTextKey=key;
+  var ctx=e.barCanvas.getContext("2d");
+  ctx.clearRect(0,0,640,110);
+  ctx.font="900 54px Nunito, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.lineJoin="round"; ctx.lineWidth=13; ctx.strokeStyle="rgba(11,16,48,0.95)";
+  var txt=(e.kind==="crystal"?"BASE ":"TOWER ")+hp.toLocaleString()+" / "+e.maxHp.toLocaleString();
+  ctx.strokeText(txt,320,56);
+  ctx.fillStyle=e.alive?"#ffffff":"#cbd5e1"; ctx.fillText(txt,320,56);
+  if(e.barTex) e.barTex.needsUpdate=true;
+}
+function makeBar(e,width,y,label,big){
   var g=new THREE.Group();
-  var bg=new THREE.Mesh(new THREE.PlaneGeometry(width,0.5),new THREE.MeshBasicMaterial({color:0x0b1030,transparent:true,opacity:0.78,depthWrite:false,depthTest:false}));
-  bg.renderOrder=20;
-  var fg=new THREE.Mesh(new THREE.PlaneGeometry(width-0.14,0.36),new THREE.MeshBasicMaterial({color:e.isPlayer?0xffd54f:(e.team===0?0x2f9e63:0xe0655a),transparent:true,depthWrite:false,depthTest:false}));
-  fg.position.z=0.02; fg.renderOrder=21;
+  var bgH=big?2.15:0.5, fgH=big?1.65:0.36, inset=big?0.4:0.14;
+  if(big){
+    var frame=new THREE.Mesh(new THREE.PlaneGeometry(width+0.35,bgH+0.35),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,depthWrite:false,depthTest:false}));
+    frame.position.z=-0.02; frame.renderOrder=19; frame.frustumCulled=false; g.add(frame);
+  }
+  var bg=new THREE.Mesh(new THREE.PlaneGeometry(width,bgH),new THREE.MeshBasicMaterial({color:0x0b1030,transparent:true,opacity:big?0.92:0.78,depthWrite:false,depthTest:false}));
+  bg.renderOrder=20; bg.frustumCulled=false;
+  var fg=new THREE.Mesh(new THREE.PlaneGeometry(width-inset,fgH),new THREE.MeshBasicMaterial({color:e.isPlayer?0xffd54f:(e.team===0?0x2f9e63:0xe0655a),transparent:true,depthWrite:false,depthTest:false}));
+  fg.position.z=0.02; fg.renderOrder=21; fg.frustumCulled=false;
   g.add(bg); g.add(fg);
   if(label){
     var sp=textSprite(label,0.95,e.isPlayer?"#ffe082":"#ffffff");
-    sp.position.y=1.05; sp.renderOrder=22; sp.material.depthTest=false; g.add(sp);
+    sp.position.y=1.05; sp.renderOrder=22; sp.material.depthTest=false; sp.frustumCulled=false; g.add(sp);
+  }
+  e.barCanvas=null; e.barTex=null; e.barTextKey=null;
+  if(big){
+    var cv=document.createElement("canvas"); cv.width=640; cv.height=110;
+    var tex=new THREE.CanvasTexture(cv);
+    var hpSp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false}));
+    hpSp.scale.set(width*1.78,width*0.306,1);
+    hpSp.position.y=3.1; hpSp.renderOrder=23; hpSp.frustumCulled=false;
+    g.add(hpSp);
+    e.barCanvas=cv; e.barTex=tex;
   }
   g.position.set(e.x,y,e.z);
-  e.barGroup=g; e.barFg=fg; e.barW=width-0.14; e.barY=y;
+  e.barGroup=g; e.barFg=fg; e.barW=width-inset; e.barY=y;
+  drawBarText(e);
   scene.add(g);
 }
 
@@ -3422,6 +3523,22 @@ function heroMesh(e){
     capeTrim.position.y=-3.45; cape.add(capeTrim);
     var capeGem=new THREE.Mesh(new THREE.OctahedronGeometry(0.22),new THREE.MeshBasicMaterial({color:trim}));
     capeGem.position.set(0,-0.5,-0.14); cape.add(capeGem);
+    cape.rotation.x=0.13; g.add(cape);
+  }
+
+  /* v22 costume ribbons: heroes without a cape wear two flowing accent
+     ribbons from the shoulders, so every costume reads at far view and
+     sways alive while walking (stored as cape for the sway animation). */
+  if(!cape){
+    cape=new THREE.Group(); cape.position.set(0,3.95,-0.55);
+    [-1,1].forEach(function(sd){
+      var rib=new THREE.Mesh(new THREE.BoxGeometry(0.42,2.9,0.1),mat(acc));
+      rib.position.set(0.52*sd,-1.35,-0.08); rib.rotation.z=0.16*sd; rib.castShadow=true; cape.add(rib);
+      var ribTrim=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.3,0.12),mat(trim));
+      ribTrim.position.set(0.75*sd,-2.72,-0.08); ribTrim.rotation.z=0.16*sd; cape.add(ribTrim);
+    });
+    var knot=new THREE.Mesh(new THREE.OctahedronGeometry(0.26),new THREE.MeshBasicMaterial({color:trim}));
+    knot.position.set(0,-0.12,-0.16); cape.add(knot);
     cape.rotation.x=0.13; g.add(cape);
   }
 
@@ -3972,6 +4089,67 @@ function heroMesh(e){
   }
   g.add(weapon);
 
+  /* ===== v22 SIGNATURE COSTUME ORNAMENT: a different built piece per hero,
+     readable at the fixed far camera (halo / headdress / fan / hood...) ===== */
+  (function(){
+    function add(mesh,x,y,z,rx,ry,rz){ mesh.position.set(x,y,z);
+      mesh.rotation.set(rx||0,ry||0,rz||0); mesh.castShadow=true; g.add(mesh); return mesh; }
+    function basic(c){ return new THREE.MeshBasicMaterial({color:c}); }
+    var id=h.id;
+    if(id==="tala"||id==="luna"){ /* floating halo ring behind head */
+      var halo=add(new THREE.Mesh(new THREE.TorusGeometry(1.05,0.11,8,28),basic(id==="tala"?0xf5b942:0xa5f3fc)),0,5.15,-0.55,0.25,0,0);
+      for(var hi2=0;hi2<5;hi2++){ var ha=hi2/5*Math.PI*2;
+        add(new THREE.Mesh(new THREE.OctahedronGeometry(0.17),basic(trim)),
+          Math.cos(ha)*1.05,5.15+Math.sin(ha)*1.05,-0.5); }
+    } else if(id==="bayan"){ /* sun disc on the back */
+      add(new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.14,20),basic(0xffb03a)),0,3.9,-0.95,Math.PI/2,0,0);
+      for(var si3=0;si3<8;si3++){ var sa2=si3/8*Math.PI*2;
+        add(new THREE.Mesh(new THREE.ConeGeometry(0.16,0.62,7),basic(0xffd54f)),
+          Math.cos(sa2)*1.15,3.9+Math.sin(sa2)*1.15,-0.95,0,0,sa2-Math.PI/2); }
+    } else if(id==="kenji"){ /* ninja face scarf + twin back blades */
+      add(new THREE.Mesh(new THREE.BoxGeometry(1.25,0.42,0.5),mat(0x1e293b)),0,4.42,0.52);
+      [-1,1].forEach(function(sd){
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.13,2.5,0.34),mat(0xe2e8f0)),0.55*sd,4.1,-0.85,0,0,0.55*sd);
+      });
+    } else if(id==="sakura"||id==="priya"){ /* layered petal skirt */
+      for(var pi2=0;pi2<8;pi2++){ var pa2=pi2/8*Math.PI*2;
+        var pet=add(new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),mat(id==="sakura"?0xf9a8d4:0xf472b6)),
+          Math.cos(pa2)*0.95,1.05,Math.sin(pa2)*0.95);
+        pet.scale.set(0.75,1.15,0.75); }
+    } else if(id==="rafa"){ /* carnival feather shoulder fan */
+      for(var fi3=-2;fi3<=2;fi3++){
+        add(new THREE.Mesh(new THREE.ConeGeometry(0.2,1.7,7),mat([0x16a34a,0xfacc15,0x2563eb][Math.abs(fi3)%3])),
+          -1.15+fi3*0.22,4.85,-0.35,0,0,fi3*0.32); }
+    } else if(id==="amara"){ /* lion-mane collar */
+      for(var mi=0;mi<10;mi++){ var ma=mi/10*Math.PI*2;
+        add(new THREE.Mesh(new THREE.ConeGeometry(0.3,0.95,7),mat(mi%2?0xd97706:0x92400e)),
+          Math.cos(ma)*0.92,4.15+Math.sin(ma)*0.35,Math.sin(ma)*0.55,Math.sin(ma)*0.7,0,-Math.cos(ma)*0.7); }
+    } else if(id==="zuri"){ /* feather headdress */
+      for(var zi=-2;zi<=2;zi++){
+        add(new THREE.Mesh(new THREE.ConeGeometry(0.17,1.55-Math.abs(zi)*0.22,7),mat(zi%2?0x0f766e:0xf59e0b)),
+          zi*0.3,6.05,-0.25,0.35,0,zi*0.3); }
+    } else if(id==="arjun"){ /* peacock feather fan on the back */
+      for(var ai=-3;ai<=3;ai++){
+        add(new THREE.Mesh(new THREE.ConeGeometry(0.24,2.5-Math.abs(ai)*0.28,7),mat(0x0f766e)),
+          ai*0.42,4.9,-0.9,0.3,0,ai*0.3);
+        add(new THREE.Mesh(new THREE.OctahedronGeometry(0.2),basic(0x38bdf8)),
+          ai*0.78,6.05-Math.abs(ai)*0.3,-1.15); }
+    } else if(id==="nile"){ /* striped nemes side flaps + gold collar */
+      [-1,1].forEach(function(sd){
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.5,2.1,0.9),mat(0x1e40af)),0.92*sd,4.45,-0.1,0,0,0.12*sd);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.54,0.32,0.94),basic(0xf5b942)),0.92*sd,3.75,-0.1,0,0,0.12*sd);
+      });
+      add(new THREE.Mesh(new THREE.TorusGeometry(0.78,0.22,8,22),basic(0xf5b942)),0,4.05,0.15,Math.PI/2-0.3,0,0);
+    } else if(id==="cleo"){ /* cobra hood behind head */
+      var hood=add(new THREE.Mesh(new THREE.SphereGeometry(1.15,16,12),mat(0x581c87)),0,5.0,-0.62);
+      hood.scale.set(1.15,1.25,0.42);
+      add(new THREE.Mesh(new THREE.OctahedronGeometry(0.3),basic(0xf5b942)),0,6.15,-0.55);
+      [-1,1].forEach(function(sd){
+        add(new THREE.Mesh(new THREE.OctahedronGeometry(0.16),basic(0xf472b6)),0.62*sd,5.55,-0.28);
+      });
+    }
+  })();
+
   /* team ring on the ground */
   var ring=new THREE.Mesh(new THREE.RingGeometry(1.45,1.8,38),
     new THREE.MeshBasicMaterial({color:e.isPlayer?0xffd54f:(e.team===0?0x2f9e63:0xe0655a),transparent:true,opacity:0.95,side:THREE.DoubleSide,depthWrite:false}));
@@ -3980,7 +4158,7 @@ function heroMesh(e){
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false}));
   ring2.rotation.x=-Math.PI/2; ring2.position.y=0.11; g.add(ring2);
 
-  var baseScale=2.30; /* every hero — player, ally and enemy CPU — exactly the same size */
+  var baseScale=2.55; /* every hero — player, ally and enemy CPU — exactly the same size */
   g.scale.setScalar(baseScale);
   g.userData={legL:legL,legR:legR,armL:armL,armR:armR,weapon:weapon,weaponGlow:weaponGlow,
     weaponBaseX:weapon.rotation.x,weaponBaseZ:weapon.rotation.z,body:body,chest:chest,
@@ -4078,8 +4256,10 @@ function towerMesh(e){
     var gring=new THREE.Mesh(new THREE.TorusGeometry(ry<5?2.42:2.08,0.13,8,28),mat(0xd9a441));
     gring.position.y=ry; gring.rotation.x=Math.PI/2; g.add(gring);
   });
-  g.userData={orb:orb,halo:halo,banner:banner};
+  g.userData={orb:orb,halo:halo,banner:banner,baseScale:1.52};
   mergeRigid(g,animatedFromUserData(g)); /* v17 */
+  g.scale.setScalar(1.52); /* v21: daku-daku tower, klaro sa far camera */
+  g.traverse(function(o){ o.frustumCulled=false; }); /* never cull/disappear */
   return g;
 }
 function crystalMesh(e){
@@ -4108,8 +4288,10 @@ function crystalMesh(e){
   ring.rotation.x=-Math.PI/2; ring.position.y=0.16; g.add(ring);
   var cglow=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlowTex(),color:teamCol,transparent:true,opacity:0.3,depthWrite:false}));
   cglow.scale.set(10,10,1); cglow.position.y=5.4; g.add(cglow);
-  g.userData={cry:cry,inner:inner,shards:shards};
+  g.userData={cry:cry,inner:inner,shards:shards,baseScale:1.58};
   mergeRigid(g,animatedFromUserData(g)); /* v17 */
+  g.scale.setScalar(1.58); /* v21: daku-daku base crystal */
+  g.traverse(function(o){ o.frustumCulled=false; }); /* never cull/disappear */
   return g;
 }
 function attachMesh(e){
@@ -4118,11 +4300,12 @@ function attachMesh(e){
   if(e.barGroup){ scene.remove(e.barGroup); disposeGroup(e.barGroup); e.barGroup=null; }
   if(e.kind==="hero"){ e.mesh=heroMesh(e); makeBar(e,5.0,15.4,e.isPlayer?("YOU · "+e.displayName):e.displayName); }
   else if(e.kind==="minion"){ e.mesh=minionMesh(e); makeBar(e,3.1,6.5,null); }
-  else if(e.kind==="tower"){ e.mesh=towerMesh(e); makeBar(e,5.2,12.8,null); }
-  else if(e.kind==="crystal"){ e.mesh=crystalMesh(e); makeBar(e,6.0,11.2,null); }
+  else if(e.kind==="tower"){ e.mesh=towerMesh(e); makeBar(e,15,21.4,null,true); }
+  else if(e.kind==="crystal"){ e.mesh=crystalMesh(e); makeBar(e,17,19.4,null,true); }
   e.mesh.position.set(e.x,0,e.z);
-  e.mesh.visible=e.alive;
-  if(e.barGroup) e.barGroup.visible=e.alive;
+  /* v21: towers/bases never disappear — a destroyed one stays as a ruin */
+  e.mesh.visible=e.alive||e.kind==="tower"||e.kind==="crystal";
+  if(e.barGroup) e.barGroup.visible=e.alive||e.kind==="tower"||e.kind==="crystal";
   scene.add(e.mesh);
 }
 /* Remove transient FX meshes from the scene (restart/recover must not leave
@@ -4194,7 +4377,7 @@ function spawnDamageNumber(tgt,amt,color){
   item.tex.needsUpdate=true;
   var sp=item.sp;
   sp.material.opacity=1; sp.material.rotation=0; sp.visible=true;
-  var y=tgt.kind==="tower"?11.5:tgt.kind==="crystal"?10:tgt.kind==="hero"?14.1:4.9;
+  var y=tgt.kind==="tower"?17.5:tgt.kind==="crystal"?15.5:tgt.kind==="hero"?14.1:4.9;
   sp.position.set(tgt.x+(Math.random()-0.5)*1.6,y,tgt.z);
   sp.scale.set(4.0,1.85,1);
   scene.add(sp);
@@ -4284,11 +4467,15 @@ function syncMeshes(dt){
       if(!e.alive){
         /* death / collapse animation */
         var dp=1-Math.max(0,e.deathT||0)/0.95;
-        e.mesh.visible=(e.deathT||0)>0;
         if(e.kind==="tower"||e.kind==="crystal"){
-          e.mesh.scale.y=Math.max(0.08,1-dp*0.92);
-          e.mesh.rotation.z=dp*0.35;
+          /* v21: collapse into a ruin that NEVER disappears */
+          var bs=u.baseScale||1;
+          e.mesh.visible=true;
+          e.mesh.scale.set(bs,bs*Math.max(0.17,1-dp*0.83),bs);
+          e.mesh.rotation.z=dp*0.16;
+          e.mesh.position.set(e.x,0,e.z);
         } else {
+          e.mesh.visible=(e.deathT||0)>0;
           e.mesh.rotation.x=-dp*Math.PI/2;
           e.mesh.rotation.y=e.visualFacing||e.facing;
           if(u.baseScale) e.mesh.scale.setScalar(u.baseScale);
@@ -4296,7 +4483,7 @@ function syncMeshes(dt){
         }
       } else {
         e.mesh.visible=true; e.mesh.rotation.z=0;
-        if(e.kind==="tower"||e.kind==="crystal") e.mesh.scale.y=1;
+        if(e.kind==="tower"||e.kind==="crystal") e.mesh.scale.setScalar(u.baseScale||1);
         var tNow=match.time, ph=e.id*1.71;
         var breathe=Math.sin(tNow*2.5+ph);
         var bob=(e.kind==="hero"||e.kind==="minion")
@@ -4425,6 +4612,8 @@ function syncMeshes(dt){
       e.barFg.position.x=-(e.barW*(1-frac))/2;
       if(e.kind==="crystal"&&!crystalVulnerable(e.team)) e.barFg.material.color.setHex(0x9aa3ad);
       else if(e.kind==="crystal") e.barFg.material.color.setHex(e.team===0?0x2f9e63:0xe0655a);
+      if((e.kind==="tower"||e.kind==="crystal")&&!e.alive) e.barFg.material.color.setHex(0x64748b);
+      drawBarText(e); /* v21: keep tower/base life numbers current */
     }
   });
   match.projectiles.forEach(function(p){
@@ -4467,23 +4656,27 @@ function syncMeshes(dt){
       r.mesh.material.opacity=0.85*(1-t);
     }
   });
+  /* v22: minimap peek auto-returns to the hero; buttons never move camera */
+  if(!cam.follow&&!cam.peeking&&Date.now()>cam.peekUntil) resumeFollow();
   var focus=match.player.alive?match.player:(match.entities.find(function(e){return e.kind==="hero"&&e.team===0&&e.alive;})||match.player);
+  /* gentle look-ahead ONLY while the joystick is pushed (modern MOBA feel);
+     a stationary hero + button presses = a perfectly still camera */
+  var leadTx=cam.follow?clamp(input.joyX,-1,1)*6.5:0, leadTz=cam.follow?clamp(input.joyY,-1,1)*5:0;
+  var lk2=Math.min(1,dt*3.2); cam.leadX+=(leadTx-cam.leadX)*lk2; cam.leadZ+=(leadTz-cam.leadZ)*lk2;
   var tx,tz;
-  if(cam.follow){ tx=clamp(focus.x,-120,120); tz=clamp(focus.z,-66,66); }
-  else { tx=clamp(cam.panX,-136,136); tz=clamp(cam.panZ,-80,80); }
+  if(cam.follow){ tx=clamp(focus.x+cam.leadX,-128,128); tz=clamp(focus.z+cam.leadZ,-72,72); }
+  else { tx=clamp(cam.panX,-140,140); tz=clamp(cam.panZ,-84,84); }
   /* snap after respawn/teleport, otherwise glide smoothly */
   if(cam.follow&&Math.sqrt((tx-cam.smoothX)*(tx-cam.smoothX)+(tz-cam.smoothZ)*(tz-cam.smoothZ))>72){
     cam.smoothX=tx; cam.smoothZ=tz;
   }
-  var ck=Math.min(1,dt*5.5);
+  var ck=1-Math.exp(-dt*(cam.follow?5.2:14));
   cam.smoothX+=(tx-cam.smoothX)*ck; cam.smoothZ+=(tz-cam.smoothZ)*ck;
-  cam.zoom+=(cam.targetZoom-cam.zoom)*Math.min(1,dt*8);
+  if(cam.follow&&Math.abs(tx-cam.smoothX)<0.02&&Math.abs(tz-cam.smoothZ)<0.02){ cam.smoothX=tx; cam.smoothZ=tz; }
   var cx=cam.smoothX, cz=cam.smoothZ;
-  var shakeX=match.shake>0?(Math.random()-0.5)*match.shake*2.4:0;
-  var shakeZ=match.shake>0?(Math.random()-0.5)*match.shake*2.4:0;
-  /* default 0.28 far view = small heroes, wide battlefield; zoom-out only to 0.22, no close zoom */
-  camera.position.set(cx+shakeX,25.5/cam.zoom,cz+31.5/cam.zoom+shakeZ);
-  camera.lookAt(cx,0,cz-1.5/cam.zoom);
+  /* One fixed far distance for the whole match: no zoom, no shake. */
+  camera.position.set(cx,CAM_HEIGHT,cz+CAM_BACK);
+  camera.lookAt(cx,0,cz+CAM_LOOK_AHEAD);
   if(scene.userData.sun&&!window.__sunFrozen){
     scene.userData.sun.position.set(cx+34,64,cz+24);
     scene.userData.sun.target.position.set(cx,0,cz);
@@ -4710,37 +4903,71 @@ function setupInput(){
     if(d>max){ dx=dx/d*max; dy=dy/d*max; }
     knob.style.transform="translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px))";
     input.joyX=dx/max; input.joyY=dy/max;
-    if(Math.sqrt(input.joyX*input.joyX+input.joyY*input.joyY)>0.4) resumeFollow();
+    /* v22: joystick moves ONLY the hero. Camera follows smoothly by
+       itself; it is never snapped or dragged by any control. */
   }
-  joy.addEventListener("pointerdown",function(ev){ joyId=ev.pointerId; joy.setPointerCapture(ev.pointerId); joyVector(ev); ev.preventDefault(); });
-  joy.addEventListener("pointermove",function(ev){ if(ev.pointerId===joyId) joyVector(ev); });
+  /* v22: every control is touch-isolated (capture + stopPropagation), so
+     joystick / skill / minimap fingers can never interfere. */
+  joy.addEventListener("pointerdown",function(ev){ ev.stopPropagation(); joyId=ev.pointerId; try{ joy.setPointerCapture(ev.pointerId); }catch(e){} joyVector(ev); ev.preventDefault(); });
+  joy.addEventListener("pointermove",function(ev){ ev.stopPropagation(); if(ev.pointerId===joyId) joyVector(ev); });
   function joyEnd(ev){
+    ev.stopPropagation();
     if(ev.pointerId!==joyId) return;
     joyId=null; input.joyX=0; input.joyY=0;
     knob.style.transform="translate(-50%,-50%)";
   }
   joy.addEventListener("pointerup",joyEnd);
   joy.addEventListener("pointercancel",joyEnd);
+  /* Touch fallback for webviews with weak Pointer Events (Vivo): only the
+     joystick's own finger moves the hero; it never touches the camera. */
+  var joyTouchId=null, lastJoyPointerAt=0;
+  joy.addEventListener("pointerdown",function(){ lastJoyPointerAt=Date.now(); });
+  joy.addEventListener("touchstart",function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    if(Date.now()-lastJoyPointerAt<800||joyTouchId!==null) return;
+    var t=ev.changedTouches&&ev.changedTouches[0]; if(!t) return;
+    joyTouchId=t.identifier; joyVector(t);
+  },{passive:false});
+  joy.addEventListener("touchmove",function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    for(var i=0;i<ev.changedTouches.length;i++){
+      var t=ev.changedTouches[i];
+      if(t.identifier===joyTouchId) joyVector(t);
+    }
+  },{passive:false});
+  function joyTouchEnd(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    for(var i=0;i<ev.changedTouches.length;i++){
+      if(ev.changedTouches[i].identifier===joyTouchId){
+        joyTouchId=null; input.joyX=0; input.joyY=0;
+        knob.style.transform="translate(-50%,-50%)";
+      }
+    }
+  }
+  joy.addEventListener("touchend",joyTouchEnd,{passive:false});
+  joy.addEventListener("touchcancel",joyTouchEnd,{passive:false});
 
   var atk=$("btnAtk");
   function pressAttack(ev){
-    if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+    if(ev){ ev.preventDefault(); ev.stopPropagation();
+      if(ev.pointerId!==undefined){ try{ atk.setPointerCapture(ev.pointerId); }catch(e){} } }
     if(!match||match.paused||match.over) return;
+    /* v22: ATTACK never moves the camera and never walks the hero.
+       It hits the nearest enemy already in range, like Mobile Legends. */
     var nowMs=Date.now(); if(nowMs-input.lastAtkPress<150) return; input.lastAtkPress=nowMs;
     input.attackHeld=true;
-    var tgt=acquireTarget(match.player,46);
+    var tgt=acquireTarget(match.player,effRange(match.player));
     if(tgt){
       input.autoTarget=tgt; input.autoAttack=true; input.pendingSkill=null;
       advanceTutorial(2);
-      if(dist(match.player,tgt)<=effRange(match.player)) basicAttack(match.player,tgt);
-      else showTutorial("⚔️ Locked on "+(tgt.kind==="hero"?tgt.name:tgt.kind==="tower"?"the Tower":tgt.kind==="crystal"?"the Crystal":"a minion")+" — "+match.player.hero.name+" is running into range and will hit it. Push joystick away to cancel.",true);
+      basicAttack(match.player,tgt);
     } else {
-      input.autoAttack=false;
-      basicAttack(match.player); /* swing + hint, never a dead button */
+      input.autoAttack=false; input.autoTarget=null;
+      basicAttack(match.player); /* swing in place + hint, never a dead button */
     }
     atk.classList.add("pressed"); updateHud(true);
   }
-  function releaseAttack(){ input.attackHeld=false; if(!input.autoAttack) atk.classList.remove("pressed"); }
+  function releaseAttack(ev){ if(ev) ev.stopPropagation(); input.attackHeld=false; if(!input.autoAttack) atk.classList.remove("pressed"); }
   atk.addEventListener("pointerdown",pressAttack);
   atk.addEventListener("touchstart",pressAttack,{passive:false});
   ["pointerup","pointercancel","pointerleave","touchend","touchcancel"].forEach(function(t){
@@ -4750,15 +4977,20 @@ function setupInput(){
   function bindSkill(id,fn){
     var el=$(id), last=0;
     function go(ev){
-      if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+      if(ev){ ev.preventDefault(); ev.stopPropagation();
+        if(ev.pointerId!==undefined){ try{ el.setPointerCapture(ev.pointerId); }catch(e){} } }
       var now=Date.now(); if(now-last<180) return; last=now;
       if(!match||match.paused||match.over) return;
+      /* v22: skill buttons never move the camera. */
       el.classList.add("pressed");
       setTimeout(function(){ el.classList.remove("pressed"); },160);
       fn(match.player); updateHud(true);
     }
     el.addEventListener("pointerdown",go);
     el.addEventListener("touchstart",go,{passive:false});
+    ["pointermove","pointerup","pointercancel","touchmove","touchend","touchcancel"].forEach(function(t){
+      el.addEventListener(t,function(ev){ ev.stopPropagation(); },{passive:false});
+    });
     el.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
   }
   bindSkill("btnS1",function(e){ return castSkill(e,0); });
@@ -4769,10 +5001,7 @@ function setupInput(){
   window.addEventListener("keydown",function(ev){
     var k=ev.key.toLowerCase(); input.keys[k]=true;
     if(!match||!$("gameWrap").classList.contains("show")) return;
-    if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0) resumeFollow();
-    if(k==="+"||k==="=") setZoom(cam.targetZoom*1.25);
-    if(k==="-"||k==="_") setZoom(cam.targetZoom/1.25);
-    if(k==="j"&&!input.attackHeld){ input.attackHeld=true; var t2=acquireTarget(match.player,46); if(t2){input.autoTarget=t2;input.autoAttack=true;} }
+    if(k==="j"&&!input.attackHeld){ input.attackHeld=true; var t2=acquireTarget(match.player,effRange(match.player)); if(t2){input.autoTarget=t2;input.autoAttack=true;} }
     if(k==="k"){ castSkill(match.player,0); updateHud(true); }
     if(k==="l"){ castSkill(match.player,1); updateHud(true); }
     if(k===";"){ castSkill(match.player,2); updateHud(true); }
@@ -4783,86 +5012,110 @@ function setupInput(){
     if(k==="j") input.attackHeld=false;
   });
 
-  /* ===== Camera: pinch zoom, battlefield drag look-around, minimap drag ===== */
-  var stage=$("stage"), camPtrs={}, pinchD0=0, pinchZ0=CAM_DEFAULT_ZOOM, dragMoved=0;
-  function ptrList(){ return Object.keys(camPtrs).map(function(id){ return camPtrs[id]; }); }
-  function localDelta(dx,dy){ return stageRotated?{x:dy,y:-dx}:{x:dx,y:dy}; }
+  /* ===== v22 NO BATTLEFIELD DRAG (Vivo V40 Lite fix) =====
+     Dragging the battlefield does NOTHING to the camera or hero — the
+     camera follows the hero by itself like a modern MOBA. Battlefield
+     touches are only swallowed so the page never scrolls/pull-refreshes.
+     The ONLY map look-around is the minimap peek below. ===== */
+  var stage=$("stage"), lastPointerAt=0;
+  function isControlTarget(t){
+    return !!(t&&t.closest&&t.closest("button,#joyBase,#minimap,#shopPanel,.overlay,#tutorial,#hudBtns,#skillCluster"));
+  }
   stage.addEventListener("pointerdown",function(ev){
-    if(!match||!$("gameWrap").classList.contains("show")) return;
-    if(ev.target.closest&&ev.target.closest("button,#joyBase,#minimap,#shopPanel,.overlay,#tutorial,#zoomBtns")) return;
-    camPtrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};
-    dragMoved=0;
-    var pts=ptrList();
-    if(pts.length===2){
-      pinchD0=Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
-      pinchZ0=cam.targetZoom;
-    }
+    lastPointerAt=Date.now();
+    if(isControlTarget(ev.target)) return;
+    ev.preventDefault(); /* inert: no pan, no hero move, no zoom */
   });
   stage.addEventListener("pointermove",function(ev){
-    var rec=camPtrs[ev.pointerId]; if(!rec) return;
-    var dx=ev.clientX-rec.x, dy=ev.clientY-rec.y;
-    rec.x=ev.clientX; rec.y=ev.clientY;
-    var pts=ptrList();
-    if(pts.length>=2){
-      var d=Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
-      setZoom(pinchZ0*d/pinchD0);
-      return;
-    }
-    dragMoved+=Math.abs(dx)+Math.abs(dy);
-    if(dragMoved<8) return;
-    startPan();
-    var ld=localDelta(dx,dy);
-    var wpp=62/(cam.zoom*Math.max(320,stage.clientWidth||800));
-    cam.panX=clamp(cam.panX-ld.x*wpp,-136,136);
-    cam.panZ=clamp(cam.panZ-ld.y*wpp,-80,80);
+    if(!isControlTarget(ev.target)) ev.preventDefault();
   });
-  function camPtrEnd(ev){ delete camPtrs[ev.pointerId]; }
-  stage.addEventListener("pointerup",camPtrEnd);
-  stage.addEventListener("pointercancel",camPtrEnd);
-  stage.addEventListener("wheel",function(ev){
-    if(!match||!$("gameWrap").classList.contains("show")) return;
+  stage.addEventListener("touchstart",function(ev){
+    if(isControlTarget(ev.target)) return;
     ev.preventDefault();
-    setZoom(cam.targetZoom*Math.exp(-ev.deltaY*0.0012));
   },{passive:false});
+  stage.addEventListener("touchmove",function(ev){
+    if(isControlTarget(ev.target)) return;
+    ev.preventDefault();
+  },{passive:false});
+  stage.addEventListener("wheel",function(ev){
+    if(match&&$("gameWrap").classList.contains("show")) ev.preventDefault();
+  },{passive:false});
+  stage.addEventListener("gesturestart",function(ev){ ev.preventDefault(); });
 
   var minimap=$("minimap"), miniDragId=null;
-  function minimapLook(ev){
+  function minimapLookXY(clientX,clientY){
     var rect=minimap.getBoundingClientRect();
     var fx,fy;
     if(stageRotated){
-      fx=(ev.clientY-rect.top)/Math.max(1,rect.height);
-      fy=(rect.right-ev.clientX)/Math.max(1,rect.width);
+      fx=(clientY-rect.top)/Math.max(1,rect.height);
+      fy=(rect.right-clientX)/Math.max(1,rect.width);
     } else {
-      fx=(ev.clientX-rect.left)/Math.max(1,rect.width);
-      fy=(ev.clientY-rect.top)/Math.max(1,rect.height);
+      fx=(clientX-rect.left)/Math.max(1,rect.width);
+      fy=(clientY-rect.top)/Math.max(1,rect.height);
     }
-    startPan();
-    cam.panX=clamp(fx*288-144,-136,136);
-    cam.panZ=clamp(fy*176-88,-80,80);
+    startPan(); cam.peeking=true;
+    cam.panX=clamp(fx*288-144,-140,140);
+    cam.panZ=clamp(fy*176-88,-84,84);
+    /* glide to the peek point (no 1:1 finger jump), auto-return after */
+    cam.peekUntil=Date.now()+1800;
     if(match) drawMinimap();
   }
   minimap.addEventListener("pointerdown",function(ev){
+    lastPointerAt=Date.now();
     if(!match) return;
-    miniDragId=ev.pointerId;
+    miniDragId="p"+ev.pointerId;
     try{ minimap.setPointerCapture(ev.pointerId); }catch(e){}
-    minimapLook(ev); ev.preventDefault(); ev.stopPropagation();
+    minimapLookXY(ev.clientX,ev.clientY); ev.preventDefault(); ev.stopPropagation();
   });
   minimap.addEventListener("pointermove",function(ev){
-    if(ev.pointerId===miniDragId) minimapLook(ev);
+    lastPointerAt=Date.now();
+    if(miniDragId==="p"+ev.pointerId){ minimapLookXY(ev.clientX,ev.clientY); ev.preventDefault(); ev.stopPropagation(); }
   });
-  function miniEnd(ev){ if(ev.pointerId===miniDragId) miniDragId=null; }
+  function miniEnd(ev){ if(miniDragId==="p"+ev.pointerId){ miniDragId=null; cam.peeking=false; cam.peekUntil=Date.now()+1500; } }
   minimap.addEventListener("pointerup",miniEnd);
   minimap.addEventListener("pointercancel",miniEnd);
+  minimap.addEventListener("touchstart",function(ev){
+    ev.stopPropagation();
+    if(Date.now()-lastPointerAt<800||!match) return;
+    var t=ev.changedTouches&&ev.changedTouches[0]; if(!t) return;
+    miniDragId="t"+t.identifier;
+    minimapLookXY(t.clientX,t.clientY); ev.preventDefault();
+  },{passive:false});
+  minimap.addEventListener("touchmove",function(ev){
+    ev.stopPropagation();
+    if(Date.now()-lastPointerAt<800) return;
+    for(var i=0;i<ev.changedTouches.length;i++){
+      var t=ev.changedTouches[i];
+      if(miniDragId==="t"+t.identifier){ minimapLookXY(t.clientX,t.clientY); ev.preventDefault(); }
+    }
+  },{passive:false});
+  function miniTouchEnd(ev){
+    for(var i=0;i<ev.changedTouches.length;i++){
+      if(miniDragId==="t"+ev.changedTouches[i].identifier){
+        miniDragId=null; cam.peeking=false; cam.peekUntil=Date.now()+1500;
+      }
+    }
+  }
+  minimap.addEventListener("touchend",miniTouchEnd);
+  minimap.addEventListener("touchcancel",miniTouchEnd);
 
-  $("zoomInBtn").addEventListener("click",function(){ setZoom(cam.targetZoom*1.28); });
-  $("zoomOutBtn").addEventListener("click",function(){ setZoom(cam.targetZoom/1.28); });
-  $("camBtn").addEventListener("click",function(){ resumeFollow(); });
+  /* ◎ Hero return: respond on touch-down, not only click */
+  var camBtnEl=$("camBtn");
+  function heroReturn(ev){
+    if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+    resumeFollow();
+  }
+  camBtnEl.addEventListener("pointerdown",heroReturn);
+  camBtnEl.addEventListener("touchstart",function(ev){
+    if(Date.now()-lastPointerAt>=800) heroReturn(ev); else ev.stopPropagation();
+  },{passive:false});
+  camBtnEl.addEventListener("click",function(){ resumeFollow(); });
   syncCamUi();
 }
 
 /* ================= WIRING ================= */
 function init(){
-  updateCoins(); renderRoleChips(); renderHeroes(); renderLookPanel(); renderLoadout(); renderLevels(); applyLang(); renderBonusInfo();
+  updateCoins(); renderRoleChips(); renderHeroes(); renderLookPanel(); renderLoadout(); renderLevels(); applyLang(); renderBonusInfo(); renderLeaderboard();
   var audit=auditLevels();
   $("auditLine").textContent="✓ Level audit: "+audit.checked.toLocaleString()+" / 3,000 level setups checked · "+audit.failures+" problems · Progress saves while this page stays open.";
   document.querySelectorAll("#modeRow .mode-btn").forEach(function(b){
@@ -4886,9 +5139,17 @@ function init(){
   $("levelSearch").addEventListener("keydown",function(ev){ if(ev.key==="Enter") goLevel(); });
   $("piToggle").addEventListener("click",function(){
     state.piMode=!state.piMode;
+    state.leaderboardTrack=state.piMode?"pi":"nonpi";
     $("piBadge").textContent=state.piMode?"π Pi User":"Non-Pi User";
     $("piToggle").classList.toggle("on",state.piMode);
-    toast(state.piMode?"π Pi User mode — same game, Pi badge on.":"Non-Pi User mode — same game.");
+    renderLeaderboard();
+    toast(state.piMode?"π Pi User mode — Pi leaderboard selected.":"Non-Pi User mode — Non-Pi leaderboard selected.");
+  });
+  document.querySelectorAll("[data-lb-track]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.leaderboardTrack=b.getAttribute("data-lb-track");
+      renderLeaderboard();
+    });
   });
   $("langToggle").addEventListener("click",function(){
     state.lang=state.lang==="en"?"bi":"en";
@@ -5094,11 +5355,39 @@ window.__CL={
   creatures:function(){ return (arenaGroup&&arenaGroup.userData.creatures||[]).map(function(c){
     return {kind:c.kind,x:Math.round(c.grp.position.x),y:Math.round(c.grp.position.y*10)/10,
       z:Math.round(c.grp.position.z),wingL:Math.round(c.wingL.rotation.x*100)/100}; }); },
-  getCam:function(){ return {zoom:cam.zoom,targetZoom:cam.targetZoom,follow:cam.follow,
+  getCam:function(){ return {fixedFar:true,height:CAM_HEIGHT,back:CAM_BACK,follow:cam.follow,battlefieldDrag:false,peeking:!!cam.peeking,
     panX:Math.round(cam.panX),panZ:Math.round(cam.panZ),
-    smoothX:Math.round(cam.smoothX),smoothZ:Math.round(cam.smoothZ)}; },
-  setZoom:function(z){ setZoom(z); cam.zoom=cam.targetZoom; return this.getCam(); },
-  panTo:function(x,z){ startPan(); cam.panX=x; cam.panZ=z; return this.getCam(); },
+    smoothX:Math.round(cam.smoothX),smoothZ:Math.round(cam.smoothZ),
+    cameraY:camera?Math.round(camera.position.y):null,
+    cameraBack:camera?Math.round(camera.position.z-cam.smoothZ):null}; },
+  leaderboard:function(){ return {track:state.leaderboardTrack,rows:document.querySelectorAll(".leaderboard-row").length,
+    sessionScores:state.sessionScores}; },
+  panTo:function(x,z){ startPan(); cam.panX=x; cam.panZ=z; cam.peekUntil=Date.now()+60000; return this.getCam(); },
+  buttonCamTest:function(){
+    /* v22 proof: battlefield drag + ATTACK + skill presses move neither
+       camera nor hero (hero stationary, no enemy in range). */
+    state.mode="easy"; enterBattle(1); match.paused=false;
+    var p=match.player; p.x=-100; p.z=60; /* empty corner, nobody in range */
+    resetCamera(p.x,p.z); syncMeshes(0.016);
+    var cam0={x:cam.smoothX,z:cam.smoothZ}, pos0={x:p.x,z:p.z};
+    var gl=document.getElementById("gl");
+    gl.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,clientX:400,clientY:200,pointerId:91}));
+    gl.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,clientX:120,clientY:320,pointerId:91}));
+    gl.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,clientX:120,clientY:320,pointerId:91}));
+    this.pressAttack();
+    document.getElementById("btnS1").dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:92}));
+    document.getElementById("btnS2").dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:93}));
+    for(var i=0;i<10;i++){ stepGame(0.05); syncMeshes(0.05); }
+    return {camMoved:Math.round(Math.hypot(cam.smoothX-cam0.x,cam.smoothZ-cam0.z)*100)/100,
+      heroMoved:Math.round(Math.hypot(p.x-pos0.x,p.z-pos0.z)*100)/100,
+      follow:cam.follow,battlefieldDrag:false};
+  },
+  structures:function(){ return match?match.entities.filter(function(e){return e.kind==="tower"||e.kind==="crystal";}).map(function(e){
+    return {kind:e.kind,team:e.team,lane:e.lane,alive:e.alive,hp:Math.ceil(e.hp),maxHp:e.maxHp,
+      hpText:e.barTextKey||null,barW:e.barW?Math.round(e.barW*10)/10:null,barY:e.barY||null,
+      scale:e.mesh?Math.round(e.mesh.scale.x*100)/100:null,scaleY:e.mesh?Math.round(e.mesh.scale.y*100)/100:null,
+      meshVisible:e.mesh?e.mesh.visible:null,barVisible:e.barGroup?e.barGroup.visible:null};
+  }):[]; },
   resumeFollow:function(){ resumeFollow(); return this.getCam(); },
   announcerTest:function(main){ announcer(main||"Double Kill!","You slain Kenji","gold");
     var v=pickAnnouncerVoice();
