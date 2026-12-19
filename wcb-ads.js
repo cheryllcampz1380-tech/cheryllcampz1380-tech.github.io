@@ -9,6 +9,14 @@
 (function () {
   var cfg = window.WCB_CONFIG || {};
   var KEY = "wcb_ads_cap_v1";
+  /* Pi sandbox (Testnet) only when explicitly requested: ?sandbox=1 or a
+     /testnet/ path. Production default is sandbox:false. */
+  function isSandbox() {
+    try { if (new URLSearchParams(location.search).get("sandbox") === "1") return true; }
+    catch (e) { if (/[?&]sandbox=1(?:&|$)/.test(location.search || "")) return true; }
+    return /(^|\/)testnet(\/|$)/.test(location.pathname || "");
+  }
+  var SANDBOX = (window.WCB_PI && window.WCB_PI.sandbox) ? !!window.WCB_PI.sandbox() : isSandbox();
   var PI_PLACEMENTS = { menu: 1, dashboard: 1, checkin: 1, games: 1, result: 1, between: 1, community: 1, leaderboard: 1, wallet: 1, bonus: 1 };
   function isPiBrowser() {
     if (/PiBrowser/i.test(navigator.userAgent || "")) return true;
@@ -33,7 +41,7 @@
   function ensurePiSdk() {
     if (window.WCB_PI) return Promise.resolve(window.WCB_PI);
     if (window.Pi && window.Pi.Ads) {
-      try { window.Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
+      try { window.Pi.init({ version: "2.0", sandbox: SANDBOX }); } catch (e) {}
       return Promise.resolve(null);
     }
     if (piSdkPromise) return piSdkPromise;
@@ -41,7 +49,7 @@
       var el = document.createElement("script");
       el.src = "https://sdk.minepi.com/pi-sdk.js";
       el.onload = function () {
-        try { if (window.Pi) window.Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
+        try { if (window.Pi) window.Pi.init({ version: "2.0", sandbox: SANDBOX }); } catch (e) {}
         resolve(null);
       };
       el.onerror = function () { resolve(null); };

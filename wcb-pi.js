@@ -1,5 +1,6 @@
-/* World Country Battle — Pi SDK layer (production).
-   Pi.init version 2.0, sandbox:false. Authentication requests the
+/* World Country Battle — Pi SDK layer.
+   Pi.init version 2.0; sandbox:true only with ?sandbox=1 or /testnet/,
+   production default sandbox:false. Authentication requests the
    "username" scope only. No fake success: every failure rejects/returns
    an honest error so the UI can say Pi login/ads are unavailable.
    Inside Pi Browser, Pi Ads are the ONLY ad network (see wcb-ads.js:
@@ -8,6 +9,14 @@
    before any payout-related credit. */
 (function () {
   var inited = false, authUser = null;
+  /* Pi sandbox (Testnet) only when explicitly requested: ?sandbox=1 or a
+     /testnet/ path. Production default is sandbox:false. */
+  function isSandbox() {
+    try { if (new URLSearchParams(location.search).get("sandbox") === "1") return true; }
+    catch (e) { if (/[?&]sandbox=1(?:&|$)/.test(location.search || "")) return true; }
+    return /(^|\/)testnet(\/|$)/.test(location.pathname || "");
+  }
+  var SANDBOX = isSandbox();
   function isPiBrowser() {
     if (/PiBrowser/i.test(navigator.userAgent || "")) return true;
     return !!window.__WCB_PI_BROWSER;
@@ -15,7 +24,7 @@
   function init() {
     if (inited) return true;
     if (!window.Pi || typeof window.Pi.init !== "function") return false;
-    try { window.Pi.init({ version: "2.0", sandbox: false }); inited = true; return true; }
+    try { window.Pi.init({ version: "2.0", sandbox: SANDBOX }); inited = true; return true; }
     catch (e) { return false; }
   }
   function onIncompletePaymentFound(payment) {
@@ -62,7 +71,8 @@
     isPiBrowser: isPiBrowser, init: init, authenticate: authenticate,
     showInterstitial: function () { return showAd("interstitial"); },
     showRewarded: function () { return showAd("rewarded"); },
-    user: function () { return authUser; }
+    user: function () { return authUser; },
+    sandbox: function () { return SANDBOX; }
   };
   init();
   /* Confirm Pi Browser via native features when available (async flag for
