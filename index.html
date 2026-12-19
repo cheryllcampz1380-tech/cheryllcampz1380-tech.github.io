@@ -1172,12 +1172,7 @@ details.card summary::after{content:"  ▾";color:var(--purple)}
 </section>
 
 <!-- ============ ADMIN (locked; no owner content in this page) ============ -->
-<section class="view" id="view-admin">
-  <div class="lockedcard">
-    <h2 style="font-size:1.5rem">🔒 Admin Panel — Locked</h2>
-    <p style="margin-top:8px">Owner content is <b>not included in this preview page</b> at all, so it cannot be seen or extracted from here. In the live app, the Admin Panel loads only after the server verifies the <b>owner account + 2FA + server owner/admin role + secret code</b>.</p>
-  </div>
-</section>
+<section class="view" id="view-admin"><div id="adminContent"></div></section>
 </main>
 
 <nav class="bottomnav" aria-label="Main tabs — inside after login">
@@ -1269,13 +1264,13 @@ details.card summary::after{content:"  ▾";color:var(--purple)}
     <div class="row"><div><h2 style="font-size:1.35rem">🔒 Admin Panel — Owner only</h2>
     <p class="small" style="color:#ddd3ff;margin-top:4px">👁 The eye opens <b>only this prompt</b>. No code or wrong code = <b>no Admin content</b>. No Admin entry in menu/Profile or Community.</p></div>
     <button class="iconbtn auto" id="adminClose" style="background:rgba(255,255,255,.18);color:#fff" aria-label="Close">✕</button></div>
-    <p style="margin-top:11px;font-weight:800;line-height:1.5">🔑 Your secret code is <b>separate</b> — not username, email or password. Only you know it; never send it in chat. You set your <b>real code later</b>, when everything is okay, through the secure server flow.</p>
-    <p style="margin-top:9px;font-weight:800;line-height:1.5">This preview has <b>no real code to check yet</b>, so it <b>cannot unlock here — for you or anyone</b>. Typing a code here <b>does not create or set it</b>, and nothing typed here is saved. The panel opens only in the live app after you set your real code through the secure server flow.</p>
+    <p style="margin-top:11px;font-weight:800;line-height:1.5">🔑 Your secret code is <b>separate</b> — not username, email or password. Only you know it; never send it in chat. Your code is verified by the <b>secure server</b> — it is never stored in this page.</p>
+    <p style="margin-top:9px;font-weight:800;line-height:1.5">Enter your secret code to open the Admin Panel. The server checks it securely; nothing typed here is saved in this page.</p>
     <div id="adminUnlockWrap">
       <label for="adminPin" style="color:#fff">Secret code</label>
       <input id="adminPin" type="password" autocomplete="off" placeholder="Enter your secret code" aria-label="Owner secret code, separate from username, email and password">
       <button type="button" class="btn" id="adminUnlockBtn" style="margin-top:12px;background:#ffb703;color:#4a3200;box-shadow:none">🔐 Unlock Admin Panel</button>
-      <p class="tiny" style="color:#e6deff;margin-top:10px;line-height:1.5"><b>5 wrong codes lock this prompt for 60 seconds</b> — closing/reopening the eye does not reset it. No code is shown or saved. Live unlock: owner login + 2FA + server owner role + secret-code hash + rate limit + audit log.</p>
+      <p class="tiny" style="color:#e6deff;margin-top:10px;line-height:1.5"><b>5 wrong codes lock this prompt for 60 seconds</b> — closing/reopening the eye does not reset it. No code is shown or saved. Server secret-code hash check + attempt lock.</p>
     </div>
     <p id="adminError" role="alert" aria-live="polite"></p>
   </div>
@@ -1385,12 +1380,32 @@ var viewEls=$$(".view"),navBtns=$$(".bottomnav button");
 var built={};
 function lockAdmin(){
   adminUnlocked=false;built.admin=false;
+  var c=$("#adminContent");if(c)c.innerHTML="";
 }
+function escHtml(x){return String(x==null?"":x).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
 function ensureAdmin(){
-  /* No Admin content is shipped in this page. Live Admin content is served
-     by the server only after owner authentication/authorization, 2FA and
-     secret-code verification, so there is nothing to render here. */
-  return;
+  if(!adminUnlocked||built.admin)return;
+  built.admin=true;
+  var c=$("#adminContent");
+  c.innerHTML='<div class="lockedcard"><h2 style="font-size:1.5rem">👑 Admin Panel — Owner</h2>'
+    +'<p style="margin-top:8px">✅ Secret code verified by server.</p>'
+    +'<p style="margin-top:8px">🎮 <b>Owner/Test play:</b> you can play all games; owner play is excluded from prizes, Top 10, Bonus Draw and withdrawals.</p>'
+    +'<p style="margin-top:8px" id="adminPlayers">👥 Loading players…</p>'
+    +'<div id="adminPlayerList" style="margin-top:8px;line-height:1.7"></div>'
+    +'<button type="button" class="btn" id="adminPlayBtn" style="margin-top:14px">🎮 Play Games (Owner/Test)</button>'
+    +'<button type="button" class="btn secondary" id="adminLockBtn" style="margin-top:10px">🔒 Lock Admin Panel</button></div>';
+  $("#adminPlayBtn").onclick=function(){go("games")};
+  $("#adminLockBtn").onclick=function(){lockAdmin();exitApp()};
+  var client=window.WCB_DB&&window.WCB_DB.client;
+  var box=$("#adminPlayers"),list=$("#adminPlayerList");
+  if(!client){box.textContent="👥 Players list unavailable — database client not ready.";return}
+  client.from("players").select("name,country").order("id",{ascending:true}).limit(100).then(function(r){
+    if(!adminUnlocked)return;
+    if(r.error){box.textContent="👥 Players list not readable yet (secure policy).";return}
+    var rows=r.data||[];
+    box.innerHTML="👥 <b>"+rows.length+" player"+(rows.length===1?"":"s")+"</b> registered";
+    list.innerHTML=rows.map(function(u){return "• <b>"+escHtml(u.name)+"</b>"+(u.country?" — "+escHtml(u.country):"")}).join("<br>");
+  }).catch(function(){if(adminUnlocked)box.textContent="👥 Players list unavailable right now."});
 }
 function ensureBuilt(view){
   if(view==="admin")ensureAdmin();
@@ -1842,7 +1857,7 @@ function updateAdminLockout(){
     if(!adminLockTimer)adminLockTimer=setInterval(function(){
       if(Date.now()>=adminLockUntil){
         clearInterval(adminLockTimer);adminLockTimer=null;adminAttempts=0;
-        adminGateError("You may try again — Admin still opens only in the live app with your real secret code.");
+        adminGateError("You may try again.");
       }
       updateAdminLockout();
     },500);
@@ -1865,16 +1880,30 @@ function openAdminGate(){
 $("#secretAccessBtn").onclick=openAdminGate;
 $("#adminClose").onclick=function(){$("#adminModal").classList.remove("on");refreshAdminGate()};
 $("#adminModal").addEventListener("click",function(e){if(e.target===this){this.classList.remove("on");refreshAdminGate()}});
-function tryAdminUnlock(){
+async function tryAdminUnlock(){
   if(updateAdminLockout())return;
   var code=$("#adminPin").value;$("#adminPin").value="";
   if(!code){adminGateError("Enter the secret code first — no code, no Admin Panel.");return}
-  code="";adminAttempts++;
-  if(adminAttempts>=5){
-    adminLockUntil=Date.now()+60000;updateAdminLockout();
-  }else{
-    adminGateError("❌ Locked — this preview cannot verify a secret code, so the Admin Panel does not open here. "+(5-adminAttempts)+" attempt"+(5-adminAttempts===1?"":"s")+" left before a 60-second lock.");
-  }
+  var client=window.WCB_DB&&window.WCB_DB.client;
+  if(!client){code="";adminGateError("⚠️ Secure server not ready — check connection and try again.");return}
+  var btn=$("#adminUnlockBtn");btn.disabled=true;adminGateError("🔐 Checking securely…");
+  try{
+    var r=await client.rpc("verify_admin_code",{input_code:code});
+    code="";
+    if(r.error){adminGateError("⚠️ Could not verify right now — try again.");return}
+    if(r.data===true){
+      adminAttempts=0;adminUnlocked=true;built.admin=false;
+      $("#adminModal").classList.remove("on");refreshAdminGate();
+      inside=true;document.body.classList.remove("locked");
+      go("admin",{replace:true});
+      toast("👑 Welcome, Owner — Admin Panel open.");
+      return;
+    }
+    adminAttempts++;
+    if(adminAttempts>=5){adminLockUntil=Date.now()+60000;updateAdminLockout()}
+    else adminGateError("❌ Wrong code — Admin Panel stays locked. "+(5-adminAttempts)+" attempt"+(5-adminAttempts===1?"":"s")+" left before a 60-second lock.");
+  }catch(e){code="";adminGateError("⚠️ Could not verify right now — try again.")}
+  finally{btn.disabled=Date.now()<adminLockUntil}
 }
 $("#adminUnlockBtn").onclick=tryAdminUnlock;
 $("#adminPin").addEventListener("keydown",function(e){
