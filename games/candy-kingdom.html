@@ -26,7 +26,7 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
 button:active{transform:scale(.97)}
 .screen{display:none}
 .screen.active{display:block}
@@ -38,6 +38,7 @@ button:active{transform:scale(.97)}
   background:linear-gradient(180deg,#9a6bff,var(--purple-d));box-shadow:0 6px 0 #45279c,0 12px 20px rgba(80,45,160,.3)}
 .btn.pink{background:linear-gradient(180deg,#ff8fbf,var(--pink-d));box-shadow:0 6px 0 #b81f68,0 12px 20px rgba(232,62,140,.35)}
 .btn.blue{background:linear-gradient(180deg,#6fc4ff,#2277d6);box-shadow:0 6px 0 #175a9e,0 12px 20px rgba(34,119,214,.3)}
+.btn.gold{background:linear-gradient(180deg,#ffd166,#f59e0b);color:#5c3a00;box-shadow:0 6px 0 #b45309,0 12px 20px rgba(245,158,11,.35)}
 .btn.ghost{background:rgba(255,255,255,.9);color:var(--purple-d);box-shadow:0 4px 0 #cbbcf2,0 8px 16px rgba(80,45,160,.15)}
 .btn.small{min-height:42px;padding:7px 14px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:default}
@@ -90,6 +91,32 @@ select,input[type=number],input[type=text]{font-family:inherit;font-weight:800;c
 .how-strip span{color:var(--ink2);font-weight:700;font-size:13.5px}
 .foot-note{margin-top:18px;text-align:center;color:var(--ink2);font-weight:800;font-size:13px;line-height:1.55}
 
+/* ---------- Top 10 leaderboard (Pi / Non-Pi separate) ---------- */
+.lb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.75);
+  border:2px solid var(--line);border-radius:999px;padding:4px;margin:12px 0}
+.lb-tabs button{min-height:48px;border-radius:999px;font-weight:900;font-size:15.5px;color:var(--ink2);padding:8px 6px}
+.lb-tabs button.on{background:linear-gradient(180deg,#9a6bff,var(--purple-d));color:#fff;box-shadow:0 4px 12px rgba(94,53,201,.4)}
+.lb-tabs button.on.pi{background:linear-gradient(180deg,#ffb35c,#e87f1e);box-shadow:0 4px 12px rgba(232,127,30,.4)}
+.lb-card{padding:14px}
+.lb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lb-row{display:flex;align-items:center;gap:11px;min-height:54px;border-radius:16px;
+  padding:8px 13px;background:#f4efff;border:2px solid var(--line)}
+.lb-row.you{background:linear-gradient(180deg,#fff7e0,#ffe9b8);border-color:#ffd166}
+.lb-row.waiting{opacity:.72;background:rgba(255,255,255,.65)}
+.lb-rank{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:17px;color:#fff;
+  background:linear-gradient(180deg,#b18cff,var(--purple-d))}
+.lb-row.you .lb-rank{background:linear-gradient(180deg,#ffd166,#f59e0b);color:#5c3a00}
+.lb-who{flex:1;min-width:0}
+.lb-who b{display:block;font-size:15.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-who span{display:block;color:var(--ink2);font-weight:700;font-size:12.5px}
+.lb-score{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
+.lb-empty{text-align:center;padding:16px 10px 6px;font-weight:800;color:var(--ink2);line-height:1.5}
+.lb-note{margin-top:14px;padding:13px 15px;font-weight:700;color:var(--ink2);font-size:13.5px;line-height:1.55}
+.result-lb{margin:9px auto 0;max-width:400px;background:#fff7e0;border:2px solid #ffd166;
+  border-radius:14px;padding:8px 12px;font-weight:900;font-size:13.5px;color:#7a4d00;line-height:1.4}
+.version-chip{display:inline-block;margin-top:7px;background:rgba(255,255,255,.85);border:2px solid var(--line);
+  border-radius:999px;padding:4px 12px;font-weight:900;font-size:12.5px;color:var(--purple-d)}
 /* ---------- level map ---------- */
 .map-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .map-head h2{margin:0;font-size:27px;flex:1;min-width:170px}
@@ -231,6 +258,8 @@ body.ls .bottom-bar{grid-area:bottom}
 .candy .body{position:relative;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(35,10,80,.35));
   transition:transform .15s ease}
 .candy svg{width:100%;height:100%;display:block;overflow:visible}
+.candy.dragging{z-index:8;transition:none}
+.candy.dragging .body{transform:scale(1.1)}
 .candy.selected{z-index:5}
 .candy.selected .body{transform:scale(1.16)}
 .candy.selected::after{content:"";position:absolute;inset:1%;border:3.5px solid #fff;border-radius:26%;
@@ -556,10 +585,10 @@ body.ls .result-score{font-size:27px}
     <p class="muted tiny" style="margin:6px 2px 0" data-i18n="modeNote">Same game for everyone — Pi and non-Pi players only get a different badge.</p>
 
     <!-- passive ad sign on the menu only; never over the board -->
-    <div class="ad-slot" role="note" aria-label="Sponsored">
+    <div class="ad-slot" role="note" aria-label="Advertisement placeholder">
       <span class="ad-badge">AD</span>
       <div class="ad-txt">
-        <b data-i18n="adSlotTitle">Featured Ads</b>
+        <b data-i18n="adSlotTitle">Ad space (prototype placeholder)</b>
         <span data-i18n="adSlotSub">Real Monetag/CPAgrip links connect at live integration. Ads sit on the menu and between levels only — never mid-board. No points for ad clicks.</span>
       </div>
     </div>
@@ -590,6 +619,10 @@ body.ls .result-score{font-size:27px}
           <span data-i18n="howToPlay">How to Play</span>
         </button>
       </div>
+      <button class="btn gold" id="lbBtn" type="button" style="min-height:56px;border-radius:20px;font-size:16.5px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3.2 5M17 5h3a3 3 0 0 1-3.2 5M12 14v3M8.5 20h7M10 17h4l.7 3H9.3z"/></svg>
+        <span data-i18n="leaderboard">Top 10 Leaderboard</span>
+      </button>
     </div>
 
     <div class="worlds card">
@@ -602,7 +635,8 @@ body.ls .result-score{font-size:27px}
 
     <p class="foot-note">
       <span id="auditStatus">Checking all 3,000 levels…</span><br>
-      <span data-i18n="footNote">Test Coins are for testing only — not real money and not a payout balance. Progress is kept while this page stays open.</span>
+      <span data-i18n="footNote">Test Coins are for testing only — not real money and not a payout balance. Progress is kept while this page stays open.</span><br>
+      <span class="version-chip" data-i18n="versionFinal">Candy Kingdom v7 · Final test build</span>
     </p>
   </div>
 </section>
@@ -638,6 +672,32 @@ body.ls .result-score{font-size:27px}
       </div>
     </div>
     <p class="foot-note" id="mapToast"></p>
+  </div>
+</section>
+
+<!-- ============ TOP 10 LEADERBOARD ============ -->
+<section id="screen-leaderboard" class="screen">
+  <div class="wrap">
+    <div class="map-head">
+      <button class="icon-btn" id="lbBack" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5e35c9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 data-i18n="leaderboard">Top 10 Leaderboard</h2>
+      <span class="chip" data-i18n="versionFinal">Candy Kingdom v7 · Final test build</span>
+    </div>
+    <p class="muted" style="margin:0 2px" data-i18n="lbSub">Separate rankings — Pi users and Non-Pi users never mix.</p>
+    <div class="lb-tabs" role="tablist" aria-label="Leaderboard type">
+      <button id="lbTabNonPi" type="button" role="tab" data-i18n="lbNonPi">Non-Pi Users</button>
+      <button id="lbTabPi" type="button" role="tab" data-i18n="lbPi">π Pi Users</button>
+    </div>
+    <div class="lb-card card">
+      <ol class="lb-list" id="lbList"></ol>
+      <div class="lb-empty" id="lbEmpty"></div>
+    </div>
+    <div class="lb-note card">
+      <span data-i18n="lbNote">Live Top 10 connects at integration with real registered users only — no fake names. Owner/Test scores are not counted for prizes. Your test score here is kept while this page stays open.</span><br>
+      <b data-i18n="lbPrize">Season prize share by rank: #1 30% · #2 18% · #3 12% · #4 8% · #5 7% · #6–10 5% each — from the funded Community Prize Pool.</b>
+    </div>
   </div>
 </section>
 
@@ -744,6 +804,7 @@ body.ls .result-score{font-size:27px}
         <div class="result-stars" id="resultStars"></div>
         <div class="result-score" id="resultScore">0</div>
         <p class="muted" id="resultSub" style="margin:4px 0 0"></p>
+        <p class="result-lb" id="resultLb" hidden></p>
         <!-- between-levels ad sign + optional Bonus Offer; board stays clean -->
         <div class="result-ad">
           <div class="ra-row">
@@ -763,7 +824,7 @@ body.ls .result-score{font-size:27px}
       </div>
     </div>
 
-    <!-- optional Bonus Offer refill (Sponsored until live integration) -->
+    <!-- optional Bonus Offer refill (ad placeholder until live integration) -->
     <div class="overlay" id="adOverlay" role="dialog" aria-modal="true" aria-labelledby="adTitle">
       <div class="modal ad-modal" id="adModal">
         <div class="ad-icon" id="adIcon"></div>
@@ -772,7 +833,7 @@ body.ls .result-score{font-size:27px}
         <div class="ad-stage" id="adStage" hidden>
           <div class="ad-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></div>
           <span class="ad-badge">AD</span>
-          <b id="adStageTitle">Bonus Offers</b>
+          <b id="adStageTitle">Bonus Offer ad space</b>
           <div class="muted tiny" id="adStageSub"></div>
           <div class="ad-wait" id="adWait"></div>
           <div class="ad-progress"><div class="bar" id="adBar"></div></div>
@@ -800,8 +861,8 @@ body.ls .result-score{font-size:27px}
         <h2 id="breakTitle" data-i18n="adBreakTitle">Ad Break</h2>
         <div class="break-stage">
           <div class="break-ad">AD</div>
-          <b data-i18n="adBreakSpace">Featured Ads</b>
-          <div class="muted tiny" data-i18n="adBreakSub">Ads appear between levels only.</div>
+          <b data-i18n="adBreakSpace">Monetag ad space</b>
+          <div class="muted tiny" data-i18n="adBreakSub">Prototype placeholder — the real Monetag link connects at live integration.</div>
         </div>
         <p class="muted tiny" style="margin:11px 0 0" data-i18n="adBreakNote">Shown only after every 3 finished levels, between levels — never during play. No points for ad clicks.</p>
         <div class="stack">
@@ -1721,26 +1782,33 @@ en:{tagline:"Swap candies, make matches, save the kingdom — 3,000 levels!",tes
  needBooster:"Need a {name}?",watchOffer:"Watch a Bonus Offer to get +1 {name}.",
  watchBtn:"Watch Bonus Offer",cancel:"Cancel",useCoins:"Use {n} Test Coins",
  adNote:"Optional only — +1 {name} only after the offer finishes. Closing early: no booster, no penalty, board/moves/score unchanged. Reward is only the booster (no points, cash or Pi).",
- adPlaceholder:"Bonus Offers",
- adPlaceholderSub:"Sponsored for testing — the real Bonus Offer ad link connects at live integration.",
+ adPlaceholder:"Bonus Offer ad space",
+ adPlaceholderSub:"Ad placeholder for testing — the real Bonus Offer ad link connects at live integration.",
  adWatching:"Watching Bonus Offer… {n}",adGranted:"+1 {name} added! Tap {name} to use it.",
  adCoinsHave:"You have {n} Test Coins.",
  adWait:"Wait for the offer to finish to get +1 {name}.",
  adCloseEarly:"Close early — no booster",
  adEarly:"Closed early — no booster. Your board, moves and score are unchanged.",
- adSlotTitle:"Featured Ads",
+ adSlotTitle:"Ad space (prototype placeholder)",
  adSlotSub:"Real Monetag/CPAgrip links connect at live integration. Ads sit on the menu and between levels only — never mid-board. No points for ad clicks.",
  bonusTitle:"Optional Bonus Offer",
  bonusWatch:"Watch · +1 {name}",
- bonusCap:"Prototype Sponsored — real link at live integration. Next ad break after {n} more finished level(s); never during play. No points for ad clicks.",
- bonusCapReady:"Prototype Sponsored — real link at live integration. Ad break is due: it shows when you tap Next Level. Never during play. No points for ad clicks.",
+ bonusCap:"Prototype ad placeholder — real link at live integration. Next ad break after {n} more finished level(s); never during play. No points for ad clicks.",
+ bonusCapReady:"Prototype ad placeholder — real link at live integration. Ad break is due: it shows when you tap Next Level. Never during play. No points for ad clicks.",
  bonusGranted:"+1 {name} added! (Bonus Offer done for this result.)",
  bonusEarly:"Closed early — no booster, no penalty. You can try the Bonus Offer again.",
- adBreakTitle:"Ad Break",adBreakSpace:"Featured Ads",
- adBreakSub:"Ads appear between levels only.",
+ adBreakTitle:"Ad Break",adBreakSpace:"Monetag ad space",
+ adBreakSub:"Prototype placeholder — the real Monetag link connects at live integration.",
  adBreakNote:"Shown only after every 3 finished levels, between levels — never during play. No points for ad clicks.",
  closeContinueLevel:"Close · Continue to Level {n}",
  closeContinueMap:"Close · Continue to Level Map",
+ leaderboard:"Top 10 Leaderboard",lbSub:"Separate rankings — Pi users and Non-Pi users never mix.",
+ lbNonPi:"Non-Pi Users",lbPi:"π Pi Users",lbYou:"You (Owner/Test)",lbBest:"Best level score",
+ lbWaiting:"Waiting for a real player",lbEmpty:"No scores yet in this tab. Finish a level and your test score will appear here.",
+ lbNote:"Live Top 10 connects at integration with real registered users only — no fake names. Owner/Test scores are not counted for prizes. Your test score here is kept while this page stays open.",
+ lbPrize:"Season prize share by rank: #1 30% · #2 18% · #3 12% · #4 8% · #5 7% · #6–10 5% each — from the funded Community Prize Pool.",
+ lbResult:"{tab} Leaderboard: your best test score is {score} (Level {n}). Owner/Test — not counted for prizes.",
+ versionFinal:"Candy Kingdom v7 · Final test build",
  finalLevel:"You finished the final level of the Crown Kingdom!"},
 bis:{tagline:"Ibaylo ang candies, pag-match, luwasa ang gingharian — 3,000 ka levels!",testCoins:"Test Coins",
  modeNote:"Parehas nga dula para sa tanan — lahi lang ang badge sa Pi ug non-Pi.",resume:"Padayon",
@@ -1789,26 +1857,33 @@ bis:{tagline:"Ibaylo ang candies, pag-match, luwasa ang gingharian — 3,000 ka 
  needBooster:"Kinahanglan ka og {name}?",watchOffer:"Tan-aw og Bonus Offer aron makakuha og +1 {name}.",
  watchBtn:"Tan-aw Bonus Offer",cancel:"Cancel",useCoins:"Gamit og {n} Test Coins",
  adNote:"Optional lang — ang +1 {name} ihatag ra human mahuman ang offer. Kung sirado sayo, walay booster ug walay penalty; magpabilin ang board, moves ug score. Booster ra ang reward (walay points, cash o Pi).",
- adPlaceholder:"Bonus Offers",
- adPlaceholderSub:"Sponsored pang-testing — ang tinuod nga Bonus Offer ad link i-connect sa live integration.",
+ adPlaceholder:"Bonus Offer ad space",
+ adPlaceholderSub:"Ad placeholder pang-testing — ang tinuod nga Bonus Offer ad link i-connect sa live integration.",
  adWatching:"Nagtan-aw og Bonus Offer… {n}",adGranted:"+1 {name} gidugang! I-tap ang {name} aron gamiton.",
  adCoinsHave:"Naay kay {n} Test Coins.",
  adWait:"Paabota mahuman ang offer aron makakuha og +1 {name}.",
  adCloseEarly:"Sirado sayo — walay booster",
  adEarly:"Gisirado sayo — walay booster. Wala mausab ang board, moves ug score.",
- adSlotTitle:"Featured Ads",
+ adSlotTitle:"Ad space (prototype placeholder)",
  adSlotSub:"Ang tinuod nga Monetag/CPAgrip links i-connect sa live integration. Ang ads naa ra sa menu ug taliwala sa levels — dili gyud tunga sa board. Walay points sa ad clicks.",
  bonusTitle:"Optional Bonus Offer",
  bonusWatch:"Tan-aw · +1 {name}",
- bonusCap:"Prototype Sponsored — tinuod nga link sa live integration. Sunod ad break human sa {n} pa ka nahuman nga level; dili gyud tunga sa dula. Walay points sa ad clicks.",
- bonusCapReady:"Prototype Sponsored — tinuod nga link sa live integration. Ad break na: mogawas inig pindot nimo sa Sunod Level. Dili gyud tunga sa dula. Walay points sa ad clicks.",
+ bonusCap:"Prototype ad placeholder — tinuod nga link sa live integration. Sunod ad break human sa {n} pa ka nahuman nga level; dili gyud tunga sa dula. Walay points sa ad clicks.",
+ bonusCapReady:"Prototype ad placeholder — tinuod nga link sa live integration. Ad break na: mogawas inig pindot nimo sa Sunod Level. Dili gyud tunga sa dula. Walay points sa ad clicks.",
  bonusGranted:"+1 {name} gidugang! (Human na ang Bonus Offer ani nga result.)",
  bonusEarly:"Gisirado sayo — walay booster, walay penalty. Pwede nimo sulayan usab ang Bonus Offer.",
- adBreakTitle:"Ad Break",adBreakSpace:"Featured Ads",
+ adBreakTitle:"Ad Break",adBreakSpace:"Monetag ad space",
  adBreakSub:"Prototype placeholder — ang tinuod nga Monetag link i-connect sa live integration.",
  adBreakNote:"Mogawas ra human sa kada 3 ka nahuman nga levels, taliwala sa levels — dili gyud tunga sa dula. Walay points sa ad clicks.",
  closeContinueLevel:"Sirado · Padayon sa Level {n}",
  closeContinueMap:"Sirado · Padayon sa Mapa sa Level",
+ leaderboard:"Top 10 Leaderboard",lbSub:"Lahi ang rankings — dili magsagol ang Pi users ug Non-Pi users.",
+ lbNonPi:"Non-Pi Users",lbPi:"π Pi Users",lbYou:"Ikaw (Owner/Test)",lbBest:"Pinakamaayong level score",
+ lbWaiting:"Naghulat og tinuod nga player",lbEmpty:"Wala pa'y scores ani nga tab. Humanon ang usa ka level ug mogawas dinhi ang imong test score.",
+ lbNote:"Ang live Top 10 i-connect sa integration uban sa tinuod nga registered users lang — walay fake names. Ang Owner/Test scores dili ihap sa premyo. Ang imong test score dinhi magpabilin samtang abli ni nga page.",
+ lbPrize:"Season prize share matag rank: #1 30% · #2 18% · #3 12% · #4 8% · #5 7% · #6–10 5% matag usa — gikan sa funded Community Prize Pool.",
+ lbResult:"{tab} Leaderboard: ang imong pinakamaayong test score kay {score} (Level {n}). Owner/Test — dili ihap sa premyo.",
+ versionFinal:"Candy Kingdom v7 · Final test build",
  finalLevel:"Nahuman nimo ang katapusang level sa Crown Kingdom!"},
 tl:{tagline:"Magpalit ng candies, mag-match, iligtas ang kaharian — 3,000 levels!",testCoins:"Test Coins",
  modeNote:"Iisang laro para sa lahat — badge lang ang iba sa Pi at non-Pi.",resume:"Ituloy",
@@ -1857,26 +1932,33 @@ tl:{tagline:"Magpalit ng candies, mag-match, iligtas ang kaharian — 3,000 leve
  needBooster:"Kailangan mo ng {name}?",watchOffer:"Manood ng Bonus Offer para makakuha ng +1 {name}.",
  watchBtn:"Manood ng Bonus Offer",cancel:"Cancel",useCoins:"Gamitin ang {n} Test Coins",
  adNote:"Optional lang — ang +1 {name} ay ibibigay lang pagkatapos matapos ang offer. Kung isara nang maaga, walang booster at walang penalty; mananatili ang board, moves at score. Booster lang ang reward (walang points, cash o Pi).",
- adPlaceholder:"Bonus Offers",
- adPlaceholderSub:"Sponsored pang-testing — ang totoong Bonus Offer ad link ay ikakabit sa live integration.",
+ adPlaceholder:"Bonus Offer ad space",
+ adPlaceholderSub:"Ad placeholder pang-testing — ang totoong Bonus Offer ad link ay ikakabit sa live integration.",
  adWatching:"Nanunood ng Bonus Offer… {n}",adGranted:"+1 {name} idinagdag! I-tap ang {name} para gamitin.",
  adCoinsHave:"Mayroon kang {n} Test Coins.",
  adWait:"Hintaying matapos ang offer para makakuha ng +1 {name}.",
  adCloseEarly:"Isara nang maaga — walang booster",
  adEarly:"Isinara nang maaga — walang booster. Hindi nagbago ang board, moves at score.",
- adSlotTitle:"Featured Ads",
+ adSlotTitle:"Ad space (prototype placeholder)",
  adSlotSub:"Ang totoong Monetag/CPAgrip links ay ikakabit sa live integration. Ang ads ay nasa menu at pagitan lang ng levels — hindi kailanman sa gitna ng board. Walang points sa ad clicks.",
  bonusTitle:"Optional Bonus Offer",
  bonusWatch:"Manood · +1 {name}",
- bonusCap:"Prototype Sponsored — totoong link sa live integration. Susunod na ad break pagkatapos ng {n} pang natapos na level; hindi kailanman habang naglalaro. Walang points sa ad clicks.",
- bonusCapReady:"Prototype Sponsored — totoong link sa live integration. Ad break na: lalabas pag pinindot mo ang Susunod na Level. Hindi kailanman habang naglalaro. Walang points sa ad clicks.",
+ bonusCap:"Prototype ad placeholder — totoong link sa live integration. Susunod na ad break pagkatapos ng {n} pang natapos na level; hindi kailanman habang naglalaro. Walang points sa ad clicks.",
+ bonusCapReady:"Prototype ad placeholder — totoong link sa live integration. Ad break na: lalabas pag pinindot mo ang Susunod na Level. Hindi kailanman habang naglalaro. Walang points sa ad clicks.",
  bonusGranted:"+1 {name} idinagdag! (Tapos na ang Bonus Offer sa result na ito.)",
  bonusEarly:"Isinara nang maaga — walang booster, walang penalty. Pwede mong subukan ulit ang Bonus Offer.",
- adBreakTitle:"Ad Break",adBreakSpace:"Featured Ads",
+ adBreakTitle:"Ad Break",adBreakSpace:"Monetag ad space",
  adBreakSub:"Prototype placeholder — ang totoong Monetag link ay ikakabit sa live integration.",
  adBreakNote:"Lalabas lang pagkatapos ng bawat 3 natapos na levels, sa pagitan ng levels — hindi kailanman habang naglalaro. Walang points sa ad clicks.",
  closeContinueLevel:"Isara · Ituloy sa Level {n}",
  closeContinueMap:"Isara · Ituloy sa Mapa ng Level",
+ leaderboard:"Top 10 Leaderboard",lbSub:"Magkahiwalay ang rankings — hindi naghahalo ang Pi users at Non-Pi users.",
+ lbNonPi:"Non-Pi Users",lbPi:"π Pi Users",lbYou:"Ikaw (Owner/Test)",lbBest:"Pinakamataas na level score",
+ lbWaiting:"Naghihintay ng totoong player",lbEmpty:"Wala pang scores sa tab na ito. Tapusin ang isang level at lalabas dito ang test score mo.",
+ lbNote:"Ang live Top 10 ay ikakabit sa integration kasama ang totoong registered users lang — walang fake names. Ang Owner/Test scores ay hindi binibilang sa premyo. Ang test score mo dito ay mananatili habang bukas ang page na ito.",
+ lbPrize:"Season prize share bawat rank: #1 30% · #2 18% · #3 12% · #4 8% · #5 7% · #6–10 5% bawat isa — mula sa funded Community Prize Pool.",
+ lbResult:"{tab} Leaderboard: ang pinakamataas mong test score ay {score} (Level {n}). Owner/Test — hindi binibilang sa premyo.",
+ versionFinal:"Candy Kingdom v7 · Final test build",
  finalLevel:"Natapos mo ang huling level ng Crown Kingdom!"}
 };
 var LANG="en";
@@ -1999,12 +2081,12 @@ function lockSVG(){return '<svg class="lock" viewBox="0 0 24 24" fill="none" str
 /* player state (kept in memory while the page stays open) */
 var P={mode:"nonpi",coins:500,boosters:{hint:3,shuffle:3,hammer:3,moves:2},
        unlocked:5,nextLevel:1,stars:{},completed:{},completedLevels:0,
-       sound:true,voice:true,junoGreeted:false};
+       sound:true,voice:true,junoGreeted:false,leaderboard:{pi:null,nonpi:null}};
 var G=null; /* current game: {state,rng,level,busy,paused,selected,hammerArmed,over} */
 var mapPage=0,mapWorld=-1,PAGE_SIZE=60;
 
 function showScreen(name){
-  ["home","map","game"].forEach(function(s){
+  ["home","map","leaderboard","game"].forEach(function(s){
     $("screen-"+s).classList.toggle("active",s===name);});
   document.body.classList.toggle("playing",name==="game");
   if(name!=="game"){document.body.classList.remove("ls");window.scrollTo(0,0);}
@@ -2019,12 +2101,49 @@ function syncMode(){
   badge.textContent=P.mode==="pi"?"π Pi User":"Non-Pi User";
   badge.classList.toggle("pi",P.mode==="pi");
 }
+/* Top 10: Pi and Non-Pi are separate tabs. Only your own honest
+   Owner/Test best score is stored (in memory, this session) — the
+   live board fills with real registered users at integration.
+   No fake names, and Owner/Test never counts for prizes. */
+var lbTab="nonpi";
+function recordLeaderboard(score,level,stars){
+  var mode=P.mode,prev=P.leaderboard[mode];
+  if(!prev||score>prev.score){
+    P.leaderboard[mode]={score:score,level:level,stars:stars};
+    return true;
+  }
+  return false;
+}
+function renderLeaderboard(){
+  var entry=P.leaderboard[lbTab],html="";
+  $("lbTabNonPi").classList.toggle("on",lbTab==="nonpi");
+  $("lbTabPi").classList.toggle("on",lbTab==="pi");
+  $("lbTabPi").classList.toggle("pi",lbTab==="pi");
+  $("lbTabNonPi").setAttribute("aria-selected",lbTab==="nonpi");
+  $("lbTabPi").setAttribute("aria-selected",lbTab==="pi");
+  for(var i=1;i<=10;i++){
+    if(i===1&&entry){
+      var stars="";for(var k=0;k<3;k++)stars+=starSVG(k<entry.stars,15);
+      html+='<li class="lb-row you"><span class="lb-rank">1</span>'+
+        '<span class="lb-who"><b>'+t("lbYou")+'</b><span>'+t("lbBest")+' · '+
+        t("level")+' '+entry.level+' '+stars+'</span></span>'+
+        '<span class="lb-score">'+entry.score.toLocaleString()+'</span></li>';
+    }else{
+      html+='<li class="lb-row waiting"><span class="lb-rank">'+i+'</span>'+
+        '<span class="lb-who"><b>—</b><span>'+t("lbWaiting")+'</span></span>'+
+        '<span class="lb-score">—</span></li>';
+    }
+  }
+  $("lbList").innerHTML=html;
+  $("lbEmpty").textContent=entry?"":t("lbEmpty");
+  $("lbEmpty").style.display=entry?"none":"block";
+}
 function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){
     el.textContent=t(el.getAttribute("data-i18n"));});
   $("soundBtn").textContent=P.sound?t("soundOn"):t("soundOff");
   $("voiceBtn").textContent=P.voice?t("voiceOn"):t("voiceOff");
-  syncPlayLabel();renderWorlds();buildHow();renderMap();
+  syncPlayLabel();renderWorlds();buildHow();renderMap();renderLeaderboard();
   if(G)renderHUD();
 }
 function syncPlayLabel(){
@@ -2789,6 +2908,11 @@ async function winLevel(){
   $("resultSub").textContent=t("winSub",{coins:coins})+
     (unlockedNew?" "+t("newUnlock",{n:P.unlocked}):"")+
     (G.level>=TOTAL_LEVELS?" "+t("finalLevel"):"");
+  recordLeaderboard(G.state.score,G.level,stars);
+  var lbEntry=P.leaderboard[P.mode];
+  $("resultLb").hidden=false;
+  $("resultLb").textContent=t("lbResult",{tab:P.mode==="pi"?t("lbPi"):t("lbNonPi"),
+    score:lbEntry.score.toLocaleString(),n:lbEntry.level});
   setupResultAd(true);
   var nextBtn=$("nextBtn");
   nextBtn.textContent=G.level>=TOTAL_LEVELS?t("levelMap"):t("nextLevel")+" "+(G.level+1);
@@ -2813,6 +2937,7 @@ function loseLevel(){
   $("resultScore").textContent=G.state.score.toLocaleString();
   var row=objectiveRows()[0];
   $("resultSub").textContent=t("loseSub")+(row?" "+row.label:"");
+  $("resultLb").hidden=true;
   setupResultAd(false);
   var nextBtn=$("nextBtn");
   nextBtn.textContent=t("addMoves",{n:P.boosters.moves});
@@ -3009,36 +3134,65 @@ function cellFromPoint(p){
   return[r,c];
 }
 var pointerStart=null,pointerSwiped=false;
+function endDrag(restore){
+  if(pointerStart&&pointerStart.el){
+    pointerStart.el.classList.remove("dragging");
+    if(restore&&pointerStart.cell)
+      pointerStart.el.style.transform=posTransform(pointerStart.cell[0],pointerStart.cell[1]);
+  }
+}
+/* Smooth phone touch: the candy follows your finger a little, then a
+   short swipe (about 1/3 of a candy) fires the swap at once. Tap-tap
+   still works, a second finger is ignored, and letting go early
+   springs the candy back — no move is spent. */
 function bindBoardInput(){
   var wrap=$("boardWrap");
   wrap.addEventListener("contextmenu",function(e){e.preventDefault();});
   wrap.addEventListener("pointerdown",function(e){
+    if(pointerStart)return; /* one finger at a time */
     if(!G||G.busy||G.paused||G.over||adOpen)return;
     e.preventDefault();ensureAudio();
     var p=toLocalPoint(e),cell=cellFromPoint(p);
-    pointerStart={p:p,cell:cell};pointerSwiped=false;
+    var el=cell?elAt(cell[0],cell[1]):null;
+    pointerStart={id:e.pointerId,p:p,cell:cell,el:el};pointerSwiped=false;
+    if(el)el.classList.add("dragging");
     try{wrap.setPointerCapture(e.pointerId);}catch(err){}
   });
   wrap.addEventListener("pointermove",function(e){
-    if(!pointerStart||pointerSwiped||!pointerStart.cell)return;
+    if(!pointerStart||e.pointerId!==pointerStart.id||pointerSwiped||!pointerStart.cell)return;
+    e.preventDefault();
     var p=toLocalPoint(e);
     var dx=p.x-pointerStart.p.x,dy=p.y-pointerStart.p.y;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    var cellPx=Math.max(28,(p.w-12)/COLS);
+    var threshold=Math.max(14,Math.min(22,cellPx*0.38));
+    if(Math.max(Math.abs(dx),Math.abs(dy))<threshold){
+      if(pointerStart.el){
+        var cap=cellPx*0.45;
+        var mx=Math.max(-cap,Math.min(cap,dx)),my=Math.max(-cap,Math.min(cap,dy));
+        pointerStart.el.style.transform="translate(calc("+(pointerStart.cell[1]*100)+"% + "+mx+"px), calc("+(pointerStart.cell[0]*100)+"% + "+my+"px))";
+      }
+      return;
+    }
     pointerSwiped=true;
     var dir=Math.abs(dx)>Math.abs(dy)?[0,dx>0?1:-1]:[dy>0?1:-1,0];
     var target=[pointerStart.cell[0]+dir[0],pointerStart.cell[1]+dir[1]];
+    var cell=pointerStart.cell;
+    endDrag(true);pointerStart=null;
     if(target[0]>=0&&target[0]<ROWS&&target[1]>=0&&target[1]<COLS){
-      if(G.hammerArmed){hammerSmash(pointerStart.cell);}
-      else attemptSwap(pointerStart.cell,target);
+      if(G.hammerArmed){hammerSmash(cell);}
+      else attemptSwap(cell,target);
     }
   });
   wrap.addEventListener("pointerup",function(e){
-    if(!pointerStart)return;
-    var cell=pointerStart.cell;
-    pointerStart=null;
-    if(!pointerSwiped&&cell)handleTap(cell);
+    if(!pointerStart||e.pointerId!==pointerStart.id)return;
+    var cell=pointerStart.cell,swiped=pointerSwiped;
+    endDrag(true);pointerStart=null;
+    if(!swiped&&cell)handleTap(cell);
   });
-  wrap.addEventListener("pointercancel",function(){pointerStart=null;});
+  wrap.addEventListener("pointercancel",function(e){
+    if(!pointerStart||e.pointerId!==pointerStart.id)return;
+    endDrag(true);pointerStart=null;
+  });
 }
 
 /* ---------- boosters + optional Bonus Offer refill ---------- */
@@ -3236,6 +3390,11 @@ function init(){
   $("mapBtn").addEventListener("click",function(){
     gotoLevelOnMap(P.nextLevel);showScreen("map");});
   $("mapBack").addEventListener("click",function(){showScreen("home");syncPlayLabel();});
+  $("lbBtn").addEventListener("click",function(){
+    lbTab=P.mode;renderLeaderboard();showScreen("leaderboard");});
+  $("lbBack").addEventListener("click",function(){showScreen("home");syncPlayLabel();});
+  $("lbTabNonPi").addEventListener("click",function(){lbTab="nonpi";renderLeaderboard();});
+  $("lbTabPi").addEventListener("click",function(){lbTab="pi";renderLeaderboard();});
   $("howBtn").addEventListener("click",function(){openHow(false);});
   $("howBtn2").addEventListener("click",function(){openHow(true);});
   $("howClose").addEventListener("click",function(){$("howOverlay").classList.remove("show");});
