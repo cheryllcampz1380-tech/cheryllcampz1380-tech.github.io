@@ -5,7 +5,15 @@
    the app is already installed. English UI. */
 (function () {
   "use strict";
-  if (/PiBrowser/i.test(navigator.userAgent || "")) return;
+  if (/PiBrowser/i.test(navigator.userAgent || "") || window.__WCB_PI_BROWSER) return;
+  try {
+    if (/(^|\.)sandbox\.minepi\.com$/i.test(location.hostname || "")) return;
+    var ao = location.ancestorOrigins;
+    if (ao) for (var i = 0; i < ao.length; i++) {
+      try { if (/(^|\.)sandbox\.minepi\.com$/i.test(new URL(ao[i]).hostname)) return; } catch (e) {}
+    }
+    if (document.referrer && /(^|\.)sandbox\.minepi\.com$/i.test(new URL(document.referrer).hostname)) return;
+  } catch (e) {}
   var standalone = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
   if ("serviceWorker" in navigator) {

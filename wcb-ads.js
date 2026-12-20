@@ -9,9 +9,21 @@
 (function () {
   var cfg = window.WCB_CONFIG || {};
   var KEY = "wcb_ads_cap_v1";
-  /* Pi sandbox (Testnet) only when explicitly requested: ?sandbox=1 or a
+  /* Pi sandbox: sandbox.minepi.com host/parent frame, ?sandbox=1 or a
      /testnet/ path. Production default is sandbox:false. */
+  function isPiSandboxHost() {
+    try {
+      if (/(^|\.)sandbox\.minepi\.com$/i.test(location.hostname || "")) return true;
+      var ao = location.ancestorOrigins;
+      if (ao) for (var i = 0; i < ao.length; i++) {
+        try { if (/(^|\.)sandbox\.minepi\.com$/i.test(new URL(ao[i]).hostname)) return true; } catch (e) {}
+      }
+      if (document.referrer && /(^|\.)sandbox\.minepi\.com$/i.test(new URL(document.referrer).hostname)) return true;
+    } catch (e) {}
+    return false;
+  }
   function isSandbox() {
+    if (isPiSandboxHost()) return true;
     try { if (new URLSearchParams(location.search).get("sandbox") === "1") return true; }
     catch (e) { if (/[?&]sandbox=1(?:&|$)/.test(location.search || "")) return true; }
     return /(^|\/)testnet(\/|$)/.test(location.pathname || "");
@@ -20,6 +32,7 @@
   var PI_PLACEMENTS = { menu: 1, dashboard: 1, checkin: 1, games: 1, result: 1, between: 1, community: 1, leaderboard: 1, wallet: 1, bonus: 1 };
   function isPiBrowser() {
     if (/PiBrowser/i.test(navigator.userAgent || "")) return true;
+    if (isPiSandboxHost()) return true;
     if (window.__WCB_PI_BROWSER) return true;
     return !!(window.WCB_PI && window.WCB_PI.isPiBrowser && window.WCB_PI.isPiBrowser());
   }

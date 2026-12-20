@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script>/* Pi Browser exclusive mode: detect before paint so non-Pi login/payment UI never flashes. */
-(function(){try{if(/PiBrowser/i.test(navigator.userAgent||"")){document.documentElement.classList.add("wcb-pi-browser");window.__WCB_PI_BROWSER=true;}}catch(e){}})();</script>
+(function(){try{var sb=false;try{if(/(^|\.)sandbox\.minepi\.com$/i.test(location.hostname||""))sb=true;var ao=location.ancestorOrigins;if(ao)for(var i=0;i<ao.length;i++){try{if(/(^|\.)sandbox\.minepi\.com$/i.test(new URL(ao[i]).hostname))sb=true}catch(e){}}if(document.referrer&&/(^|\.)sandbox\.minepi\.com$/i.test(new URL(document.referrer).hostname))sb=true}catch(e){}if(sb)window.__WCB_PI_SANDBOX=true;if(/PiBrowser/i.test(navigator.userAgent||"")||sb){document.documentElement.classList.add("wcb-pi-browser");window.__WCB_PI_BROWSER=true;}}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:auto;overscroll-behavior-y:none}
 :root{--ink:#241b4d;--muted:#6b6590;--purple:#7c5cff;--deep:#4b2fb3;--blue:#2ea8ff;--sky:#e8f4ff;--lav:#efeaff;--line:#ddd6ff;--gold:#ffb703;--green:#18b26b;--red:#e5484d;--card:#fff;--bg:#eef2ff}
@@ -1652,8 +1652,8 @@ $("#entryPi").onclick=function(){
     toast("Welcome, π "+user.username+"! Pi Browser mode — same dashboard, no new account.");
   }).catch(function(err){
     btn.disabled=false;
-    toast("π Pi log-in did not complete ("+((err&&err.message)||"unavailable")+"). Please try again inside Pi Browser — no fake log-in was made.");
-    showPiGate();
+    toast("π Pi log-in did not complete ("+((err&&err.message)||"unavailable")+"). Please try again — no fake log-in was made.");
+    if(!IN_PI_BROWSER)showPiGate();
   });
 };
 var featuredBtn=$("#featuredOffersBtn");
